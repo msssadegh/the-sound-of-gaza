@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaza Monitor | آمار غزه</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1 id="title">آمار غزه</h1>
+    <select id="lang" aria-label="Language">
+      <option value="fa">فارسی</option>
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="he">עברית</option>
+    </select>
+  </header>
+
+  <main class="cards">
+    <div class="card"><span id="killed-label">شهدا</span><strong id="killed">—</strong></div>
+    <div class="card"><span id="injured-label">مجروحان</span><strong id="injured">—</strong></div>
+    <div class="card"><span id="children-label">کودکان</span><strong id="children">—</strong></div>
+    <div class="card"><span id="women-label">زنان</span><strong id="women">—</strong></div>
+  </main>
+
+  <footer>
+    <span id="source">منبع: —</span>
+    <span id="updated">به‌روزرسانی: —</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
