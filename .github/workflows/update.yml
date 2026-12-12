@@ -1,0 +1,33 @@
+name: Auto Update Gaza Stats
+
+on:
+  schedule:
+    # اجرا هر روز ساعت ۶ صبح به وقت UTC (حدود ۹:۳۰ صبح ایران)
+    - cron: '0 6 * * *'
+  workflow_dispatch: # اجازه میدهد دستی هم اجرا کنید
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # نیاز برای کامیت کردن تغییرات
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run update script
+        run: python update_stats.py
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add gaza-stats.json
+          # فقط اگر تغییری وجود داشت کامیت کن
+          git diff --quiet && git diff --staged --quiet || (git commit -m "🤖 Auto-update Gaza stats" && git push)
