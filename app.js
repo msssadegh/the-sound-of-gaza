@@ -51,6 +51,11 @@ function render(lang) {
   const newsTitleEl = document.getElementById('news-title');
   if (newsTitleEl) {
     newsTitleEl.textContent = newsTitles[lang] || newsTitles.en;
+  };
+    // تغییر عنوان بخش بازی‌ها بر اساس زبان
+  const gamesTitleEl = document.getElementById('games-title');
+  if (gamesTitleEl) {
+    gamesTitleEl.textContent = gameTitles[lang] || gameTitles.en;
   }
 }
 
