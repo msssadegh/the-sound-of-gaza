@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرزندان سنگ‌ها — فصل سوم: شب‌های بی‌خوابی (اول‌شخص)</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #050810;
+    font-family: Tahoma, 'Segoe UI', sans-serif;
+    color: #e6e9f0;
+    user-select: none;
+  }
+  #game { display: block; position: fixed; inset: 0; }
+
+  #ui { position: fixed; inset: 0; pointer-events: none; padding: 20px; z-index: 10; }
+
+  #phase-box {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(10,14,26,0.9);
+    border: 1px solid #2a3550;
+    border-right: 4px solid #c9a227;
+    border-radius: 10px;
+    padding: 14px 20px;
+    max-width: 360px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    transition: box-shadow 0.3s;
+  }
+  #phase-box.updated { box-shadow: 0 0 30px rgba(201,162,39,0.8); }
+  #phase-title { font-size: 11px; color: #c9a227; letter-spacing: 2px; margin-bottom: 6px; font-weight: 700; }
+  #phase-message { font-size: 14px; line-height: 1.7; color: #fff; }
+
+  #meters {
+    position: absolute; bottom: 20px; right: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    min-width: 220px;
+  }
+  .meter {
+    background: rgba(10,14,26,0.9);
+    border: 1px solid #2a3550;
+    border-radius: 10px;
+    padding: 10px 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  }
+  .meter-label { font-size: 11px; color: #9aa4bd; margin-bottom: 6px; letter-spacing: 1px; }
+  .meter-bar { height: 8px; background: #1a2238; border-radius: 4px; overflow: hidden; }
+  .meter-fill { height: 100%; transition: width 0.15s; }
+  #silence-fill { background: linear-gradient(90deg, #4a9d7f, #c9a227, #b8563a); width: 0%; }
+  #alarm-fill { background: linear-gradient(90deg, #c9a227, #b8563a); width: 0%; }
+  #leila-fill { background: linear-gradient(90deg, #7aa2d4, #e6a3c0); width: 85%; }
+
+  #stats {
+    position: absolute; bottom: 20px; left: 20px;
+    background: rgba(10,14,26,0.9);
+    border: 1px solid #2a3550;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  #stats div { color: #9aa4bd; }
+  #stats span { color: #fff; font-weight: 700; margin-left: 6px; }
+
+  #hotbar {
+    position: absolute; bottom: 22px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 8px;
+    background: rgba(10,14,26,0.92);
+    border: 1px solid #2a3550;
+    border-radius: 14px;
+    padding: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+  }
+  .slot {
+    width: 60px; height: 62px;
+    background: rgba(26,34,56,0.9);
+    border: 1px solid #2a3550;
+    border-radius: 9px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    transition: all 0.2s;
+    gap: 2px;
+  }
+  .slot.active {
+    border-color: #c9a227;
+    box-shadow: 0 0 14px rgba(201,162,39,0.55);
+    background: rgba(201,162,39,0.18);
+  }
+  .slot.disabled { opacity: 0.32; }
+  .slot .key {
+    position: absolute; top: 3px; right: 6px;
+    font-size: 9px; color: #c9a227;
+    font-weight: 700;
+  }
+  .slot .count {
+    position: absolute; bottom: 3px; left: 6px;
+    font-size: 10px; color: #fff;
+    font-weight: 700;
+  }
+  .slot .icon { font-size: 22px; line-height: 1; }
+  .slot .lbl { font-size: 8.5px; color: #9aa4bd; line-height: 1; }
+
+  #interact-hint {
+    position: absolute; left: 50%; top: 55%;
+    transform: translateX(-50%);
+    background: rgba(201,162,39,0.95);
+    color: #000;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.25s;
+    box-shadow: 0 4px 20px rgba(201,162,39,0.6);
+  }
+  #interact-hint.show { opacity: 1; }
+
+  #toast {
+    position: absolute; top: 30%; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10,14,26,0.96);
+    border: 1px solid #c9a227;
+    padding: 22px 34px;
+    border-radius: 14px;
+    font-size: 15px; text-align: center;
+    max-width: 620px; line-height: 1.9;
+    opacity: 0; transition: opacity 0.4s;
+    pointer-events: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    z-index: 20;
+  }
+  #toast.show { opacity: 1; }
+  #toast.whistle {
+    border-color: #ffe58a;
+    background: rgba(20,16,4,0.97);
+    font-size: 16px;
+    box-shadow: 0 0 40px rgba(255,220,100,0.6), 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  #radio-log {
+    position: absolute; top: 120px; left: 20px;
+    width: 280px;
+    background: rgba(10,14,26,0.92);
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.9;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.3s;
+    pointer-events: none;
+    box-shadow: 0 8px 30px rgba(201,162,39,0.3);
+    z-index: 15;
+  }
+  #radio-log.show { opacity: 1; transform: translateX(0); }
+  #radio-log .r-title {
+    color: #c9a227;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #2a3550;
+  }
+  #radio-log .r-line { color: #e6e9f0; margin-bottom: 4px; }
+  #radio-log .r-line:last-child { margin-bottom: 0; }
+
+  #crosshair {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: 22px; height: 22px;
+    pointer-events: none;
+    z-index: 8;
+    opacity: 0.85;
+    transition: transform 0.12s, filter 0.12s;
+  }
+  #crosshair.on-target {
+    transform: translate(-50%, -50%) scale(1.45);
+    filter: drop-shadow(0 0 8px #ffd700) brightness(1.9);
+  }
+  #crosshair::before, #crosshair::after {
+    content: ''; position: absolute; background: rgba(201,162,39,0.95);
+    box-shadow: 0 0 4px rgba(0,0,0,0.9);
+  }
+  #crosshair::before { top: 50%; left: 0; right: 0; height: 1.5px; transform: translateY(-50%); }
+  #crosshair::after { left: 50%; top: 0; bottom: 0; width: 1.5px; transform: translateX(-50%); }
+  #crosshair .dot {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px; height: 3px;
+    background: #c9a227; border-radius: 50%;
+  }
+
+  #poem-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 150; padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  #poem-modal.show { display: flex; }
+  #poem-modal .poem {
+    background: linear-gradient(160deg, #2a2018, #15100a);
+    border: 1px solid #6a4a28;
+    border-radius: 14px;
+    padding: 42px 38px;
+    max-width: 540px; width: 100%;
+    text-align: center;
+    color: #e8d8b8;
+    line-height: 2.3;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 0 1px rgba(201,162,39,0.2) inset;
+    animation: poemIn 0.5s ease;
+  }
+  @keyframes poemIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  #poem-modal .poem .ptitle { color: #c9a227; font-size: 11px; letter-spacing: 4px; margin-bottom: 24px; font-weight: 700; }
+  #poem-modal .poem .ptext { font-size: 18px; font-style: italic; margin-bottom: 22px; color: #f0e0c0; }
+  #poem-modal .poem .pauthor { color: #9a7a3a; font-size: 12px; letter-spacing: 1px; }
+  #poem-modal .poem .pclose { margin-top: 26px; color: #6a5a3a; font-size: 11px; }
+
+  #cloth-overlay {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 55%, rgba(140,190,255,0.05), rgba(60,100,150,0.28));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 3;
+  }
+  #cloth-overlay.active { opacity: 1; }
+
+  #gas-overlay {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(200,200,100,0.55));
+    backdrop-filter: blur(4px) brightness(0.85);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 4;
+  }
+  #gas-overlay.active { opacity: 1; }
+
+  #alert-flash {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(184,86,58,0.55));
+    opacity: 0; transition: opacity 0.25s; z-index: 5;
+  }
+  #alert-flash.show { opacity: 1; }
+
+  #whistle-flash {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 rgba(201,162,39,0);
+    transition: box-shadow 0.15s;
+    z-index: 7;
+  }
+  #whistle-flash.show {
+    box-shadow: inset 0 0 120px rgba(201,162,39,0.55);
+  }
+
+  #detect-eye {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 60px;
+    pointer-events: none;
+    z-index: 6;
+    opacity: 0;
+    transition: all 0.3s;
+    text-shadow: 0 0 30px rgba(255,60,40,0.9);
+  }
+  #detect-eye.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    animation: pulseEye 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes pulseEye {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+
+  #start-screen, #end-screen {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 40%, #111827 0%, #050810 70%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+    overflow-y: auto;
+  }
+  #end-screen { display: none; }
+  .panel {
+    max-width: 680px; width: 100%;
+    background: linear-gradient(160deg, #1a2238, #0e1422);
+    border: 1px solid #2a3550;
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .panel .kicker { color: #c9a227; letter-spacing: 4px; font-size: 12px; margin-bottom: 14px; font-weight: 700; }
+  .panel h1 { font-size: 30px; color: #fff; margin-bottom: 20px; line-height: 1.4; }
+  .panel h2 { font-size: 26px; color: #fff; margin-bottom: 18px; }
+  .panel p { color: #b0b9cc; font-size: 15px; line-height: 1.9; margin-bottom: 14px; }
+  .panel .controls {
+    background: rgba(122,162,212,0.08);
+    border: 1px solid #2a3550;
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: right;
+    margin: 20px 0;
+    font-size: 13px;
+    color: #b0b9cc;
+    line-height: 2.1;
+  }
+  .panel .controls strong { color: #7aa2d4; }
+  .panel .controls .icn { color: #c9a227; font-weight: 700; }
+  .btn {
+    background: linear-gradient(145deg, #c9a227, #9c7d1b);
+    color: #000;
+    border: none;
+    padding: 14px 44px;
+    border-radius: 10px;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+    margin-top: 10px;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,162,39,0.6); }
+
+  #loading {
+    position: fixed; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    background: #050810; z-index: 200;
+    font-size: 16px; color: #c9a227; letter-spacing: 2px;
+  }
+
+  #help-tip {
+    position: absolute; top: 20px; left: 20px;
+    background: rgba(10,14,26,0.85);
+    border: 1px solid #2a3550;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #9aa4bd;
+    line-height: 1.9;
+    max-width: 240px;
+    backdrop-filter: blur(8px);
+  }
+  #help-tip strong { color: #c9a227; }
+  #help-tip kbd {
+    display: inline-block;
+    background: rgba(201,162,39,0.18);
+    color: #c9a227;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: monospace;
+    margin: 0 2px;
+  }
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="game"></canvas>
+<div id="loading">در حال بارگذاری شب...</div>
+
+<div id="cloth-overlay"></div>
+<div id="gas-overlay"></div>
+<div id="alert-flash"></div>
+<div id="whistle-flash"></div>
+<div id="detect-eye">👁</div>
+
+<div id="crosshair"><div class="dot"></div></div>
+
+<div id="ui">
+  <div id="help-tip">
+    <strong>حرکت:</strong> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><br>
+    <strong>نگاه:</strong> ماوس<br>
+    <strong>تعامل:</strong> <kbd>E</kbd><br>
+    <strong>سوت:</strong> <kbd>Q</kbd> &nbsp; <strong>پارچه:</strong> <kbd>1</kbd><br>
+    <strong>دفترچه:</strong> <kbd>2</kbd> &nbsp; <strong>قوطی:</strong> <kbd>3</kbd>
+  </div>
+
+  <div id="phase-box">
+    <div id="phase-title">هدف اول</div>
+    <div id="phase-message">لیلا را آرام کن. نزدیک او برو و E را بزن.</div>
+  </div>
+
+  <div id="radio-log">
+    <div class="r-title">📻 گزارش همسالان</div>
+    <div id="radio-lines"></div>
+  </div>
+
+  <div id="meters">
+    <div class="meter">
+      <div class="meter-label">صدای پا</div>
+      <div class="meter-bar"><div class="meter-fill" id="silence-fill"></div></div>
+    </div>
+    <div class="meter">
+      <div class="meter-label">هشدار گشت</div>
+      <div class="meter-bar"><div class="meter-fill" id="alarm-fill"></div></div>
+    </div>
+    <div class="meter" id="leila-meter">
+      <div class="meter-label">ترس لیلا</div>
+      <div class="meter-bar"><div class="meter-fill" id="leila-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="stats">
+    <div><span id="stone-count">۸</span> سنگ</div>
+    <div><span id="metal-count">۰/۲</span> فلزات منحرف</div>
+  </div>
+
+  <div id="hotbar">
+    <div class="slot" id="slot-whistle">
+      <span class="key">Q</span>
+      <span class="icon">📯</span>
+      <span class="lbl">سوت</span>
+    </div>
+    <div class="slot" id="slot-cloth">
+      <span class="key">1</span>
+      <span class="icon">🧣</span>
+      <span class="lbl">پارچه</span>
+    </div>
+    <div class="slot" id="slot-notebook">
+      <span class="key">2</span>
+      <span class="icon">📖</span>
+      <span class="lbl">دفترچه</span>
+    </div>
+    <div class="slot" id="slot-cans">
+      <span class="key">3</span>
+      <span class="icon">🥫</span>
+      <span class="count">۳</span>
+      <span class="lbl">قوطی</span>
+    </div>
+    <div class="slot disabled" id="slot-key">
+      <span class="key">F</span>
+      <span class="icon">🔑</span>
+      <span class="lbl">کلید</span>
+    </div>
+  </div>
+
+  <div id="interact-hint">E — تعامل</div>
+  <div id="toast"></div>
+</div>
+
+<div id="poem-modal">
+  <div class="poem">
+    <div class="ptitle">دفترچه‌ی پشت‌بام</div>
+    <div class="ptext">«بر این زمین چیزی هست که شایسته‌ی زندگی است.»</div>
+    <div class="pauthor">— محمود درویش</div>
+    <div class="pclose">برای بستن، Escape را بزن</div>
+  </div>
+</div>
+
+<div id="start-screen">
+  <div class="panel">
+    <div class="kicker">فرزندان سنگ‌ها</div>
+    <h1>فصل سوم<br>شب‌های بی‌خوابی</h1>
+    <p>
+      اردوگاه جبالیا، ژانویه ۱۹۸۸. نیمه‌شب است. کامیون نظامی در انتهای کوچه ایستاده. لیلا از صدای موتور نمی‌خوابد. پدر برنگشته.
+    </p>
+    <p style="color:#fff; font-weight:700;">
+      این بار از چشمان خودت می‌بینی.
+    </p>
+    <div class="controls">
+      <strong>حرکت:</strong> WASD &nbsp;|&nbsp; <strong>نگاه:</strong> ماوس<br>
+      <strong>دویدن:</strong> Shift &nbsp;|&nbsp; <strong>تعامل:</strong> E<br>
+      <strong>پرتاب سنگ:</strong> کلیک چپ<br>
+      <strong class="icn">Q</strong> — سوت هشدار &nbsp;|&nbsp; <strong class="icn">1</strong> — پارچه خیس<br>
+      <strong class="icn">2</strong> — دفترچه شعر &nbsp;|&nbsp; <strong class="icn">3</strong> — قوطی هشدار &nbsp;|&nbsp; <strong class="icn">F</strong> — کلید<br>
+      <strong>هدف:</strong> بی‌آنکه دیده شوی، کوچه را بیدار نگه دار.
+    </div>
+    <button class="btn" onclick="startGame()">شروع شب</button>
+  </div>
+</div>
+
+<div id="end-screen">
+  <div class="panel">
+    <div class="kicker" id="end-kicker">پایان شب</div>
+    <h2 id="end-title">سپیده‌دم</h2>
+    <p id="end-text"></p>
+    <button class="btn" onclick="location.reload()">شبی دیگر</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ============================================================
+//  RENDERER / SCENE / CAMERA
+// ============================================================
+const canvas = document.getElementById('game');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x04070f);
+scene.fog = new THREE.FogExp2(0x050810, 0.032);
+
+const camera = new THREE.PerspectiveCamera(
+  72, window.innerWidth / window.innerHeight, 0.1, 200
+);
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ============================================================
+//  LIGHTING
+// ============================================================
+scene.add(new THREE.AmbientLight(0x3a4a68, 0.55));
+scene.add(new THREE.HemisphereLight(0x5566aa, 0x0a0a15, 0.4));
+
+const moon = new THREE.DirectionalLight(0x9ab8e0, 1.2);
+moon.position.set(-25, 45, 18);
+moon.castShadow = true;
+moon.shadow.mapSize.set(2048, 2048);
+moon.shadow.camera.left = -45;
+moon.shadow.camera.right = 45;
+moon.shadow.camera.top = 45;
+moon.shadow.camera.bottom = -45;
+moon.shadow.camera.near = 1;
+moon.shadow.camera.far = 120;
+moon.shadow.bias = -0.0004;
+scene.add(moon);
+
+// ============================================================
+//  AUDIO (robust resume)
+// ============================================================
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) { console.warn('Audio init failed', e); }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+document.addEventListener('click', () => {
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+});
+
+function tone(freq, dur, vol, type = 'sine') {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + dur);
+  } catch(e) {}
+}
+
+// ============================================================
+//  GROUND & ALLEY
+// ============================================================
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(160, 160),
+  new THREE.MeshStandardMaterial({ color: 0x171c28, roughness: 1, metalness: 0 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const alley = new THREE.Mesh(
+  new THREE.PlaneGeometry(64, 16),
+  new THREE.MeshStandardMaterial({ color: 0x212738, roughness: 0.95 })
+);
+alley.rotation.x = -Math.PI / 2;
+alley.position.set(0, 0.01, 0);
+alley.receiveShadow = true;
+scene.add(alley);
+
+const cobbleMat = new THREE.MeshStandardMaterial({ color: 0x2a3044, roughness: 1 });
+for (let i = 0; i < 60; i++) {
+  const sz = 0.3 + Math.random() * 0.4;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sz, 0.03, sz), cobbleMat);
+  m.position.set((Math.random() - 0.5) * 60, 0.015, (Math.random() - 0.5) * 15);
+  m.rotation.y = Math.random() * Math.PI;
+  scene.add(m);
+}
+
+// ============================================================
+//  WORLD DATA
+// ============================================================
+const buildingsData = [
+  { minX: -28, maxX: -18, minZ: -16, maxZ: -8, type: 'room', name: 'home' },
+  { minX: -16, maxX: -10, minZ: -16, maxZ: -8, type: 'solid', h: 5.5 },
+  { minX: -8,  maxX: -2,  minZ: -16, maxZ: -8, type: 'solid', h: 4.5 },
+  { minX: 0,   maxX: 6,   minZ: -16, maxZ: -8, type: 'solid', h: 6 },
+  { minX: 8,   maxX: 14,  minZ: -16, maxZ: -8, type: 'solid', h: 5 },
+  { minX: 16,  maxX: 28,  minZ: -16, maxZ: -8, type: 'room', name: 'abu' },
+  { minX: -28, maxX: -18, minZ: 8,   maxZ: 16, type: 'solid', h: 5 },
+  { minX: -16, maxX: -10, minZ: 8,   maxZ: 16, type: 'solid', h: 6 },
+  { minX: -8,  maxX: -2,  minZ: 8,   maxZ: 16, type: 'solid', h: 4.5 },
+  { minX: 0,   maxX: 6,   minZ: 8,   maxZ: 16, type: 'solid', h: 6.5 },
+  { minX: 8,   maxX: 14,  minZ: 8,   maxZ: 16, type: 'solid', h: 4.8 },
+  { minX: 16,  maxX: 28,  minZ: 8,   maxZ: 16, type: 'solid', h: 5.5 },
+];
+
+const solidColliders = buildingsData.filter(b => b.type === 'solid');
+const warmLightPositions = [];
+
+buildingsData.forEach(b => {
+  if (b.type === 'solid') {
+    const h = b.h || 5;
+    const geo = new THREE.BoxGeometry(b.maxX - b.minX - 0.1, h, b.maxZ - b.minZ - 0.1);
+    const shade = 0.4 + Math.random() * 0.4;
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(0x252d42).multiplyScalar(shade),
+      roughness: 0.95,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((b.minX + b.maxX) / 2, h / 2, (b.minZ + b.maxZ) / 2);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    scene.add(mesh);
+
+    const rim = new THREE.Mesh(
+      new THREE.BoxGeometry(b.maxX - b.minX + 0.3, 0.2, b.maxZ - b.minZ + 0.3),
+      new THREE.MeshStandardMaterial({ color: 0x2f3750, roughness: 0.9 })
+    );
+    rim.position.set((b.minX + b.maxX) / 2, h + 0.1, (b.minZ + b.maxZ) / 2);
+    rim.castShadow = true;
+    scene.add(rim);
+
+    const winCount = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < winCount; i++) {
+      const winMat = new THREE.MeshStandardMaterial({
+        color: 0xffcc66, emissive: 0xffaa33, emissiveIntensity: 1.6, roughness: 1,
+      });
+      const winMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.7), winMat);
+      const tx = b.minX + 0.8 + Math.random() * (b.maxX - b.minX - 1.6);
+      const ty = 1.4 + Math.random() * Math.min(2.5, h - 1.6);
+      winMesh.position.set(tx, ty, b.minZ - 0.02);
+      winMesh.rotation.y = Math.PI;
+      scene.add(winMesh);
+
+      if (Math.random() < 0.35) {
+        const pl = new THREE.PointLight(0xffaa44, 0.9, 5.5, 1.8);
+        pl.position.set(tx, ty, b.minZ - 0.6);
+        scene.add(pl);
+      }
+    }
+  } else if (b.type === 'room') {
+    const isHome = b.name === 'home';
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(b.maxX - b.minX, b.maxZ - b.minZ),
+      new THREE.MeshStandardMaterial({
+        color: isHome ? 0x3a2a1a : 0x1a2a3a, roughness: 0.9,
+      })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set((b.minX + b.maxX) / 2, 0.02, (b.minZ + b.maxZ) / 2);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const trimMat = new THREE.MeshStandardMaterial({
+      color: isHome ? 0x6a4a28 : 0x3a5a7a, roughness: 0.85,
+    });
+    const t = 0.15;
+    [
+      { x: (b.minX + b.maxX) / 2, z: b.minZ + t / 2, w: b.maxX - b.minX, d: t },
+      { x: (b.minX + b.maxX) / 2, z: b.maxZ - t / 2, w: b.maxX - b.minX, d: t },
+      { x: b.minX + t / 2, z: (b.minZ + b.maxZ) / 2, w: t, d: b.maxZ - b.minZ },
+      { x: b.maxX - t / 2, z: (b.minZ + b.maxZ) / 2, w: t, d: b.maxZ - b.minZ },
+    ].forEach(br => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(br.w, 0.12, br.d), trimMat);
+      m.position.set(br.x, 0.06, br.z);
+      m.receiveShadow = true;
+      scene.add(m);
+    });
+
+    const warmLight = new THREE.PointLight(
+      isHome ? 0xffaa55 : 0x88aaff, 2.2, 14, 1.8
+    );
+    warmLight.position.set((b.minX + b.maxX) / 2, 2.2, (b.minZ + b.maxZ) / 2);
+    scene.add(warmLight);
+    warmLightPositions.push(warmLight);
+
+    const lantern = new THREE.Mesh(
+      new THREE.SphereGeometry(0.15, 8, 8),
+      new THREE.MeshBasicMaterial({ color: isHome ? 0xffcc66 : 0x99bbff })
+    );
+    lantern.position.set((b.minX + b.maxX) / 2, 2.0, (b.minZ + b.maxZ) / 2);
+    scene.add(lantern);
+  }
+});
+
+// Props
+const propMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 1 });
+const propMat2 = new THREE.MeshStandardMaterial({ color: 0x2a3548, roughness: 1 });
+for (let i = 0; i < 10; i++) {
+  const isBarrel = Math.random() < 0.5;
+  const sz = 0.4 + Math.random() * 0.3;
+  const geo = isBarrel
+    ? new THREE.CylinderGeometry(sz * 0.6, sz * 0.6, sz * 1.2, 10)
+    : new THREE.BoxGeometry(sz, sz, sz);
+  const m = new THREE.Mesh(geo, isBarrel ? propMat : propMat2);
+  m.position.set(-25 + Math.random() * 50, sz * 0.6, (Math.random() - 0.5) * 12);
+  m.rotation.y = Math.random() * Math.PI;
+  m.castShadow = true; m.receiveShadow = true;
+  scene.add(m);
+}
+
+// ============================================================
+//  HUMANOID
+// ============================================================
+function createHumanoid(opts) {
+  const {
+    clothes = 0x6b7a4a, skin = 0xd4a574,
+    pants = 0x2a2a3a, hair = 0x1a1008,
+    scale = 1, child = false,
+  } = opts;
+
+  const group = new THREE.Group();
+  const skinMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.85 });
+  const clothesMat = new THREE.MeshStandardMaterial({ color: clothes, roughness: 0.9 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.9 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: hair, roughness: 0.95 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x0a0a15, roughness: 0.6 });
+
+  const hipY = 0.7, shoulderY = 1.28, headY = 1.55;
+
+  function makeLeg(side) {
+    const pivot = new THREE.Group();
+    pivot.position.set(side * 0.11, hipY, 0);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.3, 3, 8), pantsMat);
+    thigh.position.y = -0.22; thigh.castShadow = true; pivot.add(thigh);
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.26, 3, 8), pantsMat);
+    shin.position.y = -0.54; shin.castShadow = true; pivot.add(shin);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.07, 0.22), darkMat);
+    foot.position.set(0, -0.7, 0.04); foot.castShadow = true; pivot.add(foot);
+    group.add(pivot);
+    return pivot;
+  }
+  const legL = makeLeg(-1), legR = makeLeg(1);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.38, 4, 12), clothesMat);
+  torso.position.y = 1.04; torso.castShadow = true;
+  group.add(torso);
+
+  function makeArm(side) {
+    const pivot = new THREE.Group();
+    pivot.position.set(side * 0.25, shoulderY, 0);
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.24, 3, 8), clothesMat);
+    upper.position.y = -0.16; upper.castShadow = true; pivot.add(upper);
+    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.2, 3, 8), skinMat);
+    fore.position.y = -0.4; fore.castShadow = true; pivot.add(fore);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), skinMat);
+    hand.position.y = -0.54; hand.castShadow = true; pivot.add(hand);
+    group.add(pivot);
+    return pivot;
+  }
+  const armL = makeArm(-1), armR = makeArm(1);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.09, 8), skinMat);
+  neck.position.y = 1.38; group.add(neck);
+
+  const headPivot = new THREE.Group();
+  headPivot.position.y = headY;
+  group.add(headPivot);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.175, 20, 16), skinMat);
+  head.scale.set(1, 1.1, 1); head.castShadow = true; headPivot.add(head);
+
+  const hairMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.185, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.6),
+    hairMat
+  );
+  hairMesh.position.y = 0.025; hairMesh.scale.set(1, 1.05, 1); hairMesh.castShadow = true;
+  headPivot.add(hairMesh);
+
+  const eyeGeo = new THREE.SphereGeometry(0.02, 8, 8);
+  const eyeL = new THREE.Mesh(eyeGeo, darkMat); eyeL.position.set(-0.055, 0.015, 0.16); headPivot.add(eyeL);
+  const eyeR = new THREE.Mesh(eyeGeo, darkMat); eyeR.position.set(0.055, 0.015, 0.16); headPivot.add(eyeR);
+
+  const browGeo = new THREE.BoxGeometry(0.045, 0.008, 0.015);
+  const browL = new THREE.Mesh(browGeo, hairMat); browL.position.set(-0.055, 0.06, 0.165); headPivot.add(browL);
+  const browR = new THREE.Mesh(browGeo, hairMat); browR.position.set(0.055, 0.06, 0.165); headPivot.add(browR);
+
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.012, 0.015), darkMat);
+  mouth.position.set(0, -0.065, 0.17); headPivot.add(mouth);
+
+  const earGeo = new THREE.SphereGeometry(0.03, 8, 8);
+  const earL = new THREE.Mesh(earGeo, skinMat);
+  earL.position.set(-0.17, 0.02, 0); earL.scale.set(0.6, 1, 0.8); headPivot.add(earL);
+  const earR = new THREE.Mesh(earGeo, skinMat);
+  earR.position.set(0.17, 0.02, 0); earR.scale.set(0.6, 1, 0.8); headPivot.add(earR);
+
+  group.scale.setScalar(child ? scale * 0.78 : scale);
+
+  group.userData = { legL, legR, armL, armR, headPivot, baseHeadY: headY };
+  return group;
+}
+
+function animateHumanoid(char, t, walkFactor, speed = 5, scared = false) {
+  const { legL, legR, armL, armR, headPivot, baseHeadY } = char.userData;
+  if (walkFactor > 0.05) {
+    const swing = Math.sin(t * speed) * walkFactor * 0.65;
+    legL.rotation.x = swing;
+    legR.rotation.x = -swing;
+    armL.rotation.x = -swing * 0.75;
+    armR.rotation.x = swing * 0.75;
+    armL.rotation.z = 0.05; armR.rotation.z = -0.05;
+    headPivot.position.y = baseHeadY + Math.abs(Math.sin(t * speed)) * 0.015;
+  } else {
+    const breathe = Math.sin(t * 1.8) * 0.012;
+    legL.rotation.x *= 0.9;
+    legR.rotation.x *= 0.9;
+    armL.rotation.x = breathe;
+    armR.rotation.x = -breathe;
+    armL.rotation.z = 0.06; armR.rotation.z = -0.06;
+    headPivot.position.y = baseHeadY + breathe;
+    headPivot.rotation.y = Math.sin(t * 0.6) * 0.08;
+  }
+  if (scared) {
+    char.position.x += (Math.random() - 0.5) * 0.006;
+    char.position.z += (Math.random() - 0.5) * 0.006;
+    headPivot.rotation.z = Math.sin(t * 12) * 0.04;
+  } else {
+    headPivot.rotation.z = 0;
+  }
+}
+
+// ============================================================
+//  CHARACTERS
+// ============================================================
+const leilaGroup = createHumanoid({
+  clothes: 0xc86a8a, pants: 0x8a3a5a, skin: 0xdfb294,
+  hair: 0x2a1008, scale: 1, child: true,
+});
+scene.add(leilaGroup);
+
+const abuGroup = createHumanoid({
+  clothes: 0xa0a0a0, pants: 0x3a3a4a, skin: 0xc49a6c,
+  hair: 0x8a8a8a, scale: 1,
+});
+scene.add(abuGroup);
+
+const player = {
+  pos: new THREE.Vector3(-22, 0, -11),
+  radius: 0.42,
+  yaw: Math.PI,
+  pitch: 0,
+  headBob: 0,
+};
+
+const leila = { pos: new THREE.Vector3(-26, 0, -13) };
+const abu = { pos: new THREE.Vector3(23, 0, -12) };
+
+leilaGroup.position.copy(leila.pos);
+abuGroup.position.copy(abu.pos);
+
+// ============================================================
+//  PROXIMITY RINGS
+// ============================================================
+function makeProximityRing(color) {
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.55, 0.7, 32),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0,
+      side: THREE.DoubleSide, depthWrite: false,
+    })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.05;
+  scene.add(ring);
+  return ring;
+}
+const leilaRing = makeProximityRing(0xff9acc);
+const abuRing = makeProximityRing(0x99dd99);
+
+// Whistle pulse ring
+const whistlePulse = new THREE.Mesh(
+  new THREE.RingGeometry(0.3, 0.5, 32),
+  new THREE.MeshBasicMaterial({
+    color: 0xffdd66, transparent: true, opacity: 0,
+    side: THREE.DoubleSide, depthWrite: false,
+  })
+);
+whistlePulse.rotation.x = -Math.PI / 2;
+whistlePulse.position.y = 0.08;
+whistlePulse.userData = { t: 999 };
+scene.add(whistlePulse);
+
+// ============================================================
+//  PEERS
+// ============================================================
+const peers = [
+  { pos: new THREE.Vector3(-13, 5.6, -12), name: 'سامر', group: null, lantern: null, waveUntil: 0 },
+  { pos: new THREE.Vector3(3, 6.1, -12), name: 'هاله', group: null, lantern: null, waveUntil: 0 },
+  { pos: new THREE.Vector3(11, 4.95, 12), name: 'یوسف', group: null, lantern: null, waveUntil: 0 },
+];
+
+peers.forEach((p, i) => {
+  const g = createHumanoid({
+    clothes: i === 0 ? 0x4a6a8a : (i === 1 ? 0x8a4a6a : 0x6a8a4a),
+    pants: 0x1a1a2a, skin: 0xd8b090, hair: 0x0a0805,
+    scale: 1, child: true,
+  });
+  g.position.copy(p.pos);
+  g.rotation.y = Math.PI;
+  scene.add(g);
+  p.group = g;
+
+  const lant = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffcc66 })
+  );
+  lant.position.copy(p.pos).add(new THREE.Vector3(0.5, 0.6, 0.3));
+  scene.add(lant);
+  p.lantern = lant;
+
+  const pl = new THREE.PointLight(0xffaa44, 0.8, 4, 1.8);
+  pl.position.copy(lant.position);
+  scene.add(pl);
+});
+
+// ============================================================
+//  GUARDS
+// ============================================================
+const guards = [
+  {
+    pos: new THREE.Vector3(-10, 0, -4),
+    dir: new THREE.Vector3(1, 0, 0),
+    patrol: [new THREE.Vector3(-15, 0, -4), new THREE.Vector3(12, 0, -4)],
+    idx: 0, speed: 2.2,
+    visionRange: 10, visionAngle: Math.PI / 2.2,
+    group: null, cone: null, flashLight: null,
+  },
+  {
+    pos: new THREE.Vector3(-14, 0, 4),
+    dir: new THREE.Vector3(1, 0, 0),
+    patrol: [new THREE.Vector3(-14, 0, 4), new THREE.Vector3(10, 0, 4)],
+    idx: 0, speed: 2.0,
+    visionRange: 10, visionAngle: Math.PI / 2.2,
+    group: null, cone: null, flashLight: null,
+  },
+];
+
+function makeVisionCone(range, angle) {
+  const segs = 28;
+  const positions = [0, 0, 0];
+  const indices = [];
+  for (let i = 0; i <= segs; i++) {
+    const a = -angle / 2 + (i / segs) * angle;
+    positions.push(Math.sin(a) * range, 0, Math.cos(a) * range);
+  }
+  for (let i = 1; i <= segs; i++) indices.push(0, i, i + 1);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xff4040, transparent: true, opacity: 0.16,
+    side: THREE.DoubleSide, depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.y = 0.06;
+  return mesh;
+}
+
+guards.forEach(g => {
+  g.group = createHumanoid({
+    clothes: 0x7a2a20, pants: 0x1a1a24, skin: 0xc8a07a,
+    hair: 0x0a0805, scale: 1.02,
+  });
+  g.group.position.copy(g.pos);
+  scene.add(g.group);
+  g.cone = makeVisionCone(g.visionRange, g.visionAngle);
+  scene.add(g.cone);
+
+  const spot = new THREE.SpotLight(0xffeecc, 0, 14, Math.PI / 5, 0.5, 1.2);
+  spot.position.set(0, 1.5, 0);
+  spot.target.position.set(0, 0, 8);
+  g.group.add(spot);
+  g.group.add(spot.target);
+  g.flashLight = spot;
+});
+
+// ============================================================
+//  METALS
+// ============================================================
+const metals = [
+  { pos: new THREE.Vector3(-5, 0, -3), r: 0.5, hit: false, flash: 0, mesh: null },
+  { pos: new THREE.Vector3(5, 0, 3), r: 0.5, hit: false, flash: 0, mesh: null },
+];
+metals.forEach(m => {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.45, 1.0, 12),
+    new THREE.MeshStandardMaterial({ color: 0x8890a0, roughness: 0.6, metalness: 0.7 })
+  );
+  mesh.position.set(m.pos.x, 0.5, m.pos.z);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  scene.add(mesh);
+  m.mesh = mesh;
+
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.45, 0.04, 8, 16),
+    new THREE.MeshStandardMaterial({ color: 0xaab0c0, roughness: 0.5, metalness: 0.8 })
+  );
+  rim.rotation.x = Math.PI / 2;
+  rim.position.set(m.pos.x, 1.0, m.pos.z);
+  scene.add(rim);
+
+  // Yellow marker ring under metal so it's easy to see
+  const mark = new THREE.Mesh(
+    new THREE.RingGeometry(0.6, 0.75, 24),
+    new THREE.MeshBasicMaterial({
+      color: 0xc9a227, transparent: true, opacity: 0.55,
+      side: THREE.DoubleSide, depthWrite: false,
+    })
+  );
+  mark.rotation.x = -Math.PI / 2;
+  mark.position.set(m.pos.x, 0.06, m.pos.z);
+  scene.add(mark);
+  m.marker = mark;
+});
+
+// ============================================================
+//  STONES — ballistic throw with aim assist
+// ============================================================
+const stones = [];
+
+function throwStone() {
+  if (state.stoneCount <= 0) { showToast('سنگ تمام شد.', 1400); return; }
+
+  const dir = new THREE.Vector3();
+  camera.getWorldDirection(dir);
+  const rayOrigin = camera.position.clone();
+  const ray = new THREE.Raycaster(rayOrigin, dir, 0.5, 60);
+
+  // ---- Aim assist: if looking near an un-hit metal, snap onto it ----
+  let targetMetal = null;
+  let bestMiss = Infinity;
+  for (const m of metals) {
+    if (m.hit) continue;
+    const toM = new THREE.Vector3(
+      m.pos.x - rayOrigin.x,
+      0.5 - rayOrigin.y,
+      m.pos.z - rayOrigin.z
+    );
+    const proj = toM.dot(dir);
+    if (proj < 0.4 || proj > 55) continue;
+    const closest = rayOrigin.clone().add(dir.clone().multiplyScalar(proj));
+    const miss = Math.hypot(
+      m.pos.x - closest.x,
+      0.5 - closest.y,
+      m.pos.z - closest.z
+    );
+    if (miss < 1.6 && miss < bestMiss) {
+      bestMiss = miss;
+      targetMetal = m;
+    }
+  }
+
+  // ---- Choose target point ----
+  let targetPoint = null;
+  if (targetMetal) {
+    targetPoint = new THREE.Vector3(targetMetal.pos.x, 0.55, targetMetal.pos.z);
+  } else {
+    const liveMeshes = metals.filter(m => !m.hit).map(m => m.mesh);
+    let hitMetalDirect = false;
+    if (liveMeshes.length > 0) {
+      const hits = ray.intersectObjects(liveMeshes, false);
+      if (hits.length > 0) {
+        targetPoint = hits[0].point.clone();
+        targetMetal = metals.find(m => m.mesh === hits[0].object) || null;
+        hitMetalDirect = true;
+      }
+    }
+    if (!hitMetalDirect) {
+      const groundHits = ray.intersectObject(ground, false);
+      if (groundHits.length > 0) targetPoint = groundHits[0].point.clone();
+    }
+  }
+
+  if (!targetPoint) return;
+
+  // ---- Consume stone ----
+  state.stoneCount--;
+  state.silence = Math.min(100, state.silence + 6);
+
+  // ---- Solve ballistic trajectory ----
+  const start = new THREE.Vector3(
+    player.pos.x + dir.x * 0.5,
+    1.5,
+    player.pos.z + dir.z * 0.5
+  );
+
+  const dx = targetPoint.x - start.x;
+  const dz = targetPoint.z - start.z;
+  const dy = targetPoint.y - start.y;
+  const horizDist = Math.hypot(dx, dz);
+
+  if (horizDist < 0.15) return;
+
+  const G = 22;
+  const horizSpeed = Math.min(26, Math.max(14, horizDist * 1.35));
+  const t = horizDist / horizSpeed;
+  const vy = (dy + 0.5 * G * t * t) / t;
+  const vx = (dx / horizDist) * horizSpeed;
+  const vz = (dz / horizDist) * horizSpeed;
+
+  // ---- Build stone mesh ----
+  const mesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.1, 6, 6),
+    new THREE.MeshStandardMaterial({ color: 0xb0a890, roughness: 1 })
+  );
+  mesh.position.copy(start);
+  mesh.castShadow = true;
+  scene.add(mesh);
+
+  stones.push({
+    mesh,
+    vx, vy, vz,
+    life: 3,
+    aimedMetal: targetMetal,
+  });
+
+  tone(260, 0.08, 0.05, 'square');
+  updateUI();
+}
+
+function tryHitMetal(m) {
+  if (m.hit) return;
+  m.hit = true;
+  m.flash = 1;
+  m.mesh.material.color.set(0xc9a227);
+  m.mesh.material.emissive = new THREE.Color(0xffcc44);
+  m.mesh.material.emissiveIntensity = 2;
+  if (m.marker) m.marker.material.opacity = 0.05;
+
+  tone(160, 0.4, 0.12, 'square');
+  setTimeout(() => tone(220, 0.25, 0.08, 'triangle'), 60);
+
+  if (state.phase === 'distract') {
+    state.metalsHit++;
+    for (const g of guards) {
+      if (Math.hypot(g.pos.x - m.pos.x, g.pos.z - m.pos.z) < 30) {
+        g.patrol = [
+          new THREE.Vector3(m.pos.x - 2, 0, m.pos.z),
+          new THREE.Vector3(m.pos.x + 2, 0, m.pos.z + 2),
+        ];
+        g.idx = 0;
+        g.dir.set(1, 0, 0);
+      }
+    }
+    showToast(`🔔 فلز ${toPersian(state.metalsHit)} منحرف شد.`, 1800);
+    if (state.metalsHit >= 2) {
+      state.phase = 'return';
+      setPhaseMessage('هدف جدید', 'به خانه برگرد. لیلا تنهاست.');
+      showToast('گشت‌ها منحرف شدند. حالا به خانه برگرد.', 3200);
+    }
+    updateUI();
+  }
+}
+
+// ============================================================
+//  INVENTORY
+// ============================================================
+const inventory = {
+  wetCloth: false,
+  notebookCooldown: 0,
+  cansAvailable: 3,
+  cansPlaced: [],
+  keyShown: false,
+  whistleLastUse: -10,
+};
+
+// ============================================================
+//  INPUT — code-based (Persian keyboard safe)
+// ============================================================
+const keys = {};
+const KEY_MAP = {
+  'KeyW': 'w', 'KeyA': 'a', 'KeyS': 's', 'KeyD': 'd',
+  'KeyE': 'e', 'KeyQ': 'q', 'KeyF': 'f',
+  'Digit1': '1', 'Digit2': '2', 'Digit3': '3',
+  'Escape': 'escape', 'Space': ' ',
+  'ShiftLeft': 'shift', 'ShiftRight': 'shift',
+  'ArrowUp': 'arrowup', 'ArrowDown': 'arrowdown',
+  'ArrowLeft': 'arrowleft', 'ArrowRight': 'arrowright',
+};
+function keyFromEvent(e) {
+  return KEY_MAP[e.code] || e.key.toLowerCase();
+}
+
+document.addEventListener('keydown', e => {
+  const k = keyFromEvent(e);
+  keys[k] = true;
+  if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+
+  if (document.getElementById('poem-modal').classList.contains('show')) {
+    if (k === 'escape') closePoem();
+    return;
+  }
+
+  if (!state.started || state.won || state.lost || state.paused) return;
+
+  if (k === 'e') handleInteract();
+  if (k === 'q') useWhistle();
+  if (k === '1') toggleWetCloth();
+  if (k === '2') useNotebook();
+  if (k === '3') placeCan();
+  if (k === 'f') showKey();
+});
+document.addEventListener('keyup', e => { keys[keyFromEvent(e)] = false; });
+
+// Mouse look & click
+canvas.addEventListener('click', () => {
+  if (!state.started || state.won || state.lost || state.paused) return;
+  if (document.pointerLockElement !== canvas) {
+    canvas.requestPointerLock();
+  } else {
+    throwStone();
+  }
+});
+document.addEventListener('mousemove', e => {
+  if (document.pointerLockElement !== canvas) return;
+  if (state.paused) return;
+  player.yaw -= e.movementX * 0.0022;
+  player.pitch -= e.movementY * 0.0022;
+  player.pitch = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, player.pitch));
+});
+
+// ============================================================
+//  STATE
+// ============================================================
+const state = {
+  phase: 'calm_leila',
+  leilaFear: 60,
+  silence: 0,
+  alarm: 0,
+  stoneCount: 8,
+  metalsHit: 0,
+  time: 0,
+  started: false,
+  won: false,
+  lost: false,
+  paused: false,
+  lostReason: '',
+  lastHeartbeat: 0,
+  gasEffect: 0,
+  gasCooldown: 0,
+};
+
+// ============================================================
+//  UI HELPERS
+// ============================================================
+function toPersian(n) {
+  const m = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).split('').map(c => m[+c] || c).join('');
+}
+function showToast(text, dur = 2600, extraClass = '') {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.className = 'show ' + extraClass;
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => { t.className = extraClass; }, dur);
+}
+function setPhaseMessage(title, msg) {
+  document.getElementById('phase-title').textContent = title;
+  document.getElementById('phase-message').textContent = msg;
+  const box = document.getElementById('phase-box');
+  box.classList.add('updated');
+  setTimeout(() => box.classList.remove('updated'), 900);
+}
+function updateUI() {
+  document.getElementById('silence-fill').style.width = state.silence + '%';
+  document.getElementById('alarm-fill').style.width = state.alarm + '%';
+  document.getElementById('leila-fill').style.width = state.leilaFear + '%';
+  document.getElementById('stone-count').textContent = toPersian(state.stoneCount);
+  document.getElementById('metal-count').textContent = toPersian(state.metalsHit) + '/۲';
+  document.getElementById('leila-meter').style.display = state.phase === 'calm_leila' ? '' : 'none';
+  const af = document.getElementById('alert-flash');
+  if (state.alarm > 60) af.classList.add('show'); else af.classList.remove('show');
+
+  const eye = document.getElementById('detect-eye');
+  const anySeen = guards.some(g => isSeenBy(g));
+  if (anySeen) eye.classList.add('show'); else eye.classList.remove('show');
+}
+function updateHotbar() {
+  const wSlot = document.getElementById('slot-whistle');
+  const wCd = 3 - (state.time - inventory.whistleLastUse);
+  if (wCd > 0) {
+    wSlot.classList.add('disabled');
+    wSlot.querySelector('.lbl').textContent = Math.ceil(wCd) + 'ث';
+  } else {
+    wSlot.classList.remove('disabled');
+    wSlot.querySelector('.lbl').textContent = 'سوت';
+  }
+  const cSlot = document.getElementById('slot-cloth');
+  cSlot.classList.toggle('active', inventory.wetCloth);
+
+  const nSlot = document.getElementById('slot-notebook');
+  if (inventory.notebookCooldown > 0) {
+    nSlot.classList.add('disabled');
+    nSlot.querySelector('.lbl').textContent = Math.ceil(inventory.notebookCooldown) + 'ث';
+  } else {
+    nSlot.classList.remove('disabled');
+    nSlot.querySelector('.lbl').textContent = 'دفترچه';
+  }
+  const canSlot = document.getElementById('slot-cans');
+  canSlot.querySelector('.count').textContent = toPersian(inventory.cansAvailable);
+  canSlot.classList.toggle('disabled', inventory.cansAvailable === 0);
+
+  const kSlot = document.getElementById('slot-key');
+  kSlot.classList.toggle('active', inventory.keyShown);
+  const keyAvailable = inventory.keyShown || (near(player.pos, abu.pos, 4) && (state.phase === 'reach_abu' || state.phase === 'distract' || state.phase === 'return'));
+  kSlot.classList.toggle('disabled', !keyAvailable);
+}
+
+// ============================================================
+//  ITEM ACTIONS
+// ============================================================
+function useWhistle() {
+  if (state.won || state.lost || state.paused) return;
+  if (state.time - inventory.whistleLastUse < 3) return;
+  inventory.whistleLastUse = state.time;
+
+  // Sound
+  tone(1200, 0.14, 0.18, 'sine');
+  setTimeout(() => tone(1500, 0.12, 0.14, 'sine'), 160);
+
+  // Screen flash
+  const wf = document.getElementById('whistle-flash');
+  wf.classList.add('show');
+  setTimeout(() => wf.classList.remove('show'), 350);
+
+  // Pulse ring at feet
+  whistlePulse.position.set(player.pos.x, 0.08, player.pos.z);
+  whistlePulse.material.opacity = 1;
+  whistlePulse.userData.t = 0;
+
+  // Peer reports
+  const lines = [];
+  peers.forEach(peer => {
+    peer.waveUntil = state.time + 2.0;
+    const peerVec = new THREE.Vector3(peer.pos.x, 0, peer.pos.z);
+    let nearestG = null, minD = Infinity;
+    for (const g of guards) {
+      const d = peerVec.distanceTo(new THREE.Vector3(g.pos.x, 0, g.pos.z));
+      if (d < minD) { minD = d; nearestG = g; }
+    }
+    if (!nearestG || minD > 16) {
+      lines.push(`${peer.name}: نزدیک من امنه.`);
+    } else {
+      const dx = nearestG.pos.x - peer.pos.x;
+      const dz = nearestG.pos.z - peer.pos.z;
+      let dir;
+      if (Math.abs(dx) > Math.abs(dz)) dir = dx > 0 ? 'شرق' : 'غرب';
+      else dir = dz > 0 ? 'جنوب' : 'شمال';
+      lines.push(`${peer.name}: گاردی سمت ${dir}.`);
+    }
+  });
+
+  const log = document.getElementById('radio-log');
+  const linesEl = document.getElementById('radio-lines');
+  linesEl.innerHTML = lines.map(l => `<div class="r-line">${l}</div>`).join('');
+  log.classList.add('show');
+  clearTimeout(useWhistle._logTm);
+  useWhistle._logTm = setTimeout(() => log.classList.remove('show'), 5000);
+
+  showToast('📯 ' + lines.join('  '), 3500, 'whistle');
+}
+
+function toggleWetCloth() {
+  if (state.won || state.lost || state.paused) return;
+  inventory.wetCloth = !inventory.wetCloth;
+  document.getElementById('cloth-overlay').classList.toggle('active', inventory.wetCloth);
+  tone(inventory.wetCloth ? 600 : 400, 0.1, 0.04, 'sine');
+  showToast(inventory.wetCloth ? 'پارچه خیس روی صورت. از گاز در امانی.' : 'پارچه خیس برداشته شد.', 1600);
+  updateHotbar();
+}
+
+function useNotebook() {
+  if (state.won || state.lost || state.paused) return;
+  if (inventory.notebookCooldown > 0) {
+    showToast(`دفترچه هنوز آماده نیست (${Math.ceil(inventory.notebookCooldown)}ث)`, 1400);
+    return;
+  }
+  inventory.notebookCooldown = 25;
+  state.leilaFear = Math.max(0, state.leilaFear - 20);
+  document.getElementById('poem-modal').classList.add('show');
+  state.paused = true;
+  if (document.pointerLockElement) document.exitPointerLock();
+  tone(440, 0.3, 0.04, 'sine');
+  updateHotbar();
+}
+function closePoem() {
+  document.getElementById('poem-modal').classList.remove('show');
+  state.paused = false;
+  if (state.started && !state.won && !state.lost) canvas.requestPointerLock();
+}
+document.getElementById('poem-modal').addEventListener('click', e => {
+  if (e.target.id === 'poem-modal') closePoem();
+});
+
+function placeCan() {
+  if (state.won || state.lost || state.paused) return;
+  if (inventory.cansAvailable <= 0) { showToast('قوطی هشدار تمام شد.', 1400); return; }
+  inventory.cansAvailable--;
+  const dir = new THREE.Vector3();
+  camera.getWorldDirection(dir);
+  const px = player.pos.x + dir.x * 1.6;
+  const pz = player.pos.z + dir.z * 1.6;
+
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.12, 0.25, 8),
+    new THREE.MeshStandardMaterial({ color: 0xa0a0a0, metalness: 0.8, roughness: 0.4 })
+  );
+  mesh.position.set(px, 0.15, pz);
+  mesh.castShadow = true;
+  scene.add(mesh);
+
+  inventory.cansPlaced.push({
+    pos: new THREE.Vector3(px, 0.15, pz),
+    mesh, triggered: false,
+  });
+  tone(500, 0.08, 0.04, 'triangle');
+  showToast('قوطی هشدار گذاشته شد.', 1600);
+  updateHotbar();
+}
+
+function showKey() {
+  if (state.won || state.lost || state.paused) return;
+  if (!near(player.pos, abu.pos, 4)) { showToast('باید نزدیک ابوخالد باشی.', 1400); return; }
+  if (inventory.keyShown) return;
+  if (state.phase !== 'reach_abu' && state.phase !== 'distract' && state.phase !== 'return') return;
+  inventory.keyShown = true;
+  document.getElementById('slot-key').classList.add('active');
+  showToast('ابوخالد: «این کلید... کلید خونه‌ی جدت توی حیفاست. یه روزی برمی‌گردیم. اینو نگه دار. یه نشانه‌ست — راهی که فقط ما بلدیم.»', 6500);
+  tone(660, 0.4, 0.05, 'sine');
+  setTimeout(() => tone(880, 0.4, 0.05, 'sine'), 200);
+  setTimeout(() => tone(1100, 0.6, 0.05, 'sine'), 400);
+}
+
+// ============================================================
+//  INTERACTION
+// ============================================================
+function near(a, b, r = 2.2) {
+  return Math.hypot(a.x - b.x, a.z - b.z) < r;
+}
+
+function advancePhaseIfReady() {
+  if (state.phase === 'calm_leila' && state.leilaFear <= 8) {
+    state.phase = 'reach_abu';
+    setPhaseMessage('هدف جدید', 'به خانه ابوخالد برو (سمت راست). از دید گشت دوری کن.');
+    showToast('لیلا آرام شد. حالا به ابوخالد خبر بده.', 3400);
+    updateUI();
+    return true;
+  }
+  return false;
+}
+
+function handleInteract() {
+  // Calm Leila
+  if (state.phase === 'calm_leila' && near(player.pos, leila.pos, 3.5)) {
+    state.leilaFear = Math.max(0, state.leilaFear - 25);
+    tone(420, 0.18, 0.06, 'sine');
+    showToast('«هیچ‌کس منو نمی‌بره. من اینجام. بخواب.»', 1300);
+    advancePhaseIfReady();
+    updateUI();
+    return;
+  }
+
+  // Reach Abu Khaled
+  if (state.phase === 'reach_abu') {
+    if (near(player.pos, abu.pos, 3.5)) {
+      state.phase = 'distract';
+      metals.forEach(m => {
+        m.hit = false;
+        m.flash = 0;
+        m.mesh.material.color.set(0x8890a0);
+        m.mesh.material.emissive = new THREE.Color(0x000000);
+        m.mesh.material.emissiveIntensity = 0;
+        if (m.marker) m.marker.material.opacity = 0.55;
+      });
+      state.metalsHit = 0;
+      setPhaseMessage('هدف جدید', 'با کلیک روی بشکه‌های فلزی، صدا ایجاد کن. ۲ فلز.');
+      showToast('ابوخالد: «سنگ رو به دیوار بزن، نه به آدم. صدا بلند کن تا گشت‌ها حواسشون پرت شه.»', 5000);
+      tone(500, 0.25, 0.06, 'triangle');
+      updateUI();
+    } else {
+      showToast('برای تعامل باید به ابوخالد نزدیک‌تر بروی.', 1800);
+    }
+    return;
+  }
+
+  // Return to Leila
+  if (state.phase === 'return' && near(player.pos, leila.pos, 3.5)) {
+    winGame();
+    return;
+  }
+}
+
+// ============================================================
+//  COLLISION / LOS
+// ============================================================
+function collides(x, z, r) {
+  for (const b of solidColliders) {
+    const cx = Math.max(b.minX, Math.min(x, b.maxX));
+    const cz = Math.max(b.minZ, Math.min(z, b.maxZ));
+    if (Math.hypot(x - cx, z - cz) < r) return true;
+  }
+  return false;
+}
+function segmentBlocked(a, b) {
+  const steps = 22;
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps;
+    const x = a.x + (b.x - a.x) * t;
+    const z = a.z + (b.z - a.z) * t;
+    for (const bl of solidColliders) {
+      if (x > bl.minX && x < bl.maxX && z > bl.minZ && z < bl.maxZ) return true;
+    }
+  }
+  return false;
+}
+function isSeenBy(g) {
+  const dx = player.pos.x - g.pos.x;
+  const dz = player.pos.z - g.pos.z;
+  const d = Math.hypot(dx, dz);
+  if (d >= g.visionRange || d < 0.01) return false;
+  const px = dx / d, pz = dz / d;
+  const dot = px * g.dir.x + pz * g.dir.z;
+  const ang = Math.acos(Math.max(-1, Math.min(1, dot)));
+  if (ang >= g.visionAngle / 2) return false;
+  return !segmentBlocked(g.pos, player.pos);
+}
+
+// ============================================================
+//  GAS
+// ============================================================
+function triggerGas() {
+  if (state.gasEffect > 0) return;
+  state.gasCooldown = 18;
+  let nearest = guards[0];
+  for (const g of guards) {
+    const d1 = g.pos.distanceTo(player.pos);
+    const d2 = nearest.pos.distanceTo(player.pos);
+    if (d1 < d2) nearest = g;
+  }
+  const canister = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.08, 0.08, 0.2, 8),
+    new THREE.MeshStandardMaterial({ color: 0x808080, metalness: 0.7 })
+  );
+  canister.position.set(nearest.pos.x, 1.2, nearest.pos.z);
+  scene.add(canister);
+  const start = canister.position.clone();
+  const target = player.pos.clone();
+  target.y = 0.5;
+  let t = 0;
+  const dur = 0.8;
+  const gasAnim = () => {
+    t += 1/60;
+    const k = Math.min(1, t / dur);
+    canister.position.lerpVectors(start, target, k);
+    canister.position.y += Math.sin(k * Math.PI) * 2;
+    if (k < 1) requestAnimationFrame(gasAnim);
+    else { scene.remove(canister); createGasCloud(target); }
+  };
+  gasAnim();
+}
+function createGasCloud(pos) {
+  const cloud = new THREE.Mesh(
+    new THREE.SphereGeometry(1.4, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xc8c87a, transparent: true, opacity: 0.55, depthWrite: false })
+  );
+  cloud.position.copy(pos);
+  scene.add(cloud);
+  let life = 6;
+  let lastT = performance.now();
+  const cloudAnim = () => {
+    const now = performance.now();
+    const dt = (now - lastT) / 1000;
+    lastT = now;
+    life -= dt;
+    cloud.scale.setScalar(1 + (6 - life) * 0.35);
+    cloud.material.opacity = Math.max(0, life / 6) * 0.55;
+    if (life > 0) requestAnimationFrame(cloudAnim);
+    else scene.remove(cloud);
+  };
+  requestAnimationFrame(cloudAnim);
+  tone(220, 0.5, 0.07, 'sawtooth');
+  if (!inventory.wetCloth) {
+    document.getElementById('gas-overlay').classList.add('active');
+    state.gasEffect = 6;
+    showToast('گاز اشک‌آور! پارچه خیس را بگذار (1)', 3000);
+  } else {
+    showToast('پارچه خیس از تو محافظت کرد.', 2000);
+  }
+}
+
+// ============================================================
+//  UPDATE
+// ============================================================
+function update(dt) {
+  if (!state.started || state.won || state.lost || state.paused) return;
+  state.time += dt;
+
+  if (inventory.notebookCooldown > 0) inventory.notebookCooldown -= dt;
+  if (state.gasCooldown > 0) state.gasCooldown -= dt;
+
+  // Movement
+  const run = keys.shift;
+  const speedMult = inventory.wetCloth ? 0.8 : 1.0;
+  const speed = (run ? 6.0 : 2.8) * speedMult;
+  let fwd = 0, side = 0;
+  if (keys.w || keys.arrowup) fwd += 1;
+  if (keys.s || keys.arrowdown) fwd -= 1;
+  if (keys.a || keys.arrowleft) side -= 1;
+  if (keys.d || keys.arrowright) side += 1;
+
+  const walking = fwd !== 0 || side !== 0;
+  if (walking) {
+    const len = Math.hypot(fwd, side);
+    fwd /= len; side /= len;
+    const sinY = Math.sin(player.yaw);
+    const cosY = Math.cos(player.yaw);
+    const dx = -sinY * fwd + cosY * side;
+    const dz = -cosY * fwd - sinY * side;
+
+    const nx = player.pos.x + dx * speed * dt;
+    const nz = player.pos.z + dz * speed * dt;
+    if (!collides(nx, player.pos.z, player.radius)) player.pos.x = nx;
+    if (!collides(player.pos.x, nz, player.radius)) player.pos.z = nz;
+    player.pos.x = Math.max(-35, Math.min(35, player.pos.x));
+    player.pos.z = Math.max(-22, Math.min(22, player.pos.z));
+
+    if (run) state.silence = Math.min(100, state.silence + 32 * dt);
+    else state.silence = Math.min(100, state.silence + 3 * dt);
+    player.headBob += dt * (run ? 14 : 8);
+  } else {
+    state.silence = Math.max(0, state.silence - 24 * dt);
+  }
+
+  // --- Leila fear ---
+  if (state.phase === 'calm_leila') {
+    state.leilaFear = Math.min(100, state.leilaFear + 1.0 * dt);
+    if (near(player.pos, leila.pos, 3.5)) {
+      state.leilaFear = Math.max(0, state.leilaFear - 5.0 * dt);
+    }
+    advancePhaseIfReady();
+  }
+
+  // --- Proximity rings ---
+  if (state.phase === 'calm_leila') {
+    const dL = Math.hypot(player.pos.x - leila.pos.x, player.pos.z - leila.pos.z);
+    leilaRing.position.set(leila.pos.x, 0.05, leila.pos.z);
+    leilaRing.material.opacity = dL < 6 ? Math.max(0, 1 - dL / 6) * 0.8 : 0;
+    leilaRing.scale.setScalar(1 + Math.sin(state.time * 3) * 0.08);
+  } else {
+    leilaRing.material.opacity = 0;
+  }
+  if (state.phase === 'reach_abu') {
+    const dA = Math.hypot(player.pos.x - abu.pos.x, player.pos.z - abu.pos.z);
+    abuRing.position.set(abu.pos.x, 0.05, abu.pos.z);
+    abuRing.material.opacity = dA < 6 ? Math.max(0, 1 - dA / 6) * 0.8 : 0;
+    abuRing.scale.setScalar(1 + Math.sin(state.time * 3) * 0.08);
+  } else {
+    abuRing.material.opacity = 0;
+  }
+
+  animateHumanoid(leilaGroup, state.time, 0, 5, state.leilaFear > 55);
+  leilaGroup.rotation.y = Math.atan2(player.pos.x - leila.pos.x, player.pos.z - leila.pos.z);
+
+  animateHumanoid(abuGroup, state.time, 0, 5);
+  if (near(player.pos, abu.pos, 8)) {
+    abuGroup.rotation.y = Math.atan2(player.pos.x - abu.pos.x, player.pos.z - abu.pos.z);
+  }
+
+  // --- Peers ---
+  peers.forEach(p => {
+    if (p.waveUntil > state.time) {
+      const phase = (state.time - (p.waveUntil - 2.0)) * 8;
+      p.group.userData.armR.rotation.x = Math.sin(phase) * 0.6 - 1.8;
+      p.group.userData.armR.rotation.z = Math.sin(phase * 1.3) * 0.3;
+    } else {
+      p.group.userData.armR.rotation.x *= 0.9;
+      p.group.userData.armR.rotation.z *= 0.9;
+    }
+    if (p.lantern) {
+      const flick = 0.85 + Math.sin(state.time * 4 + p.pos.x) * 0.12;
+      p.lantern.material.color.setRGB(flick, 0.8 * flick, 0.4 * flick);
+    }
+  });
+
+  // --- Guards patrol ---
+  for (const g of guards) {
+    const wp = g.patrol[g.idx];
+    const dx = wp.x - g.pos.x, dz = wp.z - g.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.2) g.idx = (g.idx + 1) % g.patrol.length;
+    else {
+      const step = Math.min(d, g.speed * dt);
+      g.pos.x += (dx / d) * step;
+      g.pos.z += (dz / d) * step;
+      g.dir.set(dx / d, 0, dz / d);
+    }
+    g.group.position.copy(g.pos);
+    const gRot = Math.atan2(g.dir.x, g.dir.z);
+    let gDiff = gRot - g.group.rotation.y;
+    while (gDiff > Math.PI) gDiff -= Math.PI * 2;
+    while (gDiff < -Math.PI) gDiff += Math.PI * 2;
+    g.group.rotation.y += gDiff * Math.min(1, dt * 6);
+    animateHumanoid(g.group, state.time, 1, 5);
+    g.cone.position.set(g.pos.x, 0.06, g.pos.z);
+    g.cone.rotation.y = Math.atan2(g.dir.x, g.dir.z);
+    if (g.flashLight) g.flashLight.intensity = 0.6;
+  }
+
+  // --- Detection ---
+  let seenNow = false;
+  for (const g of guards) {
+    if (isSeenBy(g)) {
+      seenNow = true;
+      const d = Math.hypot(player.pos.x - g.pos.x, player.pos.z - g.pos.z);
+      const intensity = 1 - (d / g.visionRange) * 0.35;
+      state.alarm = Math.min(100, state.alarm + 34 * dt * intensity);
+      g.cone.material.opacity = 0.32;
+      if (g.flashLight) g.flashLight.intensity = 1.4;
+    } else {
+      g.cone.material.opacity = 0.16;
+      if (g.flashLight) g.flashLight.intensity = 0.6;
+    }
+  }
+  if (!seenNow) state.alarm = Math.max(0, state.alarm - 18 * dt);
+
+  // --- Tear gas ---
+  if (state.alarm > 50 && state.gasCooldown <= 0 && state.gasEffect <= 0 && Math.random() < dt * 0.35) {
+    triggerGas();
+  }
+  if (state.gasEffect > 0) {
+    state.gasEffect -= dt;
+    state.silence = Math.min(100, state.silence + 18 * dt);
+    if (state.gasEffect <= 0) document.getElementById('gas-overlay').classList.remove('active');
+  }
+
+  if (state.alarm >= 100) { loseGame('یک سرباز تو را دید. دستگیر شدی.'); return; }
+
+  // --- Heartbeat ---
+  let nearGuard = false;
+  for (const g of guards) {
+    if (Math.hypot(g.pos.x - player.pos.x, g.pos.z - player.pos.z) < 5.5) { nearGuard = true; break; }
+  }
+  if (nearGuard && state.time - state.lastHeartbeat > 0.9) {
+    tone(55, 0.16, 0.07, 'sine');
+    setTimeout(() => tone(62, 0.14, 0.05, 'sine'), 210);
+    state.lastHeartbeat = state.time;
+  }
+
+  // --- Warning cans ---
+  for (const can of inventory.cansPlaced) {
+    if (can.triggered) continue;
+    for (const g of guards) {
+      const d = Math.hypot(g.pos.x - can.pos.x, g.pos.z - can.pos.z);
+      if (d < 1.4) {
+        can.triggered = true;
+        tone(400, 0.15, 0.08, 'square');
+        setTimeout(() => tone(340, 0.12, 0.06, 'square'), 90);
+        showToast(`🥫 قوطی هشدار به صدا افتاد — گشت به سمت آن رفت.`, 2600);
+        can.mesh.material.color.set(0xc9a227);
+        setTimeout(() => scene.remove(can.mesh), 4000);
+        for (const gg of guards) {
+          if (Math.hypot(gg.pos.x - can.pos.x, gg.pos.z - can.pos.z) < 15) {
+            gg.patrol = [
+              new THREE.Vector3(can.pos.x - 1, 0, can.pos.z),
+              new THREE.Vector3(can.pos.x + 1, 0, can.pos.z + 1),
+            ];
+            gg.idx = 0;
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  // ===== Stones physics — collision checked EVERY frame =====
+  for (let i = stones.length - 1; i >= 0; i--) {
+    const s = stones[i];
+    s.vy -= 22 * dt;
+    s.mesh.position.x += s.vx * dt;
+    s.mesh.position.y += s.vy * dt;
+    s.mesh.position.z += s.vz * dt;
+    s.life -= dt;
+
+    const px = s.mesh.position.x;
+    const py = s.mesh.position.y;
+    const pz = s.mesh.position.z;
+
+    // (A) Check against every metal (cylinder test, every frame)
+    let consumed = false;
+    for (const m of metals) {
+      if (m.hit) continue;
+      const dxM = px - m.pos.x;
+      const dzM = pz - m.pos.z;
+      const horizDist = Math.hypot(dxM, dzM);
+      const isAimed = (s.aimedMetal === m);
+      const radius = isAimed ? 1.1 : 0.7;
+      if (horizDist < radius && py > -0.15 && py < 1.2) {
+        tryHitMetal(m);
+        scene.remove(s.mesh);
+        stones.splice(i, 1);
+        consumed = true;
+        break;
+      }
+    }
+    if (consumed) continue;
+
+    // (B) Ground collision
+    if (py < 0.1) {
+      tone(120, 0.12, 0.05, 'square');
+      // Secondary: if landed very near a metal, still register
+      for (const m of metals) {
+        if (m.hit) continue;
+        const dxM = px - m.pos.x;
+        const dzM = pz - m.pos.z;
+        if (Math.hypot(dxM, dzM) < 0.95) {
+          tryHitMetal(m);
+          break;
+        }
+      }
+      scene.remove(s.mesh);
+      stones.splice(i, 1);
+      continue;
+    }
+
+    // (C) Wall collision
+    let hitWall = false;
+    for (const bl of solidColliders) {
+      if (px > bl.minX && px < bl.maxX && pz > bl.minZ && pz < bl.maxZ && py < bl.h) {
+        hitWall = true;
+        break;
+      }
+    }
+    if (hitWall) {
+      scene.remove(s.mesh);
+      stones.splice(i, 1);
+      tone(100, 0.08, 0.04, 'square');
+      continue;
+    }
+
+    // (D) Expire
+    if (s.life <= 0) {
+      scene.remove(s.mesh);
+      stones.splice(i, 1);
+    }
+  }
+
+  // Metal flash decay
+  for (const m of metals) {
+    if (m.flash > 0) {
+      m.flash = Math.max(0, m.flash - dt * 2);
+      if (!m.hit) {
+        m.mesh.material.emissive = new THREE.Color(0xffcc44).multiplyScalar(m.flash * 2);
+        m.mesh.material.emissiveIntensity = m.flash * 2;
+      }
+    }
+  }
+
+  // Whistle pulse animation
+  if (whistlePulse.material.opacity > 0) {
+    whistlePulse.userData.t += dt;
+    const kp = Math.min(1, whistlePulse.userData.t / 0.9);
+    whistlePulse.scale.setScalar(1 + kp * 22);
+    whistlePulse.material.opacity = (1 - kp) * 1.0;
+  }
+
+  // Crosshair on metal detection
+  {
+    const aimDir = new THREE.Vector3();
+    camera.getWorldDirection(aimDir);
+    const aimRay = new THREE.Raycaster(camera.position.clone(), aimDir, 0.5, 50);
+    const liveMeshes = metals.filter(m => !m.hit).map(m => m.mesh);
+    const ch = document.getElementById('crosshair');
+    let onTarget = false;
+    if (liveMeshes.length > 0) {
+      const hits = aimRay.intersectObjects(liveMeshes, false);
+      onTarget = hits.length > 0;
+    }
+    // Also check aim-assist radius
+    if (!onTarget) {
+      for (const m of metals) {
+        if (m.hit) continue;
+        const toM = new THREE.Vector3(
+          m.pos.x - camera.position.x,
+          0.5 - camera.position.y,
+          m.pos.z - camera.position.z
+        );
+        const proj = toM.dot(aimDir);
+        if (proj < 0.4 || proj > 55) continue;
+        const closest = camera.position.clone().add(aimDir.clone().multiplyScalar(proj));
+        const miss = Math.hypot(m.pos.x - closest.x, 0.5 - closest.y, m.pos.z - closest.z);
+        if (miss < 1.6) { onTarget = true; break; }
+      }
+    }
+    ch.classList.toggle('on-target', onTarget);
+  }
+
+  // Interact hint
+  let showHint = false;
+  if (state.phase === 'calm_leila' && near(player.pos, leila.pos, 3.5)) showHint = true;
+  if (state.phase === 'reach_abu' && near(player.pos, abu.pos, 3.5)) showHint = true;
+  if (state.phase === 'return' && near(player.pos, leila.pos, 3.5)) showHint = true;
+  document.getElementById('interact-hint').classList.toggle('show', showHint);
+
+  updateUI();
+  updateHotbar();
+}
+
+// ============================================================
+//  FIRST-PERSON CAMERA
+// ============================================================
+function updateCamera(dt) {
+  if (!state.started) {
+    const t = performance.now() * 0.0003;
+    camera.position.set(Math.cos(t) * 22, 20, Math.sin(t) * 22);
+    camera.lookAt(0, 0, -8);
+    return;
+  }
+
+  const anyMove = keys.w || keys.s || keys.a || keys.d ||
+                  keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright;
+  const bob = (state.silence > 0 && anyMove) ? Math.sin(player.headBob) * 0.045 : 0;
+
+  camera.position.set(
+    player.pos.x,
+    1.6 + bob,
+    player.pos.z
+  );
+
+  const dir = new THREE.Vector3(
+    -Math.sin(player.yaw) * Math.cos(player.pitch),
+    Math.sin(player.pitch),
+    -Math.cos(player.yaw) * Math.cos(player.pitch)
+  );
+  camera.lookAt(
+    camera.position.x + dir.x,
+    camera.position.y + dir.y,
+    camera.position.z + dir.z
+  );
+
+  if (state.alarm > 60) {
+    camera.rotation.z += (Math.random() - 0.5) * 0.004;
+  }
+}
+
+// ============================================================
+//  END STATES
+// ============================================================
+function loseGame(reason) {
+  if (state.lost || state.won) return;
+  state.lost = true;
+  state.lostReason = reason;
+  if (document.pointerLockElement) document.exitPointerLock();
+  tone(120, 1.0, 0.15, 'sawtooth');
+  setTimeout(() => showEndScreen(false), 600);
+}
+function winGame() {
+  if (state.won || state.lost) return;
+  state.won = true;
+  if (document.pointerLockElement) document.exitPointerLock();
+  tone(523, 0.5, 0.08, 'sine');
+  setTimeout(() => tone(659, 0.5, 0.08, 'sine'), 200);
+  setTimeout(() => tone(784, 0.8, 0.08, 'sine'), 400);
+  setTimeout(() => showEndScreen(true), 1400);
+}
+function showEndScreen(won) {
+  const es = document.getElementById('end-screen');
+  const kicker = document.getElementById('end-kicker');
+  const title = document.getElementById('end-title');
+  const text = document.getElementById('end-text');
+  if (won) {
+    kicker.textContent = 'سپیده‌دم';
+    title.textContent = 'زنده ماندی';
+    let msg = 'آن شب، ندیم سنگ پرتاب نکرد — مگر به دیوار. اما کاری کرد که هیچ سنگی نمی‌توانست بکند: کوچه را بیدار نگه داشت.';
+    if (state.metalsHit >= 2) msg += ' گشت‌ها منحرف شدند، بی‌آنکه کسی زخمی شود.';
+    if (inventory.keyShown) msg += ' کلید خانه‌ی قدیمی حالا در دست اوست.';
+    if (state.alarm > 55) msg += ' لحظه‌هایی بود که نزدیک بود دیده شود. اما برگشت.';
+    text.textContent = msg;
+  } else {
+    kicker.textContent = 'دستگیری';
+    title.textContent = 'شب تمام نشد';
+    text.textContent = state.lostReason + ' انتفاضه ادامه دارد، اما این شب برای تو تمام شد.';
+  }
+  es.style.display = 'flex';
+}
+
+// ============================================================
+//  LOOP
+// ============================================================
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  update(dt);
+  updateCamera(dt);
+
+  warmLightPositions.forEach((pl, i) => {
+    const flick = 0.85 + Math.sin(state.time * 3 + i) * 0.08 + Math.sin(state.time * 7.3 + i * 2) * 0.05;
+    if (!pl.userData.baseIntensity) pl.userData.baseIntensity = pl.intensity;
+    pl.intensity = pl.userData.baseIntensity * flick;
+  });
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ============================================================
+//  START
+// ============================================================
+window.startGame = function() {
+  initAudio();
+  document.getElementById('start-screen').style.display = 'none';
+  state.started = true;
+  setPhaseMessage('هدف اول', 'لیلا را آرام کن — نزدیک او E را چند بار بزن.');
+  showToast('WASD حرکت · ماوس نگاه · E تعامل · Q سوت · 1 پارچه · 2 دفترچه · 3 قوطی', 6000);
+  updateUI();
+  updateHotbar();
+  tone(330, 0.35, 0.05, 'sine');
+  canvas.requestPointerLock();
+};
+
+setTimeout(() => {
+  const l = document.getElementById('loading');
+  if (l) l.style.display = 'none';
+}, 400);
+
+</script>
+</body>
+</html>

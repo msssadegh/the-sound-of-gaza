@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>میان دو آتش — قسمت 2: کمپ دیوید</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4a04a;--gold2:#f0c870;--paper:#ece6da;--red:#b03a2e;--green:#3d8b5f;--amber:#d99a2b}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05070a;color:var(--paper);font-family:'Vazirmatn',Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
+.hidden{display:none!important}
+#game{position:fixed;inset:0;cursor:grab;z-index:0}
+#game.dragging{cursor:grabbing}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#topbar{position:absolute;top:0;left:0;right:0;padding:14px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.meter{width:200px}
+.meter .label{display:block;font-size:11.5px;letter-spacing:.5px;opacity:.6;margin-bottom:6px}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;width:50%;border-radius:3px;transition:width .4s ease,background .4s ease}
+#domFill{background:linear-gradient(90deg,#5a7a40,#8aa860)}
+#timeFill{background:linear-gradient(90deg,#b03a2e,#d99a2b)}
+#timer{font-size:26px;font-weight:300;letter-spacing:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(212,160,74,.4);opacity:.92;min-width:105px;text-align:center;align-self:center}
+#timer.warn{color:#e06a55;text-shadow:0 0 26px rgba(224,106,85,.6)}
+#seasonTag{position:absolute;bottom:12px;left:14px;font-size:10.5px;letter-spacing:2px;opacity:.28;pointer-events:none}
+#crosshair{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);opacity:.5;transition:opacity .2s}
+#crosshair.active{opacity:1}
+#crosshair svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}
+.ring-fg{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .08s linear,stroke .3s;filter:drop-shadow(0 0 6px rgba(212,160,74,.8))}
+#scanLabel{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;font-size:11px;letter-spacing:.5px;white-space:nowrap;color:var(--gold);opacity:0;transition:opacity .3s;text-shadow:0 2px 8px #000}
+#crosshair.active #scanLabel{opacity:.9}
+#barakTag{position:absolute;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .5s;text-align:center;width:180px}
+#barakTag.show{opacity:1}
+.tagName{font-size:12px;letter-spacing:.5px;opacity:.85;margin-bottom:5px;text-shadow:0 2px 10px #000}
+#barakTag .bar{height:4px}
+#trustFill{background:linear-gradient(90deg,#b03a2e,#d99a2b,#3d8b5f);transition:width .4s}
+.emotion{font-size:11px;margin-top:5px;letter-spacing:.5px;opacity:.85;text-shadow:0 2px 10px #000}
+#bubble{position:absolute;transform:translate(-50%,-100%);max-width:300px;background:rgba(14,14,20,.95);border:1px solid rgba(212,160,74,.35);border-radius:10px;padding:11px 15px;font-size:13px;line-height:1.75;opacity:0;transition:opacity .35s;box-shadow:0 10px 40px rgba(0,0,0,.7);backdrop-filter:blur(6px);pointer-events:none}
+#bubble.show{opacity:1}
+#clintonBubble{position:absolute;transform:translate(-50%,-100%);max-width:280px;background:rgba(30,26,20,.96);border:1px solid rgba(180,200,220,.4);border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.7;opacity:0;transition:opacity .4s;box-shadow:0 10px 40px rgba(0,0,0,.7);backdrop-filter:blur(6px);pointer-events:none;color:#d8e2f0}
+#clintonBubble.show{opacity:1}
+#clintonBubble::before{content:"بیل کلینتون";display:block;font-size:10px;opacity:.5;letter-spacing:1px;margin-bottom:4px}
+#note{position:absolute;top:74px;left:50%;transform:translate(-50%,-12px);background:rgba(14,14,20,.95);border:1px solid rgba(212,160,74,.4);border-right:3px solid var(--gold);border-radius:8px;padding:12px 18px;font-size:13px;line-height:1.75;max-width:min(520px,88vw);opacity:0;transition:.4s;box-shadow:0 12px 40px rgba(0,0,0,.7);backdrop-filter:blur(8px);pointer-events:none}
+#note.show{opacity:1;transform:translate(-50%,0)}
+#silenceBar{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:230px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .2s}
+#silenceBar.on{opacity:1}
+#silenceFill{height:100%;width:0%;background:linear-gradient(90deg,#3d8b5f,#d4a04a,#b03a2e);transition:width .05s linear}
+#dialogue{position:absolute;left:50%;bottom:92px;transform:translate(-50%,12px);width:min(640px,92vw);max-height:60vh;overflow-y:auto;opacity:0;pointer-events:none;transition:.28s;z-index:15}
+#dialogue.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#dialogue .opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:14px;line-height:1.7;color:var(--paper);background:rgba(14,14,20,.94);border:1px solid rgba(255,255,255,.12);border-right:3px solid var(--gold);padding:14px 18px;border-radius:8px;margin-bottom:9px;cursor:pointer;transition:.16s;backdrop-filter:blur(8px)}
+#dialogue .opt:hover{background:rgba(212,160,74,.16);border-right-color:var(--gold2);transform:translateX(-4px)}
+#dialogue .opt small{display:block;font-size:11px;opacity:.45;margin-top:4px}
+#dialogue .opt:disabled{opacity:.4;cursor:not-allowed;transform:none;border-right-color:#666}
+#dialogue .opt:disabled:hover{background:rgba(14,14,20,.94);border-right-color:#666}
+#dialogue .head{font-size:12px;opacity:.5;letter-spacing:2px;margin-bottom:12px;text-align:center}
+#actions{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap;justify-content:center;max-width:96vw;z-index:12}
+#actions button{font-family:inherit;font-size:12.5px;color:var(--paper);background:rgba(16,16,22,.85);border:1px solid rgba(255,255,255,.14);padding:10px 15px;border-radius:9px;cursor:pointer;transition:.18s;backdrop-filter:blur(8px);white-space:nowrap}
+#actions button b{color:var(--gold);font-weight:600;margin-left:5px}
+#actions button:hover{background:rgba(212,160,74,.18);border-color:rgba(212,160,74,.55);transform:translateY(-2px)}
+#hallUI{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px;pointer-events:none}
+#hallUI>*{pointer-events:auto}
+#hallProgress{width:min(380px,80vw);height:3px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+#hallProgressFill{height:100%;width:0%;background:var(--gold);transition:width .5s}
+#walkBtn{font-family:inherit;font-size:14px;font-weight:600;color:#0a0a10;background:linear-gradient(180deg,var(--gold2),var(--gold));border:none;padding:13px 38px;border-radius:9px;cursor:pointer;transition:.2s;letter-spacing:.5px}
+#walkBtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,160,74,.35)}
+#hallHint{font-size:11px;opacity:.35;letter-spacing:1px}
+#hallText{position:fixed;inset:0;z-index:25;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16vh;pointer-events:none}
+#hallText p{max-width:580px;font-size:16.5px;line-height:2;opacity:0;transition:opacity 1s;text-shadow:0 2px 24px #000;padding:0 24px;text-align:center}
+#hallText p.show{opacity:.92}
+#vignette{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at center,transparent 42%,rgba(120,20,15,.7) 100%)}
+#titleScreen,#outcomeScreen,#finalCard{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#141410 0%,#05070a 75%);text-align:center;padding:30px;overflow-y:auto}
+#titleScreen h1{font-size:clamp(34px,6.4vw,66px);font-weight:800;letter-spacing:-1px;background:linear-gradient(180deg,#f0e6d2,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+#titleScreen .season{font-size:12px;opacity:.5;letter-spacing:4px;margin-bottom:16px}
+#titleScreen .sub{font-size:14px;opacity:.65;letter-spacing:2px;margin-bottom:22px}
+#titleScreen .prologue{max-width:560px;font-size:14px;line-height:2.05;opacity:.85;margin-bottom:12px}
+#titleScreen .prologue b{color:var(--gold);font-weight:600}
+#titleScreen .desc{max-width:540px;font-size:13px;line-height:2;opacity:.55;margin-bottom:30px;font-style:italic}
+#titleScreen .controls{margin-top:26px;font-size:11.5px;opacity:.4;letter-spacing:.5px;line-height:2}
+#startBtn,#continueBtn{font-family:inherit;font-size:16px;font-weight:600;color:#0a0a10;background:linear-gradient(180deg,var(--gold2),var(--gold));border:none;padding:14px 46px;border-radius:9px;cursor:pointer;transition:.2s;letter-spacing:1px}
+#startBtn:hover,#continueBtn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(212,160,74,.35)}
+#outTitle{font-size:clamp(24px,4.4vw,40px);font-weight:800;margin-bottom:16px;background:linear-gradient(180deg,#f0e6d2,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.5}
+#outBody{max-width:600px;font-size:14.5px;line-height:2.1;opacity:.85;margin-bottom:22px}
+#outHeadline{max-width:600px;font-size:18px;font-weight:600;padding:16px 24px;border-top:2px solid rgba(212,160,74,.5);border-bottom:2px solid rgba(212,160,74,.5);margin-bottom:22px;line-height:1.7}
+#outHeadline small{display:block;font-size:11px;opacity:.4;font-weight:300;letter-spacing:2px;margin-top:8px}
+#outStats{display:flex;gap:30px;margin-bottom:30px;font-size:12.5px;opacity:.65;flex-wrap:wrap;justify-content:center}
+#outStats div{text-align:center}
+#outStats b{display:block;font-size:22px;color:var(--gold);font-weight:600;margin-bottom:3px}
+#finalCard h2{font-size:clamp(20px,3.2vw,32px);font-weight:600;line-height:1.9;max-width:660px;margin-bottom:28px}
+#finalCard .sub{font-size:12px;opacity:.4;letter-spacing:2px;margin-bottom:22px}
+#finalStats{font-size:12.5px;opacity:.55;line-height:2.1;margin-bottom:26px}
+#restartBtn{font-family:inherit;font-size:14px;color:var(--paper);background:transparent;border:1px solid rgba(255,255,255,.25);padding:12px 34px;border-radius:8px;cursor:pointer;transition:.2s}
+#restartBtn:hover{border-color:var(--gold);color:var(--gold)}
+body[data-phase="hallway"] #topbar,body[data-phase="hallway"] #crosshair,body[data-phase="hallway"] #barakTag,body[data-phase="hallway"] #bubble,body[data-phase="hallway"] #clintonBubble,body[data-phase="hallway"] #note,body[data-phase="hallway"] #silenceBar,body[data-phase="hallway"] #dialogue,body[data-phase="hallway"] #actions,body[data-phase="hallway"] #vignette,body[data-phase="hallway"] #seasonTag{display:none!important}
+
+</style>
+</head>
+<body data-phase="title">
+
+<div id="game"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="meter"><span class="label">خیابان فلسطین</span><div class="bar"><div class="fill" id="domFill"></div></div></div>
+    <div id="timer">04:00</div>
+    <div class="meter" style="text-align:left"><span class="label">فشار زمان</span><div class="bar"><div class="fill" id="timeFill"></div></div></div>
+  </div>
+  <div id="crosshair">
+    <svg viewBox="0 0 100 100"><circle class="ring-bg" cx="50" cy="50" r="30"/><circle class="ring-fg" id="scanRing" cx="50" cy="50" r="30"/></svg>
+    <div id="scanLabel">روی صورت باراک نشانه بگیر</div>
+  </div>
+  <div id="barakTag">
+    <div class="tagName">ایهود باراک</div>
+    <div class="bar"><div class="fill" id="trustFill"></div></div>
+    <div class="emotion" id="emotionText">—</div>
+  </div>
+  <div id="bubble"></div>
+  <div id="clintonBubble"></div>
+  <div id="note"></div>
+  <div id="silenceBar"><div id="silenceFill"></div></div>
+  <div id="dialogue"></div>
+  <div id="actions">
+    <button data-action="talk"><b>۱</b> حرف بزن</button>
+    <button data-action="silence"><b>۲</b> سکوت کن</button>
+    <button data-action="note"><b>۳</b> یادداشت</button>
+    <button data-action="leave"><b>۴</b> میز را ترک کن</button>
+  </div>
+  <div id="vignette"></div>
+  <div id="seasonTag">قسمت 2 · کمپ دیوید · جولای ۲۰۰۰</div>
+</div>
+
+<div id="hallUI" class="hidden">
+  <div id="hallProgress"><div id="hallProgressFill"></div></div>
+  <button id="walkBtn" data-action="walk">▶ به جلو برو</button>
+  <div id="hallHint">با دکمه یا کلید W / ↑ هم می‌توانی راه بروی</div>
+</div>
+
+<div id="hallText" class="hidden"><p></p></div>
+
+<div id="titleScreen">
+  <p class="season">قسمت 2</p>
+  <h1>میان دو آتش</h1>
+  <p class="sub">کمپ دیوید · جولای ۲۰۰۰</p>
+  <p class="prologue">
+    هفت سال از اسلو گذشته. <b>رابین ترور شد</b>. نتانیاهو آمد و رفت. حالا <b>ایهود باراک</b> آمده — و <b>کلینتون</b> همه را به جنگل‌های مریلند آورده. دو هفته، یک میز چوبی، و یک پیشنهاد که هیچ‌کس نمی‌گوید «سخاوتمندانه» یعنی چه.
+  </p>
+  <p class="desc">
+    اگر اینجا شکست بخورد، خیابان منفجر می‌شود. اگر موفق شود، قدس تقسیم می‌شود. و تو باید بین این دو، یک کلمه پیدا کنی.
+  </p>
+  <button id="startBtn" data-action="start">شروع مذاکره — کمپ دیوید</button>
+  <div class="controls">
+    کشیدن ماوس = نگاه کردن &nbsp;·&nbsp; نشانه‌گیری روی صورت باراک = اسکن<br>
+    ۱ حرف بزن &nbsp;·&nbsp; ۲ سکوت &nbsp;·&nbsp; ۳ یادداشت &nbsp;·&nbsp; ۴ ترک میز &nbsp;·&nbsp; Enter = تصمیم نهایی
+  </div>
+</div>
+
+<div id="outcomeScreen" class="hidden">
+  <h2 id="outTitle"></h2>
+  <p id="outBody"></p>
+  <div id="outHeadline"></div>
+  <div id="outStats"></div>
+  <button id="continueBtn" data-action="continue">ادامه — مسیر جنگل</button>
+</div>
+
+<div id="finalCard" class="hidden">
+  <p class="sub">پایان قسمت 2 · پروندهٔ باز</p>
+  <h2>«آیا او قهرمان بود، خائن، یا فقط یک انسان؟»</h2>
+  <div id="finalStats"></div>
+  <button id="restartBtn" data-action="restart">از نو</button>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $ = id => document.getElementById(id);
+const mat = (c, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const limb = (from, to, radius, material) => {
+  const dir = new THREE.Vector3().subVectors(to, from);
+  const len = dir.length();
+  const geo = new THREE.CapsuleGeometry(radius, Math.max(len, 0.01), 6, 14);
+  const mesh = new THREE.Mesh(geo, material);
+  mesh.position.copy(from).add(dir.clone().multiplyScalar(0.5));
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  return mesh;
+};
+function projectToScreen(v3) {
+  const v = v3.clone().project(camera);
+  return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, behind: v.z > 1 };
+}
+
+/* ═══ STATE ═══ */
+const G = {
+  phase: 'title',
+  room: {
+    trust: 40, domestic: 65, scan: 0, scanRevealed: false,
+    time: 240, silenceCooldown: 0, silenceActive: false, silenceTimer: 0,
+    dialogueOpen: false, decisionMode: false, decisionDone: false,
+    usedLines: [], bubbleTimer: 0, noteCooldown: 0,
+    clintonTimer: 0, clintonStage: 0,
+  },
+  hallway: { step: 0, targetZ: 0, finished: false },
+  outcome: null,
+};
+
+/* ═══ RENDERER ═══ */
+let renderer, scene, camera;
+let barakGroup, barakHeadGroup, barakFaceTarget, barakChest;
+let clintonGroup, clintonHeadGroup, clintonChest;
+let playerGroup, hallwayPlayer;
+let yaw = 0, pitch = 0, dragging = false;
+const clock = new THREE.Clock();
+
+renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+$('game').appendChild(renderer.domElement);
+
+window.addEventListener('resize', () => {
+  if (!camera) return;
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function setPhase(p) { G.phase = p; document.body.dataset.phase = p; }
+function showEl(id) { $(id).classList.remove('hidden'); }
+function hideEl(id) { $(id).classList.add('hidden'); }
+function showBubble(text, dur = 4.5) {
+  const el = $('bubble');
+  el.textContent = text;
+  el.classList.add('show');
+  G.room.bubbleTimer = dur;
+}
+function showNote(text, dur = 7) {
+  const el = $('note');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(showNote._t);
+  showNote._t = setTimeout(() => el.classList.remove('show'), dur * 1000);
+}
+function showClinton(text, dur = 6) {
+  const el = $('clintonBubble');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(showClinton._t);
+  showClinton._t = setTimeout(() => el.classList.remove('show'), dur * 1000);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HUMAN FACTORY
+   ═══════════════════════════════════════════════════════════ */
+function buildHumanHead(opts) {
+  const { skin, hair, mode, hasKeffiyeh } = opts;
+  const head = new THREE.Group();
+  const skinMat = mat(skin, 0.65);
+  const hairMat = mat(hair, 0.95);
+  const eyeWhite = new THREE.MeshStandardMaterial({ color: 0xf2ede4, roughness: 0.35 });
+  const irisMat = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.3 });
+  const pupilMat = new THREE.MeshStandardMaterial({ color: 0x0a0805, roughness: 0.2 });
+  const lipMat = mat(0x9a5a4a, 0.7);
+  const faceMat = mat(0x2a2018, 0.4, 0.5);
+
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.145, 32, 32), skinMat);
+  skull.scale.set(0.94, 1.08, 0.94);
+  head.add(skull);
+
+  const jaw = new THREE.Mesh(new THREE.SphereGeometry(0.10, 20, 20), skinMat);
+  jaw.position.set(0, -0.055, 0.025);
+  jaw.scale.set(0.92, 0.82, 1.0);
+  head.add(jaw);
+
+  [-0.075, 0.075].forEach(x => {
+    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), skinMat);
+    cheek.position.set(x, -0.015, 0.075);
+    cheek.scale.set(0.85, 0.65, 0.7);
+    head.add(cheek);
+  });
+
+  [-0.048, 0.048].forEach(x => {
+    const socket = new THREE.Mesh(new THREE.SphereGeometry(0.021, 14, 14), eyeWhite);
+    socket.position.set(x, 0.018, 0.114);
+    socket.scale.set(1, 1.15, 0.55);
+    head.add(socket);
+    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.012, 12, 12), irisMat);
+    iris.position.set(x, 0.018, 0.127);
+    head.add(iris);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 8), pupilMat);
+    pupil.position.set(x, 0.018, 0.133);
+    head.add(pupil);
+    const lid = new THREE.Mesh(
+      new THREE.SphereGeometry(0.022, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5),
+      skinMat
+    );
+    lid.position.set(x, 0.020, 0.116);
+    lid.scale.set(1, 0.6, 0.6);
+    lid.userData.isLid = true;
+    head.add(lid);
+  });
+
+  const browL = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.010, 0.014), hairMat);
+  browL.position.set(-0.048, 0.055, 0.122);
+  browL.rotation.z = 0.10;
+  head.add(browL);
+  const browR = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.010, 0.014), hairMat);
+  browR.position.set(0.048, 0.055, 0.122);
+  browR.rotation.z = -0.10;
+  head.add(browR);
+
+  const noseBridge = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.055, 0.020), skinMat);
+  noseBridge.position.set(0, -0.005, 0.130);
+  head.add(noseBridge);
+  const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 12), skinMat);
+  noseTip.position.set(0, -0.038, 0.140);
+  noseTip.scale.set(1.1, 0.85, 0.9);
+  head.add(noseTip);
+
+  const upperLip = new THREE.Mesh(new THREE.BoxGeometry(0.050, 0.006, 0.008), lipMat);
+  upperLip.position.set(0, -0.072, 0.120);
+  head.add(upperLip);
+  const lowerLip = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.008, 0.010), lipMat);
+  lowerLip.position.set(0, -0.082, 0.119);
+  head.add(lowerLip);
+
+  [-0.140, 0.140].forEach(x => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 12), skinMat);
+    ear.position.set(x, -0.005, 0.012);
+    ear.scale.set(0.45, 1.15, 0.75);
+    head.add(ear);
+  });
+
+  if (mode === 'barak') {
+    [-0.13, 0.13].forEach(x => {
+      const side = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.038, 0.020), hairMat);
+      side.position.set(x, -0.030, 0.055);
+      head.add(side);
+    });
+    [-0.048, 0.048].forEach(x => {
+      const lens = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.0030, 8, 18), faceMat);
+      lens.scale.set(1.3, 0.85, 1);
+      lens.position.set(x, 0.018, 0.135);
+      head.add(lens);
+    });
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.003, 0.003), faceMat);
+    bridge.position.set(0, 0.020, 0.138);
+    head.add(bridge);
+    [-0.076, 0.076].forEach(x => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.003, 0.08), faceMat);
+      arm.position.set(x, 0.018, 0.095);
+      head.add(arm);
+    });
+  } else if (mode === 'clinton') {
+    /* ═══════════════════════════════════════════════════════
+       چهرهٔ بیل کلینتون — بازسازی‌شده و بسیار واضح‌تر
+       ═══════════════════════════════════════════════════════ */
+
+    // ─── موی نقره‌ای موج‌دار — به عقب شانه شده ───
+    const hairMain = new THREE.Mesh(
+      new THREE.SphereGeometry(0.152, 30, 26, 0, Math.PI * 2, 0, Math.PI * 0.60),
+      hairMat
+    );
+    hairMain.position.y = 0.008;
+    hairMain.scale.set(1.01, 1.05, 1.04);
+    head.add(hairMain);
+
+    const frontWave = new THREE.Mesh(
+      new THREE.SphereGeometry(0.150, 26, 22, 0, Math.PI * 2, 0, Math.PI * 0.34),
+      hairMat
+    );
+    frontWave.position.set(0.005, 0.048, 0.015);
+    frontWave.scale.set(0.99, 0.82, 1.00);
+    head.add(frontWave);
+
+    // خط فرق مو
+    const partLine = new THREE.Mesh(
+      new THREE.BoxGeometry(0.003, 0.002, 0.10),
+      new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.9 })
+    );
+    partLine.position.set(-0.015, 0.130, 0.055);
+    partLine.rotation.x = 0.2;
+    head.add(partLine);
+
+    // ─── چشمان آبی درخشان ───
+    [-0.048, 0.048].forEach(x => {
+      const blueIris = new THREE.Mesh(
+        new THREE.SphereGeometry(0.0135, 16, 16),
+        new THREE.MeshStandardMaterial({
+          color: 0x6cb0e0,
+          roughness: 0.2,
+          emissive: 0x2a4a7a,
+          emissiveIntensity: 0.4
+        })
+      );
+      blueIris.position.set(x, 0.018, 0.129);
+      head.add(blueIris);
+
+      const darkPupil = new THREE.Mesh(
+        new THREE.SphereGeometry(0.0065, 12, 12),
+        new THREE.MeshStandardMaterial({ color: 0x080604, roughness: 0.12 })
+      );
+      darkPupil.position.set(x, 0.018, 0.138);
+      head.add(darkPupil);
+
+      const glint = new THREE.Mesh(
+        new THREE.SphereGeometry(0.0022, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.0 })
+      );
+      glint.position.set(x - 0.004, 0.024, 0.143);
+      head.add(glint);
+
+      const brow = new THREE.Mesh(
+        new THREE.BoxGeometry(0.052, 0.011, 0.015),
+        hairMat
+      );
+      brow.position.set(x, 0.058, 0.124);
+      brow.rotation.z = x > 0 ? -0.08 : 0.08;
+      head.add(brow);
+    });
+
+    // ─── بینی برجسته و مشخصهٔ کلینتون ───
+    const noseBridgeC = new THREE.Mesh(
+      new THREE.BoxGeometry(0.024, 0.060, 0.024),
+      skinMat
+    );
+    noseBridgeC.position.set(0, -0.008, 0.132);
+    head.add(noseBridgeC);
+
+    const noseTipC = new THREE.Mesh(
+      new THREE.SphereGeometry(0.024, 16, 16),
+      skinMat
+    );
+    noseTipC.position.set(0, -0.042, 0.148);
+    noseTipC.scale.set(1.3, 0.9, 1.05);
+    head.add(noseTipC);
+
+    // ─── لبخند مشخصهٔ کلینتون ───
+    const smile = new THREE.Mesh(
+      new THREE.TorusGeometry(0.026, 0.0045, 8, 18, Math.PI),
+      lipMat
+    );
+    smile.position.set(0, -0.068, 0.124);
+    smile.rotation.x = -0.35;
+    smile.rotation.z = Math.PI;
+    head.add(smile);
+
+    // ─── چانه و فک مشخص ───
+    const chinC = new THREE.Mesh(
+      new THREE.SphereGeometry(0.052, 16, 16),
+      skinMat
+    );
+    chinC.position.set(0, -0.100, 0.070);
+    chinC.scale.set(1.15, 0.78, 0.92);
+    head.add(chinC);
+
+    // ─── گوش‌های بزرگ‌تر ───
+    [-0.145, 0.145].forEach(x => {
+      const ear = new THREE.Mesh(
+        new THREE.SphereGeometry(0.030, 14, 14),
+        skinMat
+      );
+      ear.position.set(x, -0.005, 0.012);
+      ear.scale.set(0.45, 1.2, 0.8);
+      head.add(ear);
+    });
+  } else if (mode === 'arafat' && hasKeffiyeh) {
+    const keff = new THREE.Mesh(
+      new THREE.SphereGeometry(0.172, 28, 24, 0, Math.PI * 2, 0, Math.PI * 0.62),
+      mat(0x1a1a20, 0.96)
+    );
+    keff.position.y = 0.008;
+    keff.scale.set(1.02, 1.06, 1.04);
+    head.add(keff);
+    const drape = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.24, 0.04), mat(0x1a1a20, 0.96));
+    drape.position.set(0, -0.13, -0.14);
+    head.add(drape);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.165, 0.010, 8, 28), mat(0x2a2a35, 0.9));
+    band.rotation.x = Math.PI / 2;
+    band.position.y = 0.075;
+    head.add(band);
+  }
+  return { head, browL, browR };
+}
+
+/* ── باراک ── */
+function buildBarak() {
+  const g = new THREE.Group();
+  g.position.set(0, 0, 0.12);
+  const skinMat = mat(0xd6b08c, 0.7);
+  const suitMat = mat(0x1a1f2e, 0.9);
+  const shirtMat = mat(0xf0ede4, 0.92);
+
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.55, 14), suitMat);
+  legs.position.set(0, 0.28, 0);
+  g.add(legs);
+  const hips = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.24, 0.42), suitMat);
+  hips.position.set(0, 0.60, 0);
+  g.add(hips);
+  const chest = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.36, 8, 18), suitMat);
+  chest.position.set(0, 0.94, 0);
+  chest.scale.set(1.15, 1, 0.86);
+  chest.castShadow = true;
+  g.add(chest);
+  barakChest = chest;
+
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 20, Math.PI), shirtMat);
+  collar.position.set(0, 1.16, 0.01);
+  collar.rotation.x = Math.PI / 2;
+  g.add(collar);
+
+  const vneck = new THREE.Mesh(new THREE.ConeGeometry(0.070, 0.18, 4), shirtMat);
+  vneck.position.set(0, 1.10, 0.155);
+  vneck.rotation.x = 0.16;
+  vneck.rotation.y = Math.PI / 4;
+  g.add(vneck);
+
+  [-0.085, 0.085].forEach(x => {
+    const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.24, 0.018), suitMat);
+    lapel.position.set(x, 1.06, 0.150);
+    lapel.rotation.x = 0.16;
+    lapel.rotation.z = x > 0 ? -0.16 : 0.16;
+    g.add(lapel);
+  });
+
+  [-0.24, 0.24].forEach(x => {
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.080, 14, 14), suitMat);
+    shoulder.position.set(x, 1.16, 0);
+    shoulder.scale.set(1.1, 0.9, 1);
+    g.add(shoulder);
+  });
+
+  const shoulderL = new THREE.Vector3(-0.24, 1.14, 0);
+  const elbowL = new THREE.Vector3(-0.28, 0.90, 0.22);
+  const handL = new THREE.Vector3(-0.30, 0.82, 0.48);
+  const shoulderR = new THREE.Vector3(0.24, 1.14, 0);
+  const elbowR = new THREE.Vector3(0.28, 0.90, 0.22);
+  const handR = new THREE.Vector3(0.30, 0.82, 0.48);
+  g.add(limb(shoulderL, elbowL, 0.058, suitMat));
+  g.add(limb(elbowL, handL, 0.050, suitMat));
+  g.add(limb(shoulderR, elbowR, 0.058, suitMat));
+  g.add(limb(elbowR, handR, 0.050, suitMat));
+
+  [[handL], [handR]].forEach(([pos]) => {
+    const hand = new THREE.Group();
+    hand.position.copy(pos);
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.022, 0.075), skinMat);
+    hand.add(palm);
+    for (let i = 0; i < 4; i++) {
+      const f = new THREE.Mesh(new THREE.CapsuleGeometry(0.007, 0.045, 4, 6), skinMat);
+      f.position.set(-0.020 + i * 0.013, -0.003, 0.058);
+      f.rotation.x = Math.PI / 2;
+      hand.add(f);
+    }
+    g.add(hand);
+  });
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.072, 0.14, 14), skinMat);
+  neck.position.set(0, 1.22, 0.005);
+  g.add(neck);
+
+  const { head } = buildHumanHead({
+    skin: 0xd6b08c, hair: 0x3a3530, mode: 'barak', hasKeffiyeh: false
+  });
+  head.position.set(0, 1.38, 0.010);
+  g.add(head);
+  barakHeadGroup = head;
+
+  barakFaceTarget = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 8, 8),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  barakFaceTarget.position.set(0, 1.38, 0.10);
+  g.add(barakFaceTarget);
+
+  return g;
+}
+
+/* ── کلینتون — با نور مخصوص و چهرهٔ واضح‌تر ── */
+function buildClinton() {
+  const g = new THREE.Group();
+  g.position.set(-2.0, 0, -0.8);
+  g.rotation.y = 0.6;
+
+  const skinMat = mat(0xe2c2a2, 0.65);
+  const shirtMat = mat(0xf0ede4, 0.92);
+  const pantsMat = mat(0x6a5a40, 0.9);
+
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.85, 14), pantsMat);
+  legs.position.y = 0.45;
+  g.add(legs);
+  const hips = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.20, 0.30), pantsMat);
+  hips.position.y = 0.92;
+  g.add(hips);
+
+  const chest = new THREE.Mesh(new THREE.CapsuleGeometry(0.235, 0.42, 6, 16), shirtMat);
+  chest.position.y = 1.20;
+  chest.scale.set(1.08, 1, 0.85);
+  g.add(chest);
+  clintonChest = chest;
+
+  [-0.24, 0.24].forEach(x => {
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), shirtMat);
+    sh.position.set(x, 1.42, 0);
+    sh.scale.set(1.05, 0.9, 1);
+    g.add(sh);
+  });
+
+  const shoulderL = new THREE.Vector3(-0.26, 1.42, 0);
+  const elbowL = new THREE.Vector3(-0.34, 1.18, 0.10);
+  const wristL = new THREE.Vector3(-0.20, 1.02, 0.20);
+  const shoulderR = new THREE.Vector3(0.26, 1.42, 0);
+  const elbowR = new THREE.Vector3(0.34, 1.18, 0.10);
+  const wristR = new THREE.Vector3(0.20, 1.02, 0.20);
+  g.add(limb(shoulderL, elbowL, 0.060, shirtMat));
+  g.add(limb(elbowL, wristL, 0.048, skinMat));
+  g.add(limb(shoulderR, elbowR, 0.060, shirtMat));
+  g.add(limb(elbowR, wristR, 0.048, skinMat));
+  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), skinMat);
+  handL.position.set(-0.15, 1.00, 0.18);
+  handL.scale.set(1, 0.7, 1.2);
+  g.add(handL);
+  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), skinMat);
+  handR.position.set(0.15, 1.00, 0.18);
+  handR.scale.set(1, 0.7, 1.2);
+  g.add(handR);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.070, 0.10, 12), skinMat);
+  neck.position.y = 1.52;
+  g.add(neck);
+
+  const { head } = buildHumanHead({
+    skin: 0xe2c2a2, hair: 0xb0b0b0, mode: 'clinton', hasKeffiyeh: false
+  });
+  head.position.y = 1.63;
+  g.add(head);
+  clintonHeadGroup = head;
+
+  return g;
+}
+
+/* ── بازیکن (عرفات) ── */
+function buildPlayer() {
+  const g = new THREE.Group();
+  g.position.set(-0.30, 0, 3.25);
+  const pSuit = mat(0x2a2a33, 0.92);
+  const pSkin = mat(0xbe9a72, 0.72);
+
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.22, 0.86, 14), pSuit);
+  legs.position.y = 0.46;
+  g.add(legs);
+  const hips = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.20, 0.30), pSuit);
+  hips.position.y = 0.88;
+  g.add(hips);
+  const chest = new THREE.Mesh(new THREE.CapsuleGeometry(0.235, 0.44, 6, 16), pSuit);
+  chest.position.y = 1.14;
+  chest.scale.set(1.1, 1, 0.82);
+  chest.castShadow = true;
+  g.add(chest);
+  [-0.24, 0.24].forEach(x => {
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), pSuit);
+    sh.position.set(x, 1.34, 0);
+    g.add(sh);
+  });
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.070, 0.10, 12), pSkin);
+  neck.position.y = 1.44;
+  g.add(neck);
+  const { head } = buildHumanHead({
+    skin: 0xbe9a72, hair: 0x2a2a2a, mode: 'arafat', hasKeffiyeh: true
+  });
+  head.position.y = 1.55;
+  g.add(head);
+  return g;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUILD ROOM
+   ═══════════════════════════════════════════════════════════ */
+function buildRoom() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1408);
+  scene.fog = new THREE.FogExp2(0x1a1408, 0.045);
+
+  const RW = 8, RH = 3.2, RD = 9;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), mat(0x5a3f28, 0.92));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  for (let i = -4; i <= 4; i++) {
+    const plank = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.001, RD), mat(0x3a2418, 1));
+    plank.position.set(i * 0.9, 0.002, 0);
+    scene.add(plank);
+  }
+
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.4), mat(0x7a5a3a, 1));
+  rug.rotation.x = -Math.PI / 2;
+  rug.position.set(0, 0.004, 0.9);
+  scene.add(rug);
+
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), mat(0x3a2818, 1));
+  ceil.rotation.x = Math.PI / 2;
+  ceil.position.y = RH;
+  scene.add(ceil);
+  for (let i = -3; i <= 3; i += 2) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(RW, 0.12, 0.12), mat(0x2a1a10, 0.9));
+    beam.position.set(0, RH - 0.06, i);
+    scene.add(beam);
+  }
+
+  const wallMat = mat(0x4a3520, 0.9);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(RW, RH), wallMat);
+  back.position.set(0, RH / 2, -RD / 2);
+  scene.add(back);
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(RW, RH), wallMat);
+  front.position.set(0, RH / 2, RD / 2);
+  front.rotation.y = Math.PI;
+  scene.add(front);
+  const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(RD, RH), wallMat);
+  rightWall.position.set(RW / 2, RH / 2, 0);
+  rightWall.rotation.y = -Math.PI / 2;
+  scene.add(rightWall);
+
+  const lw = (w, h, y, z) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(0x4a3520, 0.9));
+    m.rotation.y = Math.PI / 2;
+    m.position.set(-RW / 2, y, z);
+    scene.add(m);
+  };
+  lw(RD, 0.5, 0.25, 0);
+  lw(RD, 0.4, 3.0, 0);
+  lw((RD - 4.0) / 2, 2.3, 1.5, -(4.0 + (RD - 4.0) / 2) / 2);
+  lw((RD - 4.0) / 2, 2.3, 1.5, (4.0 + (RD - 4.0) / 2) / 2);
+
+  const frameMat = mat(0x1a0e08, 0.85);
+  [[0.10, 2.3, 0.10, -RW / 2, 1.5, -2.0],
+   [0.10, 2.3, 0.10, -RW / 2, 1.5, 2.0],
+   [0.10, 0.10, 4.0, -RW / 2, 0.5, 0],
+   [0.10, 0.10, 4.0, -RW / 2, 2.5, 0],
+   [0.08, 0.08, 4.0, -RW / 2, 1.5, 0]].forEach(([w, h, d, x, y, z]) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), frameMat);
+    m.position.set(x, y, z);
+    scene.add(m);
+  });
+
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(14, 8),
+    new THREE.MeshBasicMaterial({ color: 0x3a5a3a }));
+  backdrop.rotation.y = Math.PI / 2;
+  backdrop.position.set(-7.5, 2, 0);
+  scene.add(backdrop);
+
+  for (let i = 0; i < 6; i++) {
+    const tree = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 1.0, 6), mat(0x3a2818, 0.9));
+    trunk.position.y = 0.5;
+    tree.add(trunk);
+    const foliage = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.4, 8), mat(0x2a4a2a, 0.95));
+    foliage.position.y = 1.5;
+    tree.add(foliage);
+    tree.position.set(-6.5, 0, -2.5 + i * 1.0);
+    scene.add(tree);
+  }
+
+  const tableTop = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.07, 1.10), mat(0x6a4a28, 0.7));
+  tableTop.position.set(0, 0.74, 1.05);
+  tableTop.castShadow = true;
+  tableTop.receiveShadow = true;
+  scene.add(tableTop);
+  [[-0.90, -0.45], [0.90, -0.45], [-0.90, 0.45], [0.90, 0.45]].forEach(([x, z]) => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.74, 0.07), mat(0x4a2a18, 0.8));
+    leg.position.set(x, 0.37, 1.05 + z);
+    scene.add(leg);
+  });
+
+  const map1 = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.40),
+    new THREE.MeshStandardMaterial({ color: 0xe0d8c0, roughness: 0.9 }));
+  map1.rotation.x = -Math.PI / 2;
+  map1.rotation.z = -0.12;
+  map1.position.set(-0.20, 0.778, 0.95);
+  scene.add(map1);
+  const map2 = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.28),
+    new THREE.MeshStandardMaterial({ color: 0xd8d0b8, roughness: 0.9 }));
+  map2.rotation.x = -Math.PI / 2;
+  map2.rotation.z = 0.20;
+  map2.position.set(0.25, 0.778, 1.10);
+  scene.add(map2);
+
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.02, 12), mat(0x1a1a1a, 0.5, 0.6));
+  lampBase.position.set(0.78, 0.78, 1.30);
+  scene.add(lampBase);
+  const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.42, 8), mat(0x2a2a2a, 0.4, 0.7));
+  lampPole.position.set(0.78, 0.99, 1.30);
+  scene.add(lampPole);
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.20, 0.20, 14, 1, true),
+    new THREE.MeshStandardMaterial({ color: 0x5a4020, side: THREE.DoubleSide, roughness: 0.9, emissive: 0x3a2000 }));
+  shade.position.set(0.78, 1.24, 1.30);
+  scene.add(shade);
+
+  scene.add(new THREE.AmbientLight(0x4a3820, 1.0));
+  const warm = new THREE.PointLight(0xffb266, 16, 10, 2);
+  warm.position.set(0.78, 1.22, 1.30);
+  warm.castShadow = true;
+  warm.shadow.mapSize.set(1024, 1024);
+  warm.shadow.bias = -0.002;
+  scene.add(warm);
+  const windowLight = new THREE.DirectionalLight(0xd8e8ff, 2.2);
+  windowLight.position.set(-6, 4.0, 0.5);
+  windowLight.target.position.set(0, 1, 0);
+  scene.add(windowLight, windowLight.target);
+  const fill = new THREE.PointLight(0x88a0c0, 3.5, 9, 2);
+  fill.position.set(-2.0, 2.2, 0.8);
+  scene.add(fill);
+
+  // ─── نور اختصاصی چهرهٔ کلینتون — واضح‌تر ───
+  const clintonFaceLight = new THREE.PointLight(0xffeedd, 4, 4, 2);
+  clintonFaceLight.position.set(-1.9, 1.95, 0.0);
+  scene.add(clintonFaceLight);
+
+  barakGroup = buildBarak();
+  scene.add(barakGroup);
+  clintonGroup = buildClinton();
+  scene.add(clintonGroup);
+  playerGroup = buildPlayer();
+  scene.add(playerGroup);
+
+  camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.05, 120);
+  camera.position.set(0.45, 1.78, 4.4);
+  camera.lookAt(0, 0.6, 0.5);
+}
+
+/* ═══ HALLWAY ═══ */
+const HALL_TRIGGERS = [
+  { z: -6, text: 'هوا شرجی است. پشه‌ها دور چراغ‌های باغ می‌چرخند. کلینتون سوار هلیکوپتر می‌شود — بدون خداحافظی.' },
+  { z: -13, text: 'باراک از درِ دیگر بیرون می‌رود. روزنامه‌نگاران فریاد می‌زنند. او جواب نمی‌دهد.' },
+  { z: -20, text: 'روی نیمکت چوبی، یک نقشهٔ کهنه جا مانده. کسی آن را باز نکرده.' },
+  { z: -26, text: 'یک تلویزیون کوچک در ایوان. CNN. تیتر را می‌خوانی.' },
+];
+
+function buildHallway() {
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x3a4a5a);
+  scene.fog = new THREE.Fog(0x3a4a5a, 5, 30);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 50), mat(0x3a5a30, 1));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(0, 0, -14);
+  scene.add(ground);
+
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 50), mat(0x6a5030, 1));
+  path.rotation.x = -Math.PI / 2;
+  path.position.set(0, 0.01, -14);
+  scene.add(path);
+
+  const treeMat = mat(0x2a4a2a, 0.95);
+  const trunkMat = mat(0x3a2818, 0.9);
+  for (let i = 0; i < 16; i++) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const z = -4 - Math.floor(i / 2) * 3.0 + Math.random() * 1.5;
+    const x = side * (2.5 + Math.random() * 1.5);
+    const scale = 0.8 + Math.random() * 0.6;
+    const tree = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * scale, 0.20 * scale, 1.8 * scale, 6), trunkMat);
+    trunk.position.y = 0.9 * scale;
+    tree.add(trunk);
+    const foliage = new THREE.Mesh(new THREE.ConeGeometry(0.9 * scale, 2.4 * scale, 8), treeMat);
+    foliage.position.y = 2.5 * scale;
+    tree.add(foliage);
+    tree.position.set(x, 0, z);
+    scene.add(tree);
+  }
+
+  scene.add(new THREE.AmbientLight(0x8a90a0, 0.9));
+  const sun = new THREE.DirectionalLight(0xffd8a0, 1.8);
+  sun.position.set(6, 8, 4);
+  scene.add(sun);
+
+  const tvStand = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.7, 0.4), mat(0x3a2818, 0.9));
+  tvStand.position.set(0, 0.35, -29.5);
+  scene.add(tvStand);
+  const tv = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.75),
+    new THREE.MeshBasicMaterial({ color: 0x4a6a9a }));
+  tv.position.set(0, 1.1, -29.5);
+  scene.add(tv);
+
+  const bench = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.45), mat(0x5a3f28, 0.9));
+  bench.position.set(1.6, 0.45, -20);
+  scene.add(bench);
+  [-0.55, 0.55].forEach(x => {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.45, 0.35), mat(0x3a2818, 0.9));
+    leg.position.set(1.6 + x, 0.22, -20);
+    scene.add(leg);
+  });
+
+  hallwayPlayer = new THREE.Group();
+  const pSuit = mat(0x2a2a33, 0.92);
+  const pSkin = mat(0xbe9a72, 0.72);
+  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.22, 0.86, 14), pSuit);
+  legs.position.y = 0.46;
+  hallwayPlayer.add(legs);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.235, 0.44, 6, 14), pSuit);
+  torso.position.y = 1.14;
+  torso.scale.set(1.1, 1, 0.82);
+  hallwayPlayer.add(torso);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.10, 12), pSkin);
+  neck.position.y = 1.44;
+  hallwayPlayer.add(neck);
+  const { head } = buildHumanHead({ skin: 0xbe9a72, hair: 0x2a2a2a, mode: 'arafat', hasKeffiyeh: true });
+  head.position.y = 1.55;
+  hallwayPlayer.add(head);
+  hallwayPlayer.position.set(0, 0, 0);
+  scene.add(hallwayPlayer);
+
+  camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.05, 120);
+  camera.position.set(0, 1.80, 2.6);
+  camera.lookAt(0, 1.55, -10);
+}
+
+/* ═══ UI REFS ═══ */
+const domFill = $('domFill');
+const trustFill = $('trustFill');
+const timerEl = $('timer');
+const timeFill = $('timeFill');
+const scanRing = $('scanRing');
+const crosshair = $('crosshair');
+const barakTag = $('barakTag');
+const emotionText = $('emotionText');
+const bubbleEl = $('bubble');
+const silenceBar = $('silenceBar');
+const silenceFill = $('silenceFill');
+const dialogueEl = $('dialogue');
+const vignette = $('vignette');
+const scanLabel = $('scanLabel');
+const CIRC = 2 * Math.PI * 30;
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+/* ═══ ROOM UPDATE ═══ */
+const barakFaceWorld = new THREE.Vector3(0, 1.38, 0.22);
+let barakBreath = 0;
+let headSway = 0;
+let blinkTimer = 0;
+let blinkPhase = 0;
+
+function updateRoom(dt) {
+  const R = G.room;
+
+  if (!R.decisionDone && !R.decisionMode) {
+    R.time -= dt;
+    if (R.time <= 0) { R.time = 0; openDecision(true); }
+  }
+  if (R.noteCooldown > 0) R.noteCooldown -= dt;
+  if (R.bubbleTimer > 0) {
+    R.bubbleTimer -= dt;
+    if (R.bubbleTimer <= 0) bubbleEl.classList.remove('show');
+  }
+
+  R.clintonTimer += dt;
+  if (R.clintonStage === 0 && R.clintonTimer > 25 && !R.decisionDone) {
+    R.clintonStage = 1;
+    showClinton('دو هفته است اینجا هستیم. یک کلمه، آقای رئیس‌جمهور.', 6);
+  } else if (R.clintonStage === 1 && R.clintonTimer > 75 && !R.decisionDone) {
+    R.clintonStage = 2;
+    showClinton('من نمی‌توانم کنگره را منتظر نگه دارم. نه بیشتر از این.', 6);
+  } else if (R.clintonStage === 2 && R.clintonTimer > 150 && !R.decisionDone) {
+    R.clintonStage = 3;
+    showClinton('تصمیم بگیرید. یا می‌رویم، یا می‌مانیم — اما این‌طور نمی‌شود.', 7);
+  }
+
+  if (R.silenceActive) {
+    R.silenceTimer += dt;
+    silenceBar.classList.add('on');
+    silenceFill.style.width = Math.min(100, (R.silenceTimer / 3.5) * 100) + '%';
+    if (R.silenceTimer >= 3.5) {
+      R.silenceActive = false;
+      R.trust = Math.min(100, R.trust + 12);
+      R.scan = Math.min(100, R.scan + 6);
+      showBubble('باراک سرش را تکان می‌دهد و آرام می‌گوید: «می‌فهمم. به همین خاطر اینجاییم.»', 6);
+      R.silenceCooldown = 9;
+      silenceBar.classList.remove('on');
+      silenceFill.style.width = '0%';
+    }
+  }
+
+  const camPos = new THREE.Vector3(0.45, 1.78, 4.4);
+  camPos.x += Math.sin(yaw) * 0.42;
+  camPos.y += Math.sin(pitch) * 0.22;
+  const lookTarget = new THREE.Vector3(
+    Math.sin(yaw) * 3.0,
+    0.55 + Math.sin(pitch) * 2.5,
+    -3
+  );
+  camera.position.lerp(camPos, 1 - Math.pow(0.001, dt));
+  camera.lookAt(lookTarget);
+
+  if (!R.decisionDone && !R.decisionMode) {
+    const proj = barakFaceWorld.clone().project(camera);
+    const screenDist = Math.sqrt(proj.x * proj.x + proj.y * proj.y);
+    const looking = screenDist < 0.24 && proj.z < 1 && proj.z > -1;
+    crosshair.classList.toggle('active', looking);
+    if (looking) {
+      const prev = R.scan;
+      R.scan = Math.min(100, R.scan + dt * 15);
+      if (prev < 35 && R.scan >= 35 && !R.scanRevealed) showBubble('…', 1.8);
+      if (R.scan >= 100 && !R.scanRevealed) {
+        R.scanRevealed = true;
+        showNote('🔍 کشف شد — ترس پنهان باراک: ائتلافش در کنست شکننده است. اگر در قدس عقب‌نشینی کند، دولتش سقوط می‌کند. او به یک «پیروزی ظاهری» در قدس نیاز دارد — نه یک عقب‌نشینی واقعی. حالا می‌توانی شرط بگذاری: قدس، پایتخت هر دو، با کمیتهٔ بین‌المللی.', 11);
+      }
+    }
+  } else {
+    crosshair.classList.remove('active');
+  }
+
+  barakBreath += dt;
+  if (barakChest) barakChest.scale.y = 1 + Math.sin(barakBreath * 1.6) * 0.012;
+  if (clintonChest) clintonChest.scale.y = 1 + Math.sin(barakBreath * 1.4 + 1) * 0.010;
+  if (barakHeadGroup) {
+    headSway += dt;
+    barakHeadGroup.rotation.y = Math.sin(headSway * 0.4) * 0.05;
+    barakHeadGroup.rotation.x = Math.sin(headSway * 0.6) * 0.02;
+  }
+  if (clintonHeadGroup) {
+    clintonHeadGroup.rotation.y = 0.4 + Math.sin(headSway * 0.3) * 0.04;
+  }
+  blinkTimer += dt;
+  if (blinkPhase > 0) {
+    blinkPhase -= dt;
+    if (blinkPhase <= 0) {
+      barakHeadGroup.children.forEach(c => { if (c.userData.isLid) c.scale.y = 0.6; });
+    }
+  } else if (blinkTimer > 3 + Math.random() * 3) {
+    blinkTimer = 0;
+    blinkPhase = 0.12;
+    barakHeadGroup.children.forEach(c => { if (c.userData.isLid) c.scale.y = 0.1; });
+  }
+
+  domFill.style.width = R.domestic + '%';
+  let tc = '#3d8b5f';
+  if (R.trust < 40) tc = '#b03a2e';
+  else if (R.trust < 62) tc = '#d99a2b';
+  trustFill.style.width = Math.max(0, Math.min(100, R.trust)) + '%';
+  trustFill.style.background = tc;
+  timerEl.textContent = fmtTime(R.time);
+  timerEl.classList.toggle('warn', R.time < 60);
+  timeFill.style.width = (R.time / 240 * 100) + '%';
+  scanRing.style.strokeDashoffset = (CIRC * (1 - R.scan / 100)).toFixed(1);
+  scanRing.style.stroke = R.scanRevealed ? '#7fd4a0' : '#d4a04a';
+  scanLabel.textContent = R.scanRevealed ? '✓ چهره خوانده شد' : (R.scan > 0 ? `اسکن ${Math.round(R.scan)}٪` : 'روی صورت باراک نشانه بگیر');
+  vignette.style.opacity = (Math.max(0, (60 - R.trust) / 60) * 0.55).toFixed(2);
+
+  const wp = new THREE.Vector3(0, 1.70, 0.22);
+  const s = projectToScreen(wp);
+  barakTag.style.left = s.x + 'px';
+  barakTag.style.top = s.y + 'px';
+  barakTag.classList.toggle('show', R.scan > 15 && !s.behind);
+  if (R.scan > 35) {
+    if (R.trust >= 68) emotionText.textContent = 'آرام · علاقه‌مند';
+    else if (R.trust >= 44) emotionText.textContent = 'هشیار · محاسبه‌گر';
+    else emotionText.textContent = 'سرد · بی‌اعتماد';
+  } else emotionText.textContent = '؟';
+
+  if (R.bubbleTimer > 0 && bubbleEl.classList.contains('show')) {
+    const bp = new THREE.Vector3(0, 1.65, 0.22);
+    const bs = projectToScreen(bp);
+    bubbleEl.style.left = bs.x + 'px';
+    bubbleEl.style.top = (bs.y - 12) + 'px';
+  }
+  if ($('clintonBubble').classList.contains('show')) {
+    const cp = new THREE.Vector3(-2.0, 1.90, -0.8);
+    const cs = projectToScreen(cp);
+    if (!cs.behind) {
+      $('clintonBubble').style.left = cs.x + 'px';
+      $('clintonBubble').style.top = cs.y + 'px';
+    }
+  }
+}
+
+/* ═══ DIALOGUE ═══ */
+const LINES = [
+  { id: 's1', kind: 'soft', text: 'باراک، من می‌دانم تو هم در خانه‌ات تنها هستی.', trust: 14, dom: -8, reply: 'باراک پلک می‌زند. دستش روی میز آرام می‌گیرد.' },
+  { id: 's2', kind: 'soft', text: 'قدس برای من یک شهر نیست؛ یک زخم است که نسل‌ها باز مانده.', trust: 12, dom: -6, reply: '«زخم… می‌دانم. من هم زخم‌های خودم را دارم.»' },
+  { id: 's3', kind: 'soft', text: 'تو سرباز بودی، من هم. حالا هر دو خسته‌ایم — و هر دو می‌دانیم که جنگ جواب نمی‌دهد.', trust: 15, dom: -9, reply: 'برای اولین بار، مستقیم به چشمانت نگاه می‌کند.' },
+  { id: 's4', kind: 'soft', text: 'من از اسلو آمدم. آنجا فهمیدم که دشمن، فقط یک انسان است.', trust: 13, dom: -7, reply: 'سرش را تکان می‌دهد. «رابین هم همین را گفت. و بعد…»' },
+  { id: 'h1', kind: 'hard', text: '۹۱ درصد کرانهٔ باختری؟ تو داری دربارهٔ یک زندان حرف می‌زنی، نه یک کشور.', trust: -14, dom: 12, reply: 'فکش سفت می‌شود. «پس بی‌جهت اینجا نشسته‌ایم.»' },
+  { id: 'h2', kind: 'hard', text: 'حق بازگشت؟ اگر این را ندهی، هیچ توافقی امضا نمی‌شود.', trust: -10, dom: 10, reply: 'به پشت صندلی تکیه می‌دهد. سکوتش سنگین است.' },
+  { id: 'h3', kind: 'hard', text: 'قدس پایتخت من است. این یک موضوع مذاکره نیست.', trust: -12, dom: 14, reply: '«پس هیچ‌وقت توافقی نخواهد بود.»' },
+  { id: 'h4', kind: 'hard', text: 'من از اسلو آمدم. تو داری همان اشتباه رابین را تکرار می‌کنی.', trust: -9, dom: 8, reply: '«رابین را تو کشتی — نه من.»' },
+];
+
+function pickLines() {
+  const R = G.room;
+  const pool = LINES.filter(l => !R.usedLines.includes(l.id));
+  const src = pool.length >= 3 ? pool : LINES.slice();
+  const shuffled = src.slice().sort(() => Math.random() - 0.5);
+  const chosen = shuffled.slice(0, 3);
+  chosen.forEach(l => { if (!R.usedLines.includes(l.id)) R.usedLines.push(l.id); });
+  return chosen;
+}
+
+function openDialogue() {
+  const R = G.room;
+  if (G.phase !== 'room' || R.decisionMode || R.decisionDone || R.dialogueOpen) return;
+  if (R.silenceActive) return;
+  R.dialogueOpen = true;
+  const opts = pickLines();
+  dialogueEl.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.textContent = 'یک جمله انتخاب کن';
+  dialogueEl.appendChild(head);
+  opts.forEach(l => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = l.text + `<small>${l.kind === 'soft' ? 'لحن آشتی‌جویانه — ریسک: خیابان فلسطین' : 'لحن سخت — ریسک: اعتماد باراک'}</small>`;
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      R.trust = Math.max(0, Math.min(100, R.trust + l.trust));
+      R.domestic = Math.max(0, Math.min(100, R.domestic + l.dom));
+      showBubble(l.reply, 5);
+      if (l.trust > 0) R.scan = Math.min(100, R.scan + 4);
+      closeDialogue();
+    });
+    dialogueEl.appendChild(b);
+  });
+  dialogueEl.classList.add('show');
+}
+
+function closeDialogue() {
+  G.room.dialogueOpen = false;
+  dialogueEl.classList.remove('show');
+  dialogueEl.innerHTML = '';
+}
+
+const NOTES = [
+  'تیم: باراک ضعیف است. ائتلافش در کنست شکننده است. اگر امتیاز بدهد، سقوط می‌کند — و او این را می‌داند.',
+  'تیم: کلینتون عجله دارد. انتخابات آمریکا نزدیک است. او به یک پیروزی نیاز دارد.',
+  'تیم: حماس در غزه اعلامیه داده. اگر امضا کنی، «خیانت» می‌گویند.',
+  'تیم: اسرائیلی‌ها شهرک‌ها را گسترش می‌دهند. اگر امروز امضا نکنی، فردا مرزها بدتر می‌شوند.',
+  'تیم: یک خبرنگار اسرائیلی گفته باراک تهدید کرده اگر توافق نشود، دولتش سقوط می‌کند. این را به رخش نیاور.',
+];
+
+function sendNote() {
+  const R = G.room;
+  if (G.phase !== 'room' || R.decisionMode || R.decisionDone) return;
+  if (R.noteCooldown > 0) return;
+  R.noteCooldown = 14;
+  showNote('📝 ' + NOTES[Math.floor(Math.random() * NOTES.length)], 8);
+  R.time = Math.max(0, R.time - 3);
+}
+
+function startSilence() {
+  const R = G.room;
+  if (G.phase !== 'room' || R.decisionMode || R.decisionDone) return;
+  if (R.silenceActive || R.silenceCooldown > 0) return;
+  R.silenceActive = true;
+  R.silenceTimer = 0;
+  closeDialogue();
+}
+
+function openDecision(forced = false) {
+  const R = G.room;
+  if (G.phase !== 'room' || R.decisionMode || R.decisionDone) return;
+  R.decisionMode = true;
+  R.silenceActive = false;
+  silenceBar.classList.remove('on');
+  closeDialogue();
+
+  const conditionalOK = R.scanRevealed && R.trust >= 50;
+  dialogueEl.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.textContent = forced ? '⏳ زمان تمام شد — باید تصمیم بگیری' : 'تصمیم نهایی';
+  dialogueEl.appendChild(head);
+
+  const mk = (label, sub, kind, disabled) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.innerHTML = label + (sub ? `<small>${sub}</small>` : '');
+    b.disabled = !!disabled;
+    if (!disabled) {
+      b.addEventListener('click', (e) => { e.stopPropagation(); resolve(kind); });
+    }
+    dialogueEl.appendChild(b);
+  };
+
+  mk('بپذیر', 'طرح باراک: ۹۱٪ کرانه، قدس شرقی پایتخت فلسطین اما با حاکمیت محدود. خیابان می‌گوید خیانت.', 'accept', false);
+  mk('رد کن', 'بگو نه. خیابان تو را در آغوش می‌گیرد. اما انتفاضه در راه است.', 'refuse', false);
+  mk('شرط بگذار',
+    conditionalOK
+      ? 'چهره‌اش را خوانده‌ای. می‌دانی او به یک «پیروزی ظاهری» در قدس نیاز دارد. قدس پایتخت هر دو، با کمیتهٔ بین‌المللی.'
+      : 'برای باز شدن: چهرهٔ باراک را کامل اسکن کن و اعتمادش را جلب کن.',
+    'conditional', !conditionalOK);
+
+  dialogueEl.classList.add('show');
+}
+
+function resolve(kind) {
+  const R = G.room;
+  if (R.decisionDone) return;
+  R.decisionDone = true;
+  R.decisionMode = false;
+  closeDialogue();
+  const t = R.trust;
+  let o;
+
+  if (kind === 'accept') {
+    if (t >= 68) o = {
+      title: 'دست‌دادن در جنگل',
+      body: 'باراک دستت را می‌گیرد. کلینتون نفس راحتی می‌کشد. لحظه‌ای کوتاه، هیچ‌کس حرف نمی‌زند. اما در همان شب، در رام‌الله، هزاران نفر به خیابان می‌آیند — نه با شادی، با خشم. «قدس فروخته شد.» حماس اعلامیه می‌دهد. تو امضا کرده‌ای. تاریخ تو را چه خواهد خواند؟',
+      headline: '«توافق کمپ دیوید — قدس تقسیم شد»', sub: 'واشینگتن پست'
+    };
+    else if (t >= 45) o = {
+      title: 'کاغذی که هیچ‌کس دوستش ندارد',
+      body: 'باراک با اکراه دست می‌دهد. توافق امضا می‌شود، اما هیچ‌کس خوشحال نیست. در اورشلیم، معترضان هر دو طرف به خیابان می‌آیند. توافق در کاغذ می‌ماند. سه ماه بعد، انتفاضه شروع می‌شود — نه به خاطر توافق، به خاطر شکستن آن.',
+      headline: '«توافق شکننده — دو طرف ناراضی»', sub: 'رویترز'
+    };
+    else o = {
+      title: 'توافقی که فرو ریخت',
+      body: 'قلم را برمی‌داری، اما دستت می‌لرزد و باراک این را می‌بیند. او می‌گوید: «امشب نه.» بلند می‌شود، کتش را می‌پوشد و می‌رود. تو روی صندلی می‌مانی. کاغذ روی میز، خالی است. کلینتون سرش را تکان می‌دهد.',
+      headline: '«کمپ دیوید بدون توافق پایان یافت»', sub: 'آسوشیتدپرس'
+    };
+  } else if (kind === 'refuse') {
+    if (t >= 60) o = {
+      title: 'فرصتی که برنگشت',
+      body: 'می‌گویی نه. باراک سرش را تکان می‌دهد، انگار انتظارش را داشت. «پس فردا هم همین‌جا می‌بینمت.» اما فردایی نیست. سه ماه بعد، شارون به حرم شریف می‌رود. انتفاضه شروع می‌شود. چهار سال خون. و در ۲۰۰۴، تو در بیمارستان نظامی پاریس درگذشتی — بدون دیدن کشورت.',
+      headline: '«کمپ دیوید شکست خورد — انتفاضه در راه»', sub: 'هاآرتس'
+    };
+    else o = {
+      title: 'ایستادگی',
+      body: 'میز را با مشت می‌زنی. نقشه‌ها پراکنده می‌شوند. باراک آرام بلند می‌شود و می‌رود، بدون یک کلمه. کلینتون می‌گوید: «این اشتباه بود، یاسر.» در خیابان، مردم تو را در آغوش می‌گیرند — اما در اورشلیم، خون می‌ریزد.',
+      headline: '«رهبر فلسطینی توافق را رد کرد»', sub: 'بی‌بی‌سی'
+    };
+  } else {
+    o = {
+      title: 'توافق مشروط — بهترین نتیجه، برای کسی که دقت کرد',
+      body: 'شرط می‌گذاری: قدس پایتخت هر دو، با یک کمیتهٔ بین‌المللی که حاکمیت را تقسیم می‌کند. باراک اول قبول نمی‌کند، بعد می‌پذیرد — نه به خاطر تو، به خاطر بقای خودش. کلینتون نفس راحتی می‌کشد. توافق شکننده است، اما تاریخ می‌گوید: بهتر از هیچ.',
+      headline: '«توافق مشروط کمپ دیوید — قدس، پایتخت دو دولت»', sub: 'لوموند'
+    };
+  }
+
+  G.outcome = { ...o, kind, trust: t, domestic: R.domestic, revealed: R.scanRevealed };
+  $('outTitle').textContent = o.title;
+  $('outBody').textContent = o.body;
+  $('outHeadline').innerHTML = o.headline + `<small>${o.sub}</small>`;
+  $('outStats').innerHTML = `
+    <div><b>${Math.round(t)}</b>اعتماد باراک</div>
+    <div><b>${Math.round(R.domestic)}</b>خیابان فلسطین</div>
+    <div><b>${R.scanRevealed ? '✓' : '—'}</b>چهره خوانده شد</div>
+  `;
+  setTimeout(() => showEl('outcomeScreen'), 900);
+}
+
+function startHallway() {
+  try {
+    hideEl('outcomeScreen');
+    buildHallway();
+    setPhase('hallway');
+    showEl('hallUI');
+    showEl('hallText');
+    clock.getDelta();
+    G.hallway.step = 0;
+    G.hallway.targetZ = 0;
+    G.hallway.finished = false;
+    $('walkBtn').textContent = '▶ به جلو برو';
+    $('hallProgressFill').style.width = '0%';
+    setTimeout(() => {
+      showHallText('مسیر جنگل. هوای شرجی. صدای جیرجیرک‌ها. چیزی برای گفتن نمانده.');
+    }, 700);
+  } catch (e) {
+    console.error('Hallway failed:', e);
+    showFinalCard();
+  }
+}
+
+let hallTextTimer = null;
+function showHallText(text) {
+  const wrap = $('hallText');
+  const p = wrap.querySelector('p');
+  wrap.classList.remove('hidden');
+  p.classList.remove('show');
+  clearTimeout(hallTextTimer);
+  setTimeout(() => { p.textContent = text; p.classList.add('show'); }, 100);
+  hallTextTimer = setTimeout(() => p.classList.remove('show'), 4200);
+}
+
+function hallwayStep() {
+  if (G.phase !== 'hallway') return;
+  if (G.hallway.step >= HALL_TRIGGERS.length) { showFinalCard(); return; }
+  const trig = HALL_TRIGGERS[G.hallway.step];
+  G.hallway.targetZ = trig.z;
+  G.hallway.step++;
+  showHallText(trig.text);
+  const prog = (G.hallway.step / HALL_TRIGGERS.length) * 100;
+  $('hallProgressFill').style.width = prog + '%';
+  if (G.hallway.step >= HALL_TRIGGERS.length) {
+    $('walkBtn').textContent = 'پایان — پرونده را باز کن';
+  }
+}
+
+function updateHallway(dt) {
+  if (!hallwayPlayer) return;
+  const kbForward = keysDown['w'] || keysDown['arrowup'];
+  if (kbForward) G.hallway.targetZ = Math.max(-27.5, G.hallway.targetZ - dt * 5.5);
+  const p = hallwayPlayer.position;
+  const diff = G.hallway.targetZ - p.z;
+  p.z += diff * Math.min(1, dt * 2.8);
+  const bob = Math.abs(diff) > 0.05 ? Math.sin(performance.now() * 0.012) * 0.035 : 0;
+  p.y = bob;
+  camera.position.set(0, 1.80 + bob * 0.5, p.z + 2.6);
+  camera.lookAt(0, 1.50, p.z - 8);
+
+  HALL_TRIGGERS.forEach((t, i) => {
+    if (i >= G.hallway.step && p.z <= t.z + 0.5) {
+      G.hallway.step = i + 1;
+      showHallText(t.text);
+      const prog = (G.hallway.step / HALL_TRIGGERS.length) * 100;
+      $('hallProgressFill').style.width = prog + '%';
+      if (G.hallway.step >= HALL_TRIGGERS.length) {
+        $('walkBtn').textContent = 'پایان — پرونده را باز کن';
+      }
+    }
+  });
+
+  if (p.z <= -26.2 && !G.hallway.finished) {
+    G.hallway.finished = true;
+    setTimeout(showFinalCard, 1400);
+  }
+}
+
+function showFinalCard() {
+  setPhase('final');
+  hideEl('hallUI');
+  hideEl('hallText');
+  const d = G.outcome || {};
+  $('finalStats').innerHTML =
+    `تصمیم: ${d.title || '—'}<br>` +
+    `اعتماد باراک: ${Math.round(d.trust || 0)} &nbsp;·&nbsp; خیابان فلسطین: ${Math.round(d.domestic || 0)}<br>` +
+    `چهره خوانده شد: ${d.revealed ? 'بله' : 'نه'}<br><br>` +
+    `آرشیو باز است. هر سند، یکی از انتخاب‌های تو را از زاویهٔ دیگری نشان می‌دهد.`;
+  showEl('finalCard');
+}
+
+const keysDown = {};
+window.addEventListener('keydown', e => {
+  keysDown[e.key.toLowerCase()] = true;
+  if (G.phase !== 'room') return;
+  if (e.key === '1') { e.preventDefault(); openDialogue(); }
+  if (e.key === '2') { e.preventDefault(); startSilence(); }
+  if (e.key === '3') { e.preventDefault(); sendNote(); }
+  if (e.key === '4') { e.preventDefault(); if (!G.room.decisionDone) resolve('refuse'); }
+  if (e.key === 'Enter') { e.preventDefault(); if (!G.room.decisionDone) openDecision(false); }
+});
+window.addEventListener('keyup', e => { keysDown[e.key.toLowerCase()] = false; });
+
+const gameEl = $('game');
+gameEl.addEventListener('pointerdown', () => {
+  if (G.phase === 'room') { dragging = true; gameEl.classList.add('dragging'); }
+});
+window.addEventListener('pointerup', () => { dragging = false; gameEl.classList.remove('dragging'); });
+window.addEventListener('pointermove', e => {
+  if (!dragging || G.phase !== 'room') return;
+  yaw -= (e.movementX || 0) * 0.0026;
+  pitch -= (e.movementY || 0) * 0.0021;
+  yaw = Math.max(-1.15, Math.min(1.15, yaw));
+  pitch = Math.max(-0.42, Math.min(0.42, pitch));
+});
+let lastTouch = null;
+gameEl.addEventListener('touchstart', e => {
+  if (G.phase === 'room' && e.touches.length === 1) {
+    lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    dragging = true;
+  }
+}, { passive: true });
+gameEl.addEventListener('touchmove', e => {
+  if (!dragging || G.phase !== 'room' || !lastTouch) return;
+  const t = e.touches[0];
+  yaw -= (t.clientX - lastTouch.x) * 0.004;
+  pitch -= (t.clientY - lastTouch.y) * 0.003;
+  yaw = Math.max(-1.15, Math.min(1.15, yaw));
+  pitch = Math.max(-0.42, Math.min(0.42, pitch));
+  lastTouch = { x: t.clientX, y: t.clientY };
+}, { passive: true });
+gameEl.addEventListener('touchend', () => { dragging = false; lastTouch = null; }, { passive: true });
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  if (action === 'start') startGame();
+  else if (action === 'talk') openDialogue();
+  else if (action === 'silence') startSilence();
+  else if (action === 'note') sendNote();
+  else if (action === 'leave') { if (G.phase === 'room' && !G.room.decisionDone) resolve('refuse'); }
+  else if (action === 'continue') startHallway();
+  else if (action === 'walk') hallwayStep();
+  else if (action === 'restart') location.reload();
+});
+
+function startGame() {
+  try {
+    hideEl('titleScreen');
+    buildRoom();
+    setPhase('room');
+    clock.getDelta();
+    setTimeout(() => {
+      showBubble('«آقای رئیس‌جمهور… دو هفته است اینجاییم. یک کلمه، و می‌توانیم تمامش کنیم.»', 6);
+    }, 1600);
+    setTimeout(() => {
+      showNote('📝 تیم: چهرهٔ باراک را اسکن کن. می‌گویند نگاهش همه‌چیز را لو می‌دهد.', 7);
+    }, 6000);
+    setTimeout(() => {
+      showClinton('من اینجا نیستم که طرف کسی را بگیرم. من اینجا هستم که این را تمام کنم.', 6);
+    }, 11000);
+  } catch (e) {
+    console.error('Room failed:', e);
+    alert('خطا در بارگذاری صحنه سه‌بعدی.');
+  }
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (G.phase === 'room') updateRoom(dt);
+  else if (G.phase === 'hallway') updateHallway(dt);
+  if (scene && camera) renderer.render(scene, camera);
+}
+
+buildRoom();
+animate();
+</script>
+</body>
+</html>
