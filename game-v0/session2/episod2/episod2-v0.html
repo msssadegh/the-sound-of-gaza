@@ -172,7 +172,7 @@ body[data-phase="hallway"] #topbar,body[data-phase="hallway"] #crosshair,body[da
 </div>
 
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../../three.module.js';
 const $ = id => document.getElementById(id);
 const mat = (c, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 const limb = (from, to, radius, material) => {
