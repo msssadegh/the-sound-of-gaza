@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "stats": {
     "killed": 45000,
     "injured": 100000,
@@ -7,9 +7,41 @@
     "women": 12000
   },
   "i18n": {
-    "fa": { "title": "آمار غزه", "killed": "شهدا", "injured": "مجروحان", "children": "کودکان", "women": "زنان", "source": "منبع: OCHA", "updated": "به‌روزرسانی" },
-    "en": { "title": "Gaza Statistics", "killed": "Killed", "injured": "Injured", "children": "Children", "women": "Women", "source": "Source: OCHA", "updated": "Updated" },
-    "ar": { "title": "إحصاءات غزة", "killed": "الشهداء", "injured": "الجرحى", "children": "الأطفال", "women": "النساء", "source": "المصدر: OCHA", "updated": "آخر تحديث" },
-    "he": { "title": "סטטיסטיקת עזה", "killed": "הרוגים", "injured": "פצועים", "children": "ילדים", "women": "נשים", "source": "מקור: OCHA", "updated": "עודכן" }
+    "fa": {
+      "title": "آمار غزه",
+      "killed": "شهدا",
+      "injured": "مجروحان",
+      "children": "کودکان",
+      "women": "زنان",
+      "source": "منبع: شینهوا / OCHA",
+      "updated": "به‌روزرسانی"
+    },
+    "en": {
+      "title": "Gaza Statistics",
+      "killed": "Killed",
+      "injured": "Injured",
+      "children": "Children",
+      "women": "Women",
+      "source": "Source: Xinhua / OCHA",
+      "updated": "Updated"
+    },
+    "ar": {
+      "title": "إحصاءات غزة",
+      "killed": "الشهداء",
+      "injured": "الجرحى",
+      "children": "الأطفال",
+      "women": "النساء",
+      "source": "المصدر: شينخوا / OCHA",
+      "updated": "آخر تحديث"
+    },
+    "he": {
+      "title": "סטטיסטיקת עזה",
+      "killed": "הרוגים",
+      "injured": "פצועים",
+      "children": "ילדים",
+      "women": "נשים",
+      "source": "מקור: שינחואה / OCHA",
+      "updated": "עודכן"
+    }
   }
 }
