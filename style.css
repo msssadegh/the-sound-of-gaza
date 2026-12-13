@@ -1,91 +1,242 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: Tahoma, "Segoe UI", sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
-  min-height: 100vh;
-  padding: 20px;
+/* --- فونت و متغیرهای رنگی --- */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap');
+
+:root {
+  --bg: #0f172a;
+  --surface: rgba(30, 41, 59, 0.7);
+  --border: rgba(51, 65, 85, 0.8);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --danger: #f87171;
 }
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(232, 200, 106, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+  line-height: 1.6;
+}
+
+/* --- هدر (عنوان و انتخاب زبان) --- */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 30px;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 16px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
-h1 { font-size: 1.8rem; }
+
+h1 { 
+  font-size: 1.8rem; 
+  font-weight: 700;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 select {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  background: #1e293b;
-  color: #e2e8f0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text);
+  font-family: inherit;
   font-size: 1rem;
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
 }
+select:focus { border-color: var(--accent); }
+
+/* --- کارت‌های آمار --- */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
 }
+
 .card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 0.2s;
+  gap: 12px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
 }
-.card:hover { transform: translateY(-4px); }
-.card span { font-size: 0.9rem; color: #94a3b8; }
-.card strong { font-size: 2rem; color: #f87171; }
-footer {
+
+/* نوار رنگی بالای کارت‌ها */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.card:hover::before { opacity: 1; }
+
+.card span { 
+  font-size: 1rem; 
+  color: var(--text-muted); 
+  font-weight: 300;
+}
+.card strong { 
+  font-size: 2.5rem; 
+  font-weight: 700;
+  color: var(--danger); 
+  line-height: 1.2;
+  text-shadow: 0 0 20px rgba(248, 113, 113, 0.3);
+}
+
+/* --- بخش اخبار --- */
+.news-section, .games-section {
+  margin-bottom: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.news-section h2, .games-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: var(--text);
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: #64748b;
-  border-top: 1px solid #334155;
-  padding-top: 16px;
+  align-items: center;
+  gap: 10px;
 }
-.news-section {
-  margin-bottom: 30px;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 20px;
-}
-.news-section h2 {
-  font-size: 1.3rem;
-  margin-bottom: 15px;
-  color: #f8fafc;
-}
+
 #news-list {
   list-style: none;
   display: flex;
   flex-direction: column;
+  gap: 16px;
+}
+
+#news-list li {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+#news-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+#news-list a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.05rem;
+  display: block;
+  transition: color 0.2s;
+  position: relative;
+  padding-right: 20px; /* برای علامت فلش */
+}
+#news-list a::before {
+  content: '◂';
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.2s;
+}
+#news-list a:hover { color: var(--accent); }
+#news-list a:hover::before { opacity: 1; transform: translateX(0); }
+
+/* --- بخش بازی‌ها --- */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
 }
-#news-list li {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #334155;
+
+.game-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
 }
-#news-list li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+
+.game-icon {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+  transition: transform 0.3s;
 }
-#news-list a {
-  color: #38bdf8;
-  text-decoration: none;
-  font-size: 1rem;
-  line-height: 1.5;
-  display: block;
+.game-card:hover .game-icon { transform: scale(1.1) rotate(5deg); }
+
+.game-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
 }
-#news-list a:hover {
-  text-decoration: underline;
+
+/* --- فوتر --- */
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+/* تنظیمات برای موبایل */
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  header { flex-direction: column; align-items: stretch; text-align: center; }
+  h1 { font-size: 1.5rem; }
+  .card strong { font-size: 2rem; }
 }
