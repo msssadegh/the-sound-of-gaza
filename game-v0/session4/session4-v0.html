@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زمستان غزه | Winter of Gaza</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(160deg, #0a0e1a 0%, #1a2333 50%, #0d1220 100%);
+    color: #e8eef7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* باران */
+  .rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .drop {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 18px;
+    background: linear-gradient(transparent, rgba(150, 190, 230, 0.5));
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh); }
+  }
+
+  /* کارت اصلی */
+  .game {
+    position: relative;
+    z-index: 2;
+    background: rgba(15, 22, 38, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(120, 160, 210, 0.2);
+    border-radius: 20px;
+    padding: 28px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(120, 160, 210, 0.15);
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7ec8e3, #c0d8f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #8ba3c0;
+  }
+
+  /* نوار وضعیت */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stat {
+    background: rgba(30, 42, 66, 0.7);
+    border: 1px solid rgba(120, 160, 210, 0.15);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat .label {
+    font-size: 11px;
+    color: #7d94b3;
+    margin-bottom: 4px;
+  }
+  .stat .value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c8ddf7;
+  }
+  .stat.warn .value { color: #ff9c6b; }
+  .stat.danger .value { color: #ff5c5c; }
+  .stat.good .value { color: #6bd98a; }
+
+  /* سناریو */
+  .scenario {
+    background: rgba(20, 30, 50, 0.6);
+    border-right: 3px solid #4a8fbf;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    line-height: 1.9;
+    font-size: 15px;
+    min-height: 90px;
+  }
+  .scenario .title {
+    font-weight: 700;
+    color: #7ec8e3;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  /* گزینه‌ها */
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    background: rgba(30, 42, 66, 0.8);
+    border: 1px solid rgba(120, 160, 210, 0.2);
+    color: #e8eef7;
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: right;
+    line-height: 1.7;
+    transition: all 0.2s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .choice:hover {
+    background: rgba(45, 62, 92, 0.9);
+    border-color: #4a8fbf;
+    transform: translateX(-4px);
+  }
+  .choice .key {
+    font-weight: 700;
+    color: #7ec8e3;
+    flex-shrink: 0;
+  }
+  .choice .effect {
+    display: block;
+    font-size: 12px;
+    color: #8ba3c0;
+    margin-top: 4px;
+  }
+
+  /* پیام */
+  .message {
+    background: rgba(30, 42, 66, 0.6);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    border-right: 3px solid #6bd98a;
+  }
+  .message.bad { border-color: #ff5c5c; }
+  .message.neutral { border-color: #ffb84a; }
+
+  /* پیشرفت */
+  .progress-bar {
+    height: 6px;
+    background: rgba(30, 42, 66, 0.8);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4a8fbf, #7ec8e3);
+    transition: width 0.5s ease;
+    border-radius: 3px;
+  }
+
+  /* دکمه‌ها */
+  .btn {
+    background: linear-gradient(135deg, #4a8fbf, #2d6a94);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 18px;
+    width: 100%;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74, 143, 191, 0.4); }
+  .btn.secondary {
+    background: rgba(30, 42, 66, 0.8);
+    border: 1px solid rgba(120, 160, 210, 0.3);
+  }
+
+  /* پایان */
+  .end-screen { text-align: center; padding: 10px 0; }
+  .end-screen h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .end-screen .icon { font-size: 56px; margin-bottom: 12px; }
+  .end-screen p {
+    line-height: 1.9;
+    font-size: 15px;
+    color: #c8ddf7;
+    margin-bottom: 12px;
+  }
+  .final-message {
+    background: rgba(255, 92, 92, 0.08);
+    border: 1px solid rgba(255, 92, 92, 0.3);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 20px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #ffd7d7;
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .game { padding: 18px; }
+    .header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="rain" id="rain"></div>
+
+<div class="game">
+  <div class="header">
+    <h1>❄️ زمستان غزه</h1>
+    <p>یک شب سرد، بارانی و بی‌پایان...</p>
+  </div>
+
+  <div id="game-content">
+    <div class="stats" id="stats"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <div class="scenario" id="scenario"></div>
+    <div class="choices" id="choices"></div>
+    <div class="message hidden" id="message"></div>
+  </div>
+</div>
+
+<script>
+// ===== ساخت باران =====
+const rainEl = document.getElementById('rain');
+for (let i = 0; i < 60; i++) {
+  const d = document.createElement('div');
+  d.className = 'drop';
+  d.style.left = Math.random() * 100 + '%';
+  d.style.animationDuration = (0.6 + Math.random() * 0.9) + 's';
+  d.style.animationDelay = Math.random() * 3 + 's';
+  d.style.opacity = 0.3 + Math.random() * 0.5;
+  rainEl.appendChild(d);
+}
+
+// ===== وضعیت بازی =====
+const state = {
+  energy: 100,
+  blankets: 5,
+  food: 3,
+  flashlight: 1,
+  people: 12,
+  step: 0,
+  guilt: false,
+  log: []
+};
+
+// ===== سناریوها =====
+const scenarios = [
+  {
+    title: 'مرحله ۱ — شروع باران',
+    text: 'باران شدید شروع شده و آب به داخل چادرها نفوذ می‌کند. صدای گریه کودکان بلند است. امشب طولانی‌ترین شب زندگی‌تان خواهد بود.',
+    choices: [
+      { text: 'پتوها را زیر درها می‌گذارید تا آب کمتری وارد شود.', effect: 'منابع: -۲ پتو | انرژی: -۱۰', apply: () => { state.blankets -= 2; state.energy -= 10; return 'دو پتو خیس شد، اما آب کمتری وارد شد.'; } },
+      { text: 'همه را به یک چادر بزرگ‌تر منتقل می‌کنید.', effect: 'انرژی: -۲۵ | خطر ازدحام', apply: () => { state.energy -= 25; return 'همه در یک چادر جمع شدند. تنگ است اما خشک‌تر.'; } },
+      { text: 'چراغ‌قوه را روشن می‌کنید و کانال تخلیه حفر می‌کنید.', effect: 'انرژی: -۲۰ | شانس: ۵۰٪', apply: () => {
+        state.energy -= 20;
+        if (Math.random() < 0.5) return '✅ کانال کار کرد! آب تخلیه شد.';
+        return '❌ زمین سخت بود، کانال کند شد و آب بیشتر شد.';
+      }}
+    ]
+  },
+  {
+    title: 'مرحله ۲ — سرمای شدید',
+    text: 'دما به زیر صفر رسیده. یک کودک ۳ ساله می‌لرزد و لب‌هایش کبود شده. باید سریع تصمیم بگیرید.',
+    choices: [
+      { text: 'آخرین پتوی خشک را به کودک می‌دهید.', effect: 'منابع: -۱ پتو | انرژی: -۵', apply: () => { state.blankets -= 1; state.energy -= 5; return 'کودک آرام‌تر شد. رنگ به صورتش برگشت.'; } },
+      { text: 'همه را دور هم جمع می‌کنید تا گرمای بدن حفظ شود.', effect: 'انرژی: -۱۰ | گرمای جمعی', apply: () => { state.energy -= 10; return 'گرمای بدن‌ها همدیگر را گرم کرد. کمی بهتر شد.'; } },
+      { text: 'جیره غذایی را تقسیم می‌کنید تا انرژی بدنشان بیشتر شود.', effect: 'منابع: -۱ جیره | انرژی: -۵', apply: () => { state.food -= 1; state.energy -= 5; return 'با کمی غذا، انرژی بدن‌ها کمی بالا رفت.'; } }
+    ]
+  },
+  {
+    title: 'مرحله ۳ — صدای کمک',
+    text: 'از چادر همسایه صدای کمک می‌شنوید. یک خانواده ۵ نفره بدون سرپناه مانده‌اند و بچه‌شان تب دارد.',
+    choices: [
+      { text: 'به کمک می‌روید و آنها را به چادر خود دعوت می‌کنید.', effect: 'منابع: -۲ پتو | انرژی: -۱۵ | +۵ نفر', apply: () => { state.blankets -= 2; state.energy -= 15; state.people += 5; return 'خانواده را پذیرفتید. حالا ۱۷ نفر هستید. جا تنگ است اما وجدانتان آرام.'; } },
+      { text: 'فقط یک پتو و کمی غذا می‌فرستید.', effect: 'منابع: -۱ پتو -۱ جیره', apply: () => { state.blankets -= 1; state.food -= 1; return 'کمک کوچکی کردید. آنها تشکر کردند اما هنوز سردشان است.'; } },
+      { text: 'نمی‌توانید ریسک کنید؛ تعداد خودتان زیاد است.', effect: 'احساس گناه', apply: () => { state.guilt = true; return 'صدای گریه بچه‌شان تا صبح قطع نشد...'; } }
+    ]
+  },
+  {
+    title: 'مرحله ۴ — قطع برق',
+    text: 'برق قطع می‌شود. همه جا تاریک است. باد شدید چادر را تهدید می‌کند و طناب‌ها شل شده‌اند.',
+    choices: [
+      { text: 'با چراغ‌قوه نگهبانی می‌دهید تا چادر پرواز نکند.', effect: 'انرژی: -۳۰ | امنیت', apply: () => { state.energy -= 30; return 'تا صبح بیدار ماندید. چادر سالم ماند.'; } },
+      { text: 'همه را بیدار می‌کنید تا طناب‌ها را محکم کنند.', effect: 'انرژی: -۲۰ | همکاری', apply: () => { state.energy -= 20; return 'همه با هم طناب‌ها را محکم کردند. همکاری نتیجه داد.'; } },
+      { text: 'دعا می‌کنید و منتظر می‌مانید.', effect: 'خطر: ۴۰٪', apply: () => {
+        state.energy -= 5;
+        if (Math.random() < 0.4) { state.blankets = Math.max(0, state.blankets - 1); return '❌ باد گوشه چادر را پاره کرد و یک پتو از دست رفت.'; }
+        return '✅ باد گذشت. چادر سالم ماند.';
+      }}
+    ]
+  }
+];
+
+// ===== توابع =====
+function updateStats() {
+  const energyClass = state.energy < 25 ? 'danger' : state.energy < 50 ? 'warn' : 'good';
+  document.getElementById('stats').innerHTML = `
+    <div class="stat ${energyClass}"><div class="label">انرژی</div><div class="value">${Math.max(0, state.energy)}</div></div>
+    <div class="stat"><div class="label">پتو</div><div class="value">${Math.max(0, state.blankets)}</div></div>
+    <div class="stat"><div class="label">جیره</div><div class="value">${Math.max(0, state.food)}</div></div>
+    <div class="stat"><div class="label">افراد</div><div class="value">${state.people}</div></div>
+  `;
+}
+
+function renderScenario() {
+  if (state.step >= scenarios.length) {
+    showEnding();
+    return;
+  }
+
+  const s = scenarios[state.step];
+  document.getElementById('progress').style.width = ((state.step / scenarios.length) * 100) + '%';
+  document.getElementById('scenario').innerHTML = `<div class="title">${s.title}</div>${s.text}`;
+  document.getElementById('message').classList.add('hidden');
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  const keys = ['الف', 'ب', 'ج'];
+  s.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="key">${keys[i]})</span><span>${c.text}<span class="effect">${c.effect}</span></span>`;
+    btn.onclick = () => handleChoice(c, keys[i]);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function handleChoice(choice, key) {
+  const result = choice.apply();
+  updateStats();
+
+  // نمایش پیام
+  const msgEl = document.getElementById('message');
+  msgEl.textContent = `[${key}] ${result}`;
+  msgEl.className = 'message ' + (result.startsWith('❌') ? 'bad' : result.startsWith('✅') ? '' : 'neutral');
+  msgEl.classList.remove('hidden');
+
+  // غیرفعال کردن گزینه‌ها
+  document.querySelectorAll('.choice').forEach(b => b.disabled = true);
+  document.querySelectorAll('.choice').forEach(b => b.style.opacity = '0.5');
+
+  // دکمه ادامه
+  const next = document.createElement('button');
+  next.className = 'btn';
+  next.textContent = state.step === scenarios.length - 1 ? '☀️ دیدن سپیده‌دم' : 'ادامه →';
+  next.onclick = () => { state.step++; renderScenario(); };
+  document.getElementById('choices').appendChild(next);
+}
+
+function showEnding() {
+  document.getElementById('progress').style.width = '100%';
+
+  let ending, icon, color;
+  if (state.energy >= 30 && state.blankets >= 1 && !state.guilt) {
+    ending = 'شب را پشت سر گذاشتید. همه سالم هستند. اما این فقط یک شب بود...';
+    icon = '🌅';
+    color = '#6bd98a';
+  } else if (state.energy >= 10) {
+    ending = 'بعضی‌ها بیمار شدند. اما زنده ماندید. صبح، باران بند آمده...';
+    icon = '⛅';
+    color = '#ffb84a';
+  } else {
+    ending = 'انرژی تمام شد. خسارت زیادی وارد شد. شب سختی بود...';
+    icon = '🌧️';
+    color = '#ff5c5c';
+  }
+
+  document.getElementById('scenario').innerHTML = '';
+  document.getElementById('message').classList.add('hidden');
+  document.getElementById('choices').innerHTML = '';
+
+  const end = document.createElement('div');
+  end.className = 'end-screen';
+  end.innerHTML = `
+    <div class="icon">${icon}</div>
+    <h2 style="color:${color}">${ending}</h2>
+    <p><strong>وضعیت نهایی:</strong> انرژی ${Math.max(0, state.energy)} | پتو ${Math.max(0, state.blankets)} | جیره ${Math.max(0, state.food)} | افراد ${state.people}</p>
+    <div class="final-message">
+      💔 این بازی فقط یک شبیه‌سازی است. اما برای میلیون‌ها انسان در غزه، این یک <strong>واقعیت روزانه</strong> است.<br>
+      آنها نه دکمه «شروع مجدد» دارند و نه «ذخیره بازی».<br><br>
+      <strong>زمستان امسال، اگر می‌توانید، کمک کنید. اگر نمی‌توانید، حداقل سکوت نکنید.</strong>
+    </div>
+    <button class="btn" onclick="restartGame()">🔄 بازی مجدد</button>
+    <button class="btn secondary" onclick="alert('برای کمک به مردم غزه می‌توانید از طریق سازمان‌های معتبر بین‌المللی کمک کنید.')">💚 چطور کمک کنیم؟</button>
+  `;
+  document.getElementById('game-content').appendChild(end);
+}
+
+function restartGame() {
+  state.energy = 100;
+  state.blankets = 5;
+  state.food = 3;
+  state.flashlight = 1;
+  state.people = 12;
+  state.step = 0;
+  state.guilt = false;
+
+  document.querySelector('.end-screen')?.remove();
+  document.getElementById('stats').classList.remove('hidden');
+  document.querySelector('.progress-bar').classList.remove('hidden');
+  document.getElementById('scenario').classList.remove('hidden');
+  document.getElementById('choices').classList.remove('hidden');
+
+  updateStats();
+  renderScenario();
+}
+
+// ===== شروع =====
+updateStats();
+renderScenario();
+</script>
+
+</body>
+</html>
