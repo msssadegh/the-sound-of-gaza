@@ -26,3 +26,40 @@ function render(lang) {
 
 langEl.addEventListener('change', () => render(langEl.value));
 load();
+async function loadNews() {
+  try {
+    const res = await fetch('news.json');
+    const news = await res.json();
+    const list = document.getElementById('news-list');
+    list.innerHTML = '';
+    
+    news.forEach(item => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.link;
+      a.target = '_blank'; // باز شدن در تب جدید
+      a.textContent = item.title;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    // تغییر متن عنوان اخبار بر اساس زبان انتخاب شده
+    const lang = document.getElementById('lang').value;
+    const newsTitles = {
+      fa: "آخرین اخبار غزه",
+      en: "Latest News from Gaza",
+      ar: "آخر الأخبار من غزة",
+      he: "חדשות אחרונות מעזה"
+    };
+    document.getElementById('news-title').textContent = newsTitles[lang];
+    
+  } catch (e) {
+    console.log("خطا در لود اخبار", e);
+  }
+}
+
+// در تابع render که قبلا نوشتیم، در انتهای آن این خط را اضافه کنید تا با تغییر زبان، عنوان اخبار هم عوض شود:
+// loadNews();
+
+// و در انتهای فایل، در کنار load(); این را بنویسید:
+loadNews();
