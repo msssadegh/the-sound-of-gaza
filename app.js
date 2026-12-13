@@ -8,7 +8,13 @@ const newsTitles = {
   ar: "آخر الأخبار من غزة",
   he: "חדשות אחרונות מעזה"
 };
-
+// دیکشنری برای ترجمه عنوان بازی‌ها
+const gameTitles = {
+  fa: "مأموریت‌های میدانی",
+  en: "Field Missions",
+  ar: "مهام میدانیة",
+  he: "משימות שטח"
+};
 async function load() {
   data = await fetch('gaza-stats.json').then(r => r.json());
   render(langEl.value);
