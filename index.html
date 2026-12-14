@@ -17,20 +17,37 @@
     </select>
   </header>
 
+  <!-- شمارنده زنده -->
+  <section class="live-counter">
+    <div class="counter-box">
+      <span class="counter-label" id="war-days-label">روزهای جنگ</span>
+      <strong class="counter-value" id="war-days">—</strong>
+    </div>
+    <div class="counter-box">
+      <span class="counter-label" id="war-time-label">از شروع جنگ</span>
+      <strong class="counter-value small" id="war-time">—</strong>
+    </div>
+    <div class="counter-box">
+      <span class="counter-label" id="last-update-label">آخرین به‌روزرسانی</span>
+      <strong class="counter-value small" id="last-update">—</strong>
+    </div>
+  </section>
+
   <main class="cards">
     <div class="card"><span id="killed-label">شهدا</span><strong id="killed">—</strong></div>
     <div class="card"><span id="injured-label">مجروحان</span><strong id="injured">—</strong></div>
     <div class="card"><span id="children-label">کودکان</span><strong id="children">—</strong></div>
     <div class="card"><span id="women-label">زنان</span><strong id="women">—</strong></div>
   </main>
+
   <section class="news-section">
     <h2 id="news-title">آخرین اخبار غزه</h2>
     <ul id="news-list">
       <!-- اخبار اینجا لود می‌شوند -->
     </ul>
   </section>
-    <!-- بخش بازی‌ها -->
-    <!-- بخش بازی‌ها -->
+
+  <!-- بخش بازی‌ها -->
   <section class="games-section">
     <h2 id="games-title">مأموریت‌های میدانی</h2>
     <div class="games-grid">
@@ -58,6 +75,7 @@
         <div class="game-icon">🎮</div>
         <div class="game-name">شب‌های بی‌خوابی</div>
       </a>
+
       <!-- بازی چهارم: زمستان غزه -->
       <a href="game-v0/session4/session4-v0.html" target="_blank" class="game-card">
         <div class="game-icon">❄️</div>
@@ -66,6 +84,30 @@
       
     </div>
   </section>
+
+  <!-- بخش چطور کمک کنیم -->
+  <section class="help-section">
+    <h2 id="help-title">چطور کمک کنیم؟</h2>
+    <div class="help-grid">
+      <a href="https://www.unrwa.org/donate" target="_blank" class="help-card">
+        <div class="help-icon">🏥</div>
+        <div class="help-name" id="help-unrwa">UNRWA</div>
+      </a>
+      <a href="https://www.icrc.org/en/donate" target="_blank" class="help-card">
+        <div class="help-icon">➕</div>
+        <div class="help-name" id="help-icrc">ICRC</div>
+      </a>
+      <a href="https://www.msf.org/donate" target="_blank" class="help-card">
+        <div class="help-icon">🩺</div>
+        <div class="help-name" id="help-msf">MSF</div>
+      </a>
+      <a href="https://islamic-relief.org/donate/" target="_blank" class="help-card">
+        <div class="help-icon">🤲</div>
+        <div class="help-name" id="help-ir">Islamic Relief</div>
+      </a>
+    </div>
+  </section>
+
   <footer>
     <span id="source">منبع: —</span>
     <span id="updated">به‌روزرسانی: —</span>
