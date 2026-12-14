@@ -1,29 +1,61 @@
 let data;
 const langEl = document.getElementById('lang');
 
-// دیکشنری برای ترجمه عنوان اخبار
-const newsTitles = {
-  fa: "آخرین اخبار غزه",
-  en: "Latest News from Gaza",
-  ar: "آخر الأخبار من غزة",
-  he: "חדשות אחרונות מעזה"
+// تاریخ شروع جنگ (۷ اکتبر ۲۰۲۳)
+const WAR_START = new Date('2023-10-07T00:00:00Z');
+
+// دیکشنری ترجمه‌ها
+const translations = {
+  newsTitles: {
+    fa: "آخرین اخبار غزه",
+    en: "Latest News from Gaza",
+    ar: "آخر الأخبار من غزة",
+    he: "חדשות אחרונות מעזה"
+  },
+  gameTitles: {
+    fa: "مأموریت‌های میدانی",
+    en: "Field Missions",
+    ar: "مهام میدانیة",
+    he: "משימות שטח"
+  },
+  counterLabels: {
+    fa: { days: "روزهای جنگ", time: "از شروع جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟" },
+    en: { days: "Days of War", time: "Since War Started", update: "Last Update", help: "How to Help?" },
+    ar: { days: "أيام الحرب", time: "منذ بدء الحرب", update: "آخر تحديث", help: "كيف نساعد؟" },
+    he: { days: "ימי המלחמה", time: "מאז תחילת המלחמה", update: "עדכון אחרון", help: "איך לעזור?" }
+  }
 };
-// دیکشنری برای ترجمه عنوان بازی‌ها
-const gameTitles = {
-  fa: "مأموریت‌های میدانی",
-  en: "Field Missions",
-  ar: "مهام میدانیة",
-  he: "משימות שטח"
-};
+
 async function load() {
   data = await fetch('gaza-stats.json').then(r => r.json());
   render(langEl.value);
 }
 
 function formatNumber(num, lang) {
-  // اگر عدد خالی یا صفر بود، خط تیره نشان بده
   if (num === null || num === undefined || num === 0) return '—';
   return num.toLocaleString(lang);
+}
+
+// محاسبه روزهای جنگ و زمان گذشته
+function updateLiveCounter(lang) {
+  const now = new Date();
+  const diffMs = now - WAR_START;
+  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+  const labels = translations.counterLabels[lang] || translations.counterLabels.en;
+
+  document.getElementById('war-days-label').textContent = labels.days;
+  document.getElementById('war-days').textContent = days.toLocaleString(lang);
+
+  document.getElementById('war-time-label').textContent = labels.time;
+  document.getElementById('war-time').textContent = `${days}د ${hours}س ${minutes}د`;
+
+  document.getElementById('last-update-label').textContent = labels.update;
+  document.getElementById('last-update').textContent = data.updated || '—';
+
+  document.getElementById('help-title').textContent = labels.help;
 }
 
 function render(lang) {
@@ -38,7 +70,6 @@ function render(lang) {
   document.getElementById('children-label').textContent = t.children;
   document.getElementById('women-label').textContent = t.women;
 
-  // استفاده از تابع فرمت‌کننده برای خالی گذاشتن اعداد نامعلوم
   document.getElementById('killed').textContent = formatNumber(data.stats.killed, lang);
   document.getElementById('injured').textContent = formatNumber(data.stats.injured, lang);
   document.getElementById('children').textContent = formatNumber(data.stats.children, lang);
@@ -47,16 +78,12 @@ function render(lang) {
   document.getElementById('source').textContent = t.source;
   document.getElementById('updated').textContent = t.updated + ': ' + data.updated;
 
-  // تغییر عنوان بخش اخبار بر اساس زبان
-  const newsTitleEl = document.getElementById('news-title');
-  if (newsTitleEl) {
-    newsTitleEl.textContent = newsTitles[lang] || newsTitles.en;
-  };
-    // تغییر عنوان بخش بازی‌ها بر اساس زبان
-  const gamesTitleEl = document.getElementById('games-title');
-  if (gamesTitleEl) {
-    gamesTitleEl.textContent = gameTitles[lang] || gameTitles.en;
-  }
+  // عناوین بخش‌ها
+  document.getElementById('news-title').textContent = translations.newsTitles[lang] || translations.newsTitles.en;
+  document.getElementById('games-title').textContent = translations.gameTitles[lang] || translations.gameTitles.en;
+
+  // شمارنده زنده
+  updateLiveCounter(lang);
 }
 
 async function loadNews() {
@@ -83,3 +110,8 @@ async function loadNews() {
 langEl.addEventListener('change', () => render(langEl.value));
 load();
 loadNews();
+
+// به‌روزرسانی شمارنده هر ۶۰ ثانیه
+setInterval(() => {
+  if (data) updateLiveCounter(langEl.value);
+}, 60000);
