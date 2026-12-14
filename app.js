@@ -19,10 +19,10 @@ const translations = {
     he: "משימות שטח"
   },
   counterLabels: {
-    fa: { days: "روزهای جنگ", time: "از شروع جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟" },
-    en: { days: "Days of War", time: "Since War Started", update: "Last Update", help: "How to Help?" },
-    ar: { days: "أيام الحرب", time: "منذ بدء الحرب", update: "آخر تحديث", help: "كيف نساعد؟" },
-    he: { days: "ימי המלחמה", time: "מאז תחילת המלחמה", update: "עדכון אחרון", help: "איך לעזור?" }
+    fa: { days: "روزهای جنگ", time: "مدت زمان جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟", d: "روز", h: "ساعت" },
+    en: { days: "Days of War", time: "War Duration", update: "Last Update", help: "How to Help?", d: "days", h: "hours" },
+    ar: { days: "أيام الحرب", time: "مدة الحرب", update: "آخر تحديث", help: "كيف نساعد؟", d: "يوم", h: "ساعة" },
+    he: { days: "ימי המלחמה", time: "משך המלחמה", update: "עדכון אחרון", help: "איך לעזור?", d: "ימים", h: "שעות" }
   }
 };
 
@@ -42,7 +42,6 @@ function updateLiveCounter(lang) {
   const diffMs = now - WAR_START;
   const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
 
   const labels = translations.counterLabels[lang] || translations.counterLabels.en;
 
@@ -50,7 +49,7 @@ function updateLiveCounter(lang) {
   document.getElementById('war-days').textContent = days.toLocaleString(lang);
 
   document.getElementById('war-time-label').textContent = labels.time;
-  document.getElementById('war-time').textContent = `${days}د ${hours}س ${minutes}د`;
+  document.getElementById('war-time').textContent = `${days} ${labels.d} و ${hours} ${labels.h}`;
 
   document.getElementById('last-update-label').textContent = labels.update;
   document.getElementById('last-update').textContent = data.updated || '—';
@@ -64,7 +63,7 @@ function render(lang) {
   document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
   document.title = t.title + ' | Gaza Monitor';
   document.getElementById('title').textContent = t.title;
-  
+
   document.getElementById('killed-label').textContent = t.killed;
   document.getElementById('injured-label').textContent = t.injured;
   document.getElementById('children-label').textContent = t.children;
@@ -74,7 +73,7 @@ function render(lang) {
   document.getElementById('injured').textContent = formatNumber(data.stats.injured, lang);
   document.getElementById('children').textContent = formatNumber(data.stats.children, lang);
   document.getElementById('women').textContent = formatNumber(data.stats.women, lang);
-  
+
   document.getElementById('source').textContent = t.source;
   document.getElementById('updated').textContent = t.updated + ': ' + data.updated;
 
@@ -92,7 +91,7 @@ async function loadNews() {
     const news = await res.json();
     const list = document.getElementById('news-list');
     list.innerHTML = '';
-    
+
     news.forEach(item => {
       const li = document.createElement('li');
       const a = document.createElement('a');
