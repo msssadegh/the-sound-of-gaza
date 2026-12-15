@@ -1,0 +1,3629 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>نجات کودکان غزه — سراج منصور | نسخهٔ ۹٫۲ (لایهٔ مقاومت)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1a6b3c;--red:#8b0000;--gold:#c9a227;--res:#2d7a4a;--bg:#0c0c0c;--card:#1c1c1c;--text:#e8e4d8;--muted:#9a9488;--border:#333;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;height:100dvh;background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.active{display:flex}
+.panel{flex:1;overflow-y:auto;padding:26px 20px calc(40px + var(--safe-b));max-width:860px;margin:0 auto;width:100%;-webkit-overflow-scrolling:touch}
+.hero{text-align:center;padding:calc(32px + var(--safe-t)) 16px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(139,0,0,.3),transparent 58%),linear-gradient(180deg,#1a1212 0%,#0c0c0c 100%);border-bottom:2px solid var(--red);position:relative}
+.hero h1{color:var(--gold);font-size:clamp(1.4rem,4vw,2.35rem);margin-bottom:8px;text-shadow:0 2px 16px rgba(201,162,39,.35)}
+.hero .sub{color:var(--muted);margin-bottom:12px}
+.tag{display:inline-block;color:#ff6b6b;border:1px solid var(--red);border-radius:20px;padding:4px 16px;font-size:.9rem}
+.principle-banner{display:block;margin:14px auto 0;max-width:640px;padding:14px 20px;border-right:4px solid var(--gold);border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(201,162,39,.12),rgba(26,107,60,.10),rgba(201,162,39,.12));border-radius:8px;color:#f0e0a8;font-style:italic;font-size:.92rem;line-height:1.95;text-align:center}
+.principle-banner b{color:var(--gold);font-style:normal;display:block;font-size:.78rem;letter-spacing:1px;margin-bottom:4px}
+h2{color:var(--gold);font-size:1.22rem;margin:8px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+h3{color:var(--gold);font-size:1rem;margin-bottom:6px}
+p{line-height:1.9;margin-bottom:12px}
+.muted{color:var(--muted)}
+.quote{border-right:3px solid var(--gold);background:rgba(201,162,39,.07);padding:12px 16px;border-radius:0 8px 8px 0;color:var(--gold);font-style:italic;margin:16px 0}
+.quote.hope{border-right-color:var(--green);background:linear-gradient(90deg,rgba(26,107,60,.10),rgba(201,162,39,.06));color:#cde8d4;font-style:normal}
+.hero-card,.log-item{display:flex;gap:14px;align-items:flex-start;background:#161616;border:1px solid #3a2f18;border-radius:14px;padding:14px 16px;margin:14px 0}
+.hero-card p{margin:0;font-size:.88rem;color:var(--muted)}
+.voice{background:#141414;border:1px solid #2e2e2e;border-radius:10px;padding:12px 14px;margin:12px 0 0;color:#d7c9a3;font-size:.95rem}
+.voice b{color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+button,.btn{font-family:inherit;cursor:pointer;border:none;border-radius:10px;padding:12px 22px;font-size:1rem;font-weight:700;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#1a1408}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.stat{background:#161616;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;color:var(--gold);font-size:1.2rem}
+.stat span{color:var(--muted);font-size:.8rem}
+.stat.key-stat{border-color:var(--gold);box-shadow:inset 0 0 12px rgba(201,162,39,.15)}
+.stat.res-stat{border-color:var(--res);box-shadow:inset 0 0 12px rgba(45,122,74,.25)}
+.choice-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;touch-action:manipulation}
+.choice-card:hover,.choice-card:active{border-color:var(--gold)}
+.choice-card p{color:var(--muted);font-size:.9rem;margin:0}
+.choice-card .opt-type{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:10px;font-weight:700;margin-bottom:6px}
+.choice-card .opt-type.rescue{background:#1a4b2e;color:#a0e0b8}
+.choice-card .opt-type.witness{background:#4a3a10;color:#f0d890}
+.choice-card .opt-type.survival{background:#3a2020;color:#e0a0a0}
+.choice-card .opt-type.resist{background:#1a3a25;color:#7dffa0}
+.archive-card{background:#161616;border-right:4px solid var(--red);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.archive-card.done{border-right-color:var(--green)}
+.archive-card.res{border-right-color:var(--res)}
+.year{display:inline-block;background:var(--red);color:#fff;border-radius:14px;padding:2px 10px;font-size:.78rem;margin-bottom:8px}
+.archive-card.done .year{background:var(--green)}
+.archive-card.res .year{background:var(--res)}
+.tooth{display:inline-block;background:#2a2418;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:1px 10px;font-size:.72rem;margin-right:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:.9rem}
+th{background:var(--green);color:#fff;padding:8px 10px;text-align:right}
+td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--muted)}
+td.danger{color:#ff5a5a;font-weight:700}
+td.good{color:#7dffa0;font-weight:700}
+#play-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#050505;padding-left:var(--safe-l);padding-right:var(--safe-r)}
+#hud{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:6px 8px;background:#121212;border-bottom:1px solid #2a2a2a;font-size:.72rem;flex-wrap:wrap;flex-shrink:0}
+#hud .left,#hud .right{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#hud .right{justify-content:flex-end}
+#btn-pack{display:none;background:#2a2418;color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:3px 10px;font-size:.7rem;font-weight:700}
+#hud-pack{display:contents}
+.chip{background:#1d1d1d;border:1px solid #333;border-radius:8px;padding:3px 7px;white-space:nowrap}
+.chip strong{color:var(--gold);display:inline-block}
+.chip.key-chip{border-color:var(--gold);background:#221a08;box-shadow:0 0 8px rgba(201,162,39,.25)}
+.chip.res-chip{border-color:var(--res);background:#0f2015;box-shadow:0 0 8px rgba(45,122,74,.25)}
+.bar{width:52px;height:6px;background:#2a2a2a;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.bar.battery i{background:#4caf50}
+.bar.hope i{background:#5b9bd5}
+.bar.faith i{background:#c9a227;background:linear-gradient(90deg,#c9a227,#f0d890)}
+.bar.resist i{background:#2d7a4a;background:linear-gradient(90deg,#1a4b2e,#7dffa0)}
+.bar.time i{background:#e07a3d}
+#obj{text-align:center;font-size:.78rem;color:#d7c9a3;padding:4px 10px;background:#0f0f0f;border-bottom:1px solid #222}
+#canvas-box{flex:1;position:relative;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+canvas{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#1a1410;touch-action:none;-webkit-tap-highlight-color:transparent}
+#toast,#hint{position:absolute;left:50%;transform:translateX(-50%);background:rgba(12,12,12,.92);border:1px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:20px;font-size:.85rem;opacity:0;pointer-events:none;max-width:92%;text-align:center;transition:opacity .25s;z-index:4}
+#toast{top:14px}
+#hint{bottom:14px;border-color:#1a6b3c;color:#cde8d4}
+#toast.show,#hint.show{opacity:1}
+#pause{display:none;position:absolute;inset:0;background:rgba(0,0,0,.78);align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:5}
+#pause.show{display:flex}
+#tutor{display:none;position:absolute;inset:0;background:rgba(6,5,4,.82);align-items:center;justify-content:center;z-index:6;padding:16px}
+#tutor.show{display:flex}
+.tutor-card{max-width:440px;width:100%;background:#16120e;border:1px solid var(--gold);border-radius:14px;padding:22px 20px;text-align:center}
+.tutor-card .step{display:inline-block;color:var(--gold);border:1px solid var(--gold);border-radius:14px;padding:2px 10px;font-size:.75rem;margin-bottom:10px}
+.tutor-card h3{color:var(--gold);margin-bottom:8px}
+.tutor-card p{color:#d7c9a3;font-size:.92rem;margin-bottom:16px;line-height:1.85}
+.tutor-dots{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.tutor-dots i{width:8px;height:8px;border-radius:50%;background:#333;display:block}
+.tutor-dots i.on{background:var(--gold)}
+#help-line{text-align:center;font-size:.7rem;color:var(--muted);padding:3px 8px 5px;background:#101010}
+#touch{display:none;padding:8px 10px calc(10px + var(--safe-b));justify-content:space-between;align-items:flex-end;background:#101010;gap:10px;flex-wrap:wrap}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:5px;flex-shrink:0}
+.pad button{width:58px;height:58px;border-radius:14px;background:#262626;color:#fff;font-size:1.2rem;padding:0;touch-action:none;user-select:none}
+.pad button:active{background:var(--green)}
+.pad .empty{visibility:hidden}
+#btn-act{width:96px;height:64px;background:var(--green);color:#fff;font-size:.9rem;border-radius:14px;touch-action:none;user-select:none;flex-shrink:0}
+#btn-act:active{background:#0d3a1f}
+.skill-btns{display:grid;grid-template-columns:repeat(2,58px);gap:5px;flex-shrink:0}
+.skill-btns button{width:58px;height:52px;background:#2a2418;color:var(--gold);font-size:.7rem;border-radius:12px;touch-action:none;user-select:none;padding:0}
+.skill-btns button.res-btn{background:#0f2015;color:#7dffa0;border:1px solid var(--res)}
+.skill-btns button:active{background:var(--gold);color:#1a1408}
+.skill-btns button[hidden]{display:none}
+#radio,#age-gate{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:30;align-items:center;justify-content:center;padding:16px}
+#radio.show,#age-gate.show{display:flex}
+.radio-card{max-width:460px;width:100%;background:#16120e;border:1px solid var(--gold);border-radius:14px;padding:20px 18px;text-align:center}
+.radio-card h3{color:var(--gold);margin-bottom:8px}
+.radio-card p{color:#e8dcb0;line-height:1.9;margin-bottom:14px}
+.radio-card .actions{justify-content:center}
+.age-note{display:inline-block;color:#ffb4b4;border:1px solid #8b0000;border-radius:20px;padding:2px 12px;font-size:.78rem;margin-top:8px}
+@media (any-pointer:coarse){#touch{display:flex}#help-line{display:none}}
+@media (max-width:860px){
+  #hud{grid-template-columns:1fr;font-size:.7rem}
+  #hud .left,#hud .right{justify-content:center}
+  .bar{width:44px}
+  .hero h1{font-size:1.5rem}
+  .panel{padding:18px 14px calc(30px + var(--safe-b))}
+}
+@media (max-width:700px){
+  #btn-pack{display:inline-block}
+  #hud-pack{display:none;width:100%;flex-basis:100%;flex-wrap:wrap;gap:5px;justify-content:center}
+  #hud-pack.open{display:flex}
+  #hud .left{justify-content:center}
+}
+@media (max-width:520px){
+  .pad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,50px)}
+  .pad button{width:50px;height:50px;font-size:1rem}
+  .skill-btns{grid-template-columns:repeat(2,50px)}
+  .skill-btns button{width:50px;height:46px;font-size:.65rem}
+  #btn-act{width:80px;height:56px;font-size:.8rem}
+  .chip{padding:2px 5px;font-size:.68rem}
+  .hero-card p{font-size:.82rem}
+}
+.ai-badge{display:inline-block;background:#2a2418;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:1px 8px;font-size:.7rem;margin-right:6px;vertical-align:middle}
+.ai-badge.off{background:#1a1a1a;border-color:#444;color:#888}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{color:var(--gold);font-size:.85rem}
+.field input,.field select,.field textarea{background:#141414;color:var(--text);border:1px solid #333;border-radius:8px;padding:10px 12px;font-family:inherit;font-size:.9rem;width:100%}
+.radio-row{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.radio-row label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-size:.9rem}
+.warn{background:#1c1212;border:1px solid #5a1f1f;border-radius:8px;padding:10px 14px;color:#ffcaca;font-size:.82rem;margin:10px 0}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:4px}
+.ending-doomed{border:1px solid #5a1f1f;background:linear-gradient(180deg,rgba(139,0,0,.08),transparent);border-radius:12px;padding:16px 18px;margin:14px 0}
+.ending-doomed h3{color:#e08080}
+.ending-line{opacity:0;transform:translateY(8px);animation:fadeIn .9s ease forwards}
+@keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+.principle-block{background:linear-gradient(135deg,rgba(26,107,60,.15),rgba(201,162,39,.15));border:1px solid var(--gold);border-radius:12px;padding:16px 18px;margin:18px 0;position:relative;overflow:hidden}
+.principle-block::before{content:'✦';position:absolute;top:8px;left:12px;color:var(--gold);opacity:.3;font-size:1.4rem}
+.principle-block h4{color:var(--gold);font-size:.95rem;margin-bottom:8px}
+.principle-block p{color:#e8dcb0;font-size:.9rem;margin:0;line-height:1.95}
+.mustazaf-block{background:linear-gradient(135deg,rgba(201,162,39,.18),rgba(139,0,0,.12));border:1px solid var(--gold);border-right:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin:18px 0}
+.mustazaf-block h4{color:var(--gold);font-size:1rem;margin-bottom:8px}
+.mustazaf-block p{color:#f0e0a8;font-size:.92rem;margin:0;line-height:2}
+.mustazaf-block .ayah{color:#7dffa0;font-style:italic;font-weight:700}
+.resist-block{background:linear-gradient(135deg,rgba(45,122,74,.18),rgba(26,107,60,.10));border:1px solid var(--res);border-right:4px solid var(--res);border-radius:12px;padding:16px 20px;margin:18px 0}
+.resist-block h4{color:#7dffa0;font-size:.98rem;margin-bottom:8px}
+.resist-block p{color:#c8e8d0;font-size:.9rem;margin:0;line-height:2}
+.key-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#2a2418,#3a2f18);border:1px solid var(--gold);border-radius:10px;padding:4px 12px;color:var(--gold);font-size:.8rem;font-weight:700;margin:4px 0}
+.res-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0f2015,#1a3a25);border:1px solid var(--res);border-radius:10px;padding:4px 12px;color:#7dffa0;font-size:.8rem;font-weight:700;margin:4px 0}
+
+/* ===== گالری شاهد — با تصاویر واقعی ===== */
+.witness-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.witness-item{background:#141414;border:1px solid #3a2f18;border-radius:12px;overflow:hidden;transition:transform .3s,border-color .3s}
+.witness-item:hover{transform:translateY(-3px);border-color:var(--gold)}
+.witness-item .img-wrap{position:relative;width:100%;height:190px;overflow:hidden;background:#0a0a0a}
+.witness-item img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(0.15) contrast(1.05) brightness(0.92);transition:filter .3s,transform .5s}
+.witness-item:hover img{filter:sepia(0.05) contrast(1.1) brightness(1);transform:scale(1.04)}
+.witness-item .img-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.witness-item .img-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#5a4a30;font-size:2rem;background:repeating-linear-gradient(45deg,#141414 0 10px,#1a1a1a 10px 20px)}
+.witness-item.img-broken .img-fallback{display:flex}
+.witness-item.img-broken img{display:none}
+.witness-item .caption{padding:12px 14px;color:#d7c9a3;font-size:.85rem;line-height:1.8}
+.witness-item .caption b{color:var(--gold);display:block;margin-bottom:4px;font-size:.9rem}
+.witness-item .source{color:var(--muted);font-size:.72rem;margin-top:6px;display:block}
+
+.witness-single{margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid #3a2f18;position:relative;background:#0a0a0a}
+.witness-single .img-wrap{position:relative;width:100%;height:clamp(200px,40vh,340px);overflow:hidden}
+.witness-single img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(0.1) contrast(1.05) brightness(0.9)}
+.witness-single .overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.96));padding:26px 18px 16px;color:#f0e0a8;font-size:.9rem;line-height:1.85;text-align:center}
+.witness-single .overlay b{color:var(--gold);display:block;margin-bottom:6px;font-size:.95rem}
+.witness-single .img-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#5a4a30;font-size:2.6rem;background:repeating-linear-gradient(45deg,#141414 0 10px,#1a1a1a 10px 20px);min-height:180px}
+.witness-single.img-broken .img-fallback{display:flex}
+.witness-single.img-broken img{display:none}
+
+/* تصویر قهرمان داستان */
+.hero-portrait-img{width:96px;height:96px;border-radius:50%;flex-shrink:0;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 20px rgba(201,162,39,.35);background:radial-gradient(circle at 50% 40%,#d4b48c 0 20px,transparent 21px),linear-gradient(180deg,#1a6b3c 0 30px,#2a2118 30px);position:relative}
+.hero-portrait-img.img-broken{color:transparent}
+
+/* بنر تصویری در منو */
+.hero-banner{width:100%;height:clamp(140px,26vh,240px);overflow:hidden;border-radius:14px;border:1px solid #3a2f18;margin:16px 0;position:relative;background:#0a0a0a}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.15) contrast(1.05) brightness(.85)}
+.hero-banner .banner-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(12,12,12,.85) 100%);display:flex;align-items:flex-end;padding:16px 20px;color:#f0e0a8;font-size:.9rem;line-height:1.7}
+.hero-banner .banner-overlay b{color:var(--gold);display:block;margin-bottom:4px;font-size:1rem}
+.hero-banner .img-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#5a4a30;font-size:2rem;background:repeating-linear-gradient(45deg,#141414 0 10px,#1a1a1a 10px 20px)}
+.hero-banner.img-broken .img-fallback{display:flex}
+.hero-banner.img-broken img{display:none}
+
+/* تصویر قهرمان در HUD */
+.hud-face{width:28px;height:28px;border-radius:50%;flex-shrink:0;object-fit:cover;border:2px solid var(--gold);background:radial-gradient(circle at 50% 40%,#d4b48c 0 8px,transparent 9px),linear-gradient(180deg,#1a6b3c 0 12px,#2a2118 12px)}
+</style>
+</head>
+<body>
+<div id="age-gate">
+  <div class="radio-card">
+    <h3>هشدار سن</h3>
+    <p>این نسخه لایهٔ مقاومت دارد و برای ۱۴ سال به بالا است. تصویر واقعی قربانی در بازی نیست. اگر ادامه می‌دهی، این را می‌پذیری.</p>
+    <div class="actions">
+      <button class="btn-green" id="age-yes" type="button">ادامه — ۱۴ سال به بالا</button>
+      <button class="btn-ghost" id="age-no" type="button">بازگشت</button>
+    </div>
+  </div>
+</div>
+<div id="app">
+
+<!-- ================== MENU ================== -->
+<section id="screen-menu" class="screen active">
+  <div class="hero">
+    <h1>نجات کودکان غزه</h1>
+    <p class="sub">کارزار کامل سراج منصور — امداد و مقاومت</p>
+    <p class="tag">«ما فرار نمی‌کنیم؛ اینجا خانه ماست»</p>
+    <p class="age-note">۱۴+ — تصویر واقعی قربانی استفاده نشده</p>
+    <div class="principle-banner">
+      <b>اصل بنیادین</b>
+      «مسئلهٔ فلسطین، کلید رمزآلود ظهور است.»<br>
+      <span style="font-size:.82rem;opacity:.85">امید، اصل لاینفک · ایمان، ابزار پیشرفت · مقاومت، راه رهایی · مستضعفان، وارثان زمین</span>
+    </div>
+  </div>
+  <div class="panel">
+
+    <!-- بنر تصویری اصلی -->
+    <div class="hero-banner" data-img="images/gaza-2.jpg">
+      <img src="images/gaza-2.jpg" alt="کودکان غزه — روایت شاهد" loading="lazy" onerror="this.parentElement.classList.add('img-broken')">
+      <div class="img-fallback">✦ شاهد ✦</div>
+      <div class="banner-overlay">
+        <div>
+          <b>✦ این‌ها عدد نیستند، اسم‌اند</b>
+          هر کودک، یک حرف از رمز. هر نجات، یک دندانه از کلید.
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img class="hero-portrait-img" src="images/gaza-1.jpg" alt="سراج منصور" loading="lazy" onerror="this.classList.add('img-broken')">
+      <div>
+        <h3>سراج منصور — حامل النور</h3>
+        <p>امدادگر بیت‌دراس. کودکان را پیدا می‌کند، پشت سرش می‌آورد، و از دروازه بیرون می‌برد. اما میان <b>نجات</b> و <b>مقاومت</b> گیر افتاده — و هر انتخاب، بهایی دارد.</p>
+      </div>
+    </div>
+
+    <div class="principle-block">
+      <h4>✦ چهار اصل بنیادین</h4>
+      <p>
+        <strong>۱. فلسطین، کلید رمزآلود ظهور:</strong> هر فاز، یک دندانه از این کلید است؛ هر کودک، یک حرف از این رمز.<br>
+        <strong>۲. امید، اصل لاینفک:</strong> حذف‌شدنی نیست؛ در تاریک‌ترین لحظه‌ها، تنها چیزی است که می‌ماند.<br>
+        <strong>۳. ایمان، ابزار پیشرفت:</strong> نه باور منفعل، بلکه مکانیزمی فعال که راه را می‌گشاید.<br>
+        <strong>۴. مقاومت، راه رهایی:</strong> نه فقط صبر، بلکه عمل — و در میدان، انتخاب بین ماندن و بردن.
+      </p>
+    </div>
+
+    <div class="mustazaf-block">
+      <h4>✦ مستضعفان، وارثان زمین‌اند</h4>
+      <p>
+        <span class="ayah">«وَنُرِیدُ أَن نَّمُنَّ عَلَى الَّذِینَ اسْتُضْعِفُوا فِی الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِینَ»</span><br>
+        <span style="font-size:.82rem;opacity:.85">(قصص: ۵) — و ما می‌خواهیم بر مستضعفان زمین منت بگذاریم و آنان را پیشوایان و وارثان گردانیم.</span><br><br>
+        کودکان غزه، مصداق زندهٔ مستضعفان‌اند. آن‌ها وارثان زمین‌اند؛ و ظهور، تحقق کامل این وعدهٔ الهی است. مقاومت، راه رسیدن به این وعده است.
+      </p>
+    </div>
+
+    <div class="resist-block">
+      <h4>✦ مقاومت، راه رهایی</h4>
+      <p>
+        در هر فاز، سنگری هست. رزمنده‌ای زخمی، پیامی که باید برسد، یا مسیری که باید بسته شود.
+        سراج می‌تواند فقط امدادگر بماند — یا میان <b>نجات</b> و <b>مقاومت</b> تقسیم شود.
+        هر انتخاب، بهایی دارد: زمان، جان، یا کودک.
+      </p>
+    </div>
+
+    <h3 style="color:var(--gold);margin:20px 0 10px">✦ شاهد — این‌ها عدد نیستند، اسم‌اند</h3>
+    <div class="witness-gallery">
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-1.jpg" alt="کودک فلسطینی در میان آوار" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption">
+          <b>کودکی در میان آوار</b>
+          خانه‌اش ویران شده. اما نگاهش، هنوز زنده است — و انتظار می‌کشد.
+          <span class="source">روایت بازی — بدون تصویر قربانی</span>
+        </div>
+      </div>
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-2.jpg" alt="کودک فلسطینی در خیابان ویران‌شده" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption">
+          <b>خیابانی که روزی خانه بود</b>
+          او تنها می‌رود — چون کسی نمانده که دستش را بگیرد.
+          <span class="source">روایت بازی — بدون تصویر قربانی</span>
+        </div>
+      </div>
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-3.jpg" alt="کودکان معصوم در خرابه‌های غزه" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption">
+          <b>کودکان معصوم در خرابه‌ها</b>
+          آن‌ها وارثان زمین‌اند. و ظهور، وعدهٔ الهی برای آن‌هاست.
+          <span class="source">روایت بازی — بدون تصویر قربانی</span>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      <span class="ai-badge" id="ai-badge">AI محلی</span>
+      در هر فاز، یک <span class="key-badge">🔑 کلید</span> پنهان است و یک <span class="res-badge">◆ سنگر</span> مقاومت. کلید را بیاب تا راهروی دروازه باز شود؛ سنگر را دریاب تا نوار مقاومت پر شود.
+    </p>
+    <div class="quote hope">«اگر نور باشد کودک پیدا می‌شود. اگر من باشم آوار کنار می‌رود. اما یک نفر همیشه می‌ماند — و آن یک نفر، شاید همان حرفی باشد که رمز را کامل می‌کند.»</div>
+    <div class="actions">
+      <button class="btn-gold" id="btn-start">کارزار تازه</button>
+      <button class="btn-green" id="btn-continue" style="display:none">ادامه ذخیره</button>
+      <button class="btn-ghost" id="btn-howto">راهنما</button>
+      <button class="btn-ghost" id="btn-journal">دفتر سراج</button>
+      <button class="btn-ghost" id="btn-archive">اسناد</button>
+      <button class="btn-ghost" id="btn-settings">تنظیمات AI</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================== HOWTO ================== -->
+<section id="screen-howto" class="screen">
+  <div class="panel">
+    <h2>راهنمای کامل</h2>
+    <p><strong>هدف:</strong> کودکان را پیدا کن، با E (یا دکمهٔ «همراه») کنارشان کن، و همه را به <strong>دروازه سبز</strong> برسان. کلید پنهان را بیاب تا راهروی طلایی باز شود. سنگرهای مقاومت را دریاب تا نوار مقاومت پر شود.</p>
+
+    <div class="archive-card done">
+      <h3>دسکتاپ / لپ‌تاپ</h3>
+      <p class="muted">حرکت: WASD یا فلش · دویدن: Shift · همراه/درمان/پناه: E · آوار: Q · دلگرمی: R · دوربین: C · چراغ: F · تونل: T · مکث: Esc · جهت نور: موس</p>
+    </div>
+    <div class="archive-card done">
+      <h3>موبایل / تبلت</h3>
+      <p class="muted">پد چپ برای حرکت، دکمهٔ سبز «همراه» برای نجات، و دکمه‌های طلایی برای آوار/دلگرمی/دوربین. دکمهٔ سبز تیره برای «مقاومت» (پناه دادن / بستن مسیر).</p>
+    </div>
+    <div class="archive-card done">
+      <h3>راهنمای آیتم‌ها</h3>
+      <p class="muted">
+        🟩 <strong>جعبه سبز</strong> دارو · 🟦 <strong>بطری آبی</strong> آب · 🟨 <strong>باتری</strong> نورافکن · 📷 <strong>دوربین</strong> مدرک · 🫒 <strong>شاخه زیتون</strong> یادگار · 🌳 <strong>درخت زیتون</strong> پناه · 🔑 <strong>کلید</strong> رمز ظهور · 🪨 <strong>سنگ</strong> مقاومت.
+      </p>
+      <p class="muted" style="margin-top:6px">مینی‌مپ: <strong style="color:#4caf50">سبز</strong> دروازه · <strong style="color:#c9a227">طلایی</strong> کلید · <strong style="color:#7dffa0">سبز روشن</strong> سنگر مقاومت · <strong>سفید</strong> نزدیک‌ترین کودک منتظر.</p>
+    </div>
+
+    <div class="principle-block">
+      <h4>✦ امید، ایمان، مقاومت — مکانیک‌های زنده</h4>
+      <p>
+        <strong>امید (نوار آبی):</strong> سوخت محرک. با نجات، دلگرمی و ثبت مدرک بالا می‌رود.<br>
+        <strong>ایمان (نوار طلایی):</strong> با دلگرمی (R) و برداشتن یادگار و کلید رشد می‌کند. ایمانِ بالا شعاع نورافکن را بازتر می‌کند.<br>
+        <strong>مقاومت (نوار سبز تیره):</strong> با پناه دادن به رزمندهٔ زخمی، بستن مسیر پهپاد، و رساندن پیام رمزی بالا می‌رود. با عبور از ایست بازرسی بدون درگیری و رها کردن رزمنده پایین می‌آید.<br>
+        <strong>امید:</strong> حذف‌شدنی نیست. باخت میدان فقط با تمام شدن زمان است.
+      </p>
+    </div>
+
+    <div class="resist-block">
+      <h4>✦ سنگرهای مقاومت — کجا و چطور</h4>
+      <p>
+        در هر فاز یک <b>رزمندهٔ زخمی</b> (◆) و یک <b>نقطهٔ سنگر</b> (◇) وجود دارد.
+        با E روی رزمنده، او را به دوش می‌گیری (کند می‌شوی). نزدیک سنگر که رسیدی، E بزن تا پناهش دهی.
+        هر پناه، <b>مقاومت +۱۵</b> و <b>زمان −۸</b>. اگر رزمنده را رها کنی تا کودک نجات یابد، <b>مقاومت −۱۲</b>.
+      </p>
+    </div>
+
+    <div class="mustazaf-block">
+      <h4>✦ مستضعفان، وارثان زمین‌اند</h4>
+      <p>
+        در هر فاز، کودکانی که نجات می‌دهی، مصداق زندهٔ <span class="ayah">«وَنَجْعَلَهُمُ الْوَارِثِینَ»</span> هستند.
+        هر نجات، یک قدم به تحقق وعدهٔ الهی ظهور نزدیک‌تر است.
+      </p>
+    </div>
+
+    <div class="archive-card res">
+      <h3>قوانین فاز — نسخهٔ ۹٫۲</h3>
+      <p class="muted">
+        <strong>همه فازها:</strong> دو هدف موازی: کودکان را به دروازه برسان، و نوار مقاومت را با سنگر، مهمات، یا بستن پهپاد (Q روی نقطهٔ قرمز، باتری −۲۰) بالا ببر. عبور از «ایست» بدون درگیری، مقاومت را ۵ کم می‌کند. بعد از خروج کودکان می‌توانی برای رزمنده برگردی.<br>
+        <strong>فاز اول:</strong> دارو یا مهمات را با دکمهٔ مقاومت به سنگر بسپار، یا برای کودک نگه دار. ام‌خالد از بی‌سیم پیشنهاد می‌دهد؛ می‌توانی رد کنی.<br>
+        <strong>فاز دوم:</strong> G را نگه دار و هدف را نشان بده تا کودکان آوار را باز کنند. نور را به سنگر برسان تا پیام برسد و او بماند، یا به دروازه ببر تا پیام بسوزد.<br>
+        <strong>فاز سوم:</strong> T لایهٔ تونل را راه می‌دهد. مهمات زیر زمین است. تا یک مدرک ثبت نشود، حیاط قفل است.<br>
+        <strong>فاز چهارم:</strong> بدون کلید دروازه بسته است. V گروه را دو دسته می‌کند: امداد با تو، مقاومت به سمت سنگر.<br>
+        پایان «سپیدهٔ مقاومت»: مقاومت ≥ ۷۰ و نجات ≥ ۸۰٪. «سنگر خالی»: مقاومت ≥ ۷۰ و نجات ≤ ۳۰٪. «دست‌های خالی»: هر دو خیلی پایین.
+      </p>
+    </div>
+
+    <div class="archive-card" style="border-right-color:#8b0000">
+      <h3>⚠ هشدار فاز ۰ — این یک بازی بردنی نیست</h3>
+      <p class="muted">در هر فاز یک کودک با علامت <strong>✦ بنفش</strong> وجود دارد. اگر نجاتش دهی، در فاز بعد از دست می‌رود. اگر رهایش کنی، اسمش در دفتر می‌ماند. او، <em>حرفی از رمز</em> است که بدونش کلید کامل نمی‌شود.</p>
+    </div>
+
+    <h3 style="color:var(--gold);margin:20px 0 10px">✦ شاهد — تصاویر واقعی</h3>
+    <div class="witness-gallery">
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-1.jpg" alt="کودک در آوار" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption"><b>کودکی در میان آوار</b>خوابش را از دست داده، اما نگاهش زنده است.</div>
+      </div>
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-2.jpg" alt="کودک در خیابان ویران" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption"><b>کوچه‌ای که روزی خانه بود</b>تنها راه می‌رود، چون کسی نمانده.</div>
+      </div>
+      <div class="witness-item">
+        <div class="img-wrap">
+          <img src="images/gaza-3.jpg" alt="کودکان معصوم در خرابه‌ها" loading="lazy" onerror="this.closest('.witness-item').classList.add('img-broken')">
+          <div class="img-overlay"></div>
+          <div class="img-fallback">✦</div>
+        </div>
+        <div class="caption"><b>کودکان معصوم در خرابه‌ها</b>وارثان زمین — و ظهور، وعدهٔ الهی برای آن‌هاست.</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-gold" id="btn-howto-start">شروع کارزار</button>
+      <button class="btn-ghost" id="btn-howto-back">بازگشت</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================== ARCHIVE ================== -->
+<section id="screen-archive" class="screen">
+  <div class="panel">
+    <h2>اسناد و داده‌های ۲۰۲۶</h2>
+
+    <div class="principle-block">
+      <h4>✦ این آمار، دندانه‌های کلیدند</h4>
+      <p>هر عدد، یک اسم است؛ و هر اسم، یک قدم تا گشایش. مسئلهٔ فلسطین، کلید رمزآلود ظهور است.</p>
+    </div>
+
+    <table>
+      <thead><tr><th>شاخص</th><th>آمار</th><th>منبع</th></tr></thead>
+      <tbody>
+        <tr><td>کودکان شهید</td><td class="danger">+۲۱٬۰۰۰</td><td>UNICEF 2026</td></tr>
+        <tr><td>کودکان مجروح</td><td class="danger">+۴۴٬۵۰۰</td><td>UNICEF 2026</td></tr>
+        <tr><td>کودکان یتیم</td><td class="danger">+۶۰٬۰۰۰</td><td>وزارت بهداشت غزه</td></tr>
+        <tr><td>مدارس تخریب‌شده</td><td class="danger">۹۳٪</td><td>Plan International 2026</td></tr>
+        <tr><td>محروم از تحصیل</td><td class="danger">+۶۳۷٬۰۰۰</td><td>Plan International 2026</td></tr>
+      </tbody>
+    </table>
+
+    <!-- مدرک بصری: تصویر ۱ -->
+    <div class="witness-single">
+      <div class="img-wrap">
+        <img src="images/gaza-1.jpg" alt="کودکی در میان آوار غزه" loading="lazy" onerror="this.closest('.witness-single').classList.add('img-broken')">
+        <div class="img-fallback">✦ شاهد</div>
+        <div class="overlay">
+          <b>✦ این کودک، یک عدد نیست</b>
+          او یک اسم است. یک حرف از رمز. یک دندانه از کلید ظهور. آمار +۲۱٬۰۰۰ کودک شهید، یعنی ۲۱٬۰۰۰ اسم که در زمین ماندند.
+        </div>
+      </div>
+    </div>
+
+    <div class="mustazaf-block">
+      <h4>✦ وعدهٔ الهی دربارهٔ مستضعفان</h4>
+      <p>
+        <span class="ayah">«وَنُرِیدُ أَن نَّمُنَّ عَلَى الَّذِینَ اسْتُضْعِفُوا فِی الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِینَ»</span><br>
+        <span style="font-size:.82rem;opacity:.85">(قصص: ۵)</span><br><br>
+        این آیه، بنیاد امید در تاریخ است. کودکان غزه، مصداق زندهٔ مستضعفان‌اند؛ و ظهور، تحقق کامل وعدهٔ <span class="ayah">«وَنَجْعَلَهُمُ الْوَارِثِینَ»</span> است.
+      </p>
+    </div>
+
+    <!-- مدرک بصری: تصویر ۳ -->
+    <div class="witness-single">
+      <div class="img-wrap">
+        <img src="images/gaza-3.jpg" alt="کودکان معصوم در خرابه‌های غزه" loading="lazy" onerror="this.closest('.witness-single').classList.add('img-broken')">
+        <div class="img-fallback">✦ شاهد</div>
+        <div class="overlay">
+          <b>✦ مستضعفان، وارثان زمین‌اند</b>
+          «وَنَجْعَلَهُمُ الْوَارِثِینَ» — این کودکان، مصداق زندهٔ وعدهٔ الهی‌اند. ظهور، تحقق کامل این وعده است. هر نجات، یک قدم به آن سحر.
+        </div>
+      </div>
+    </div>
+
+    <div class="archive-card done"><span class="year">۱۹۱۷ — ۱۹۴۸</span><span class="tooth">دندانهٔ ریشه</span><h3>نکبه</h3><p class="muted">بالفور، دیر یاسین، ۵۳۱ روستا، ۷۵۰٬۰۰۰ آواره. مقاومت روستایی، اولین جرقه.</p></div>
+    <div class="archive-card res"><span class="year">۱۹۶۷ — ۱۹۸۷</span><span class="tooth">دندانهٔ مقاومت</span><h3>انتفاضه</h3><p class="muted">اشغال کامل، صبرا و شتیلا، قیام سنگ. مقاومت مردمی، شکل تازه‌ای گرفت.</p></div>
+    <div class="archive-card"><span class="year">۲۰۰۰ — ۲۰۲۳</span><span class="tooth">دندانهٔ حافظه</span><h3>محاصره</h3><p class="muted">سرب گداخته، ۲۰۱۴، الاقصی؛ ۲٬۳۵۷ کودک. تونل، تنها راه نفس.</p></div>
+    <div class="archive-card"><span class="year">۲۰۲۳ — ۲۰۴۸</span><span class="tooth">دندانهٔ گشایش</span><h3>آزادی داستانی</h3><p class="muted">طوفان الاقصی و روایت بازی از بازگشت قدس. ظهور، نزدیک است.</p></div>
+    <p class="muted">کمک واقعی: UNRWA، UNICEF، PCRF، پزشکان بدون مرز.</p>
+    <div class="actions"><button class="btn-ghost" id="btn-archive-back">بازگشت</button></div>
+  </div>
+</section>
+
+<!-- ================== JOURNAL ================== -->
+<section id="screen-journal" class="screen">
+  <div class="panel">
+    <h2>دفتر سراج</h2>
+    <p class="muted">انتخاب‌ها، نجات‌ها، مقاومت‌ها و اسم‌هایی که ماندند — حروفی از رمز.</p>
+    <div id="journal-list"></div>
+    <div class="actions"><button class="btn-ghost" id="btn-journal-back">بازگشت</button></div>
+  </div>
+</section>
+
+<!-- ================== SETTINGS ================== -->
+<section id="screen-settings" class="screen">
+  <div class="panel">
+    <h2>تنظیمات هوش مصنوعی</h2>
+    <p class="muted">پیش‌فرض آفلاین است. برای دیالوگ زنده از LLM، یکی از دو حالت دیگر را فعال کن.</p>
+    <div class="field">
+      <label>حالت</label>
+      <div class="radio-row">
+        <label><input type="radio" name="aimode" value="off"> آفلاین</label>
+        <label><input type="radio" name="aimode" value="proxy"> پروکسی</label>
+        <label><input type="radio" name="aimode" value="direct"> مستقیم OpenAI</label>
+      </div>
+    </div>
+    <div class="field"><label>آدرس پروکسی</label><input id="ai-url" type="text" placeholder="https://my-proxy.example.com/ai"></div>
+    <div class="field"><label>کلید OpenAI</label><input id="ai-key" type="password" placeholder="sk-..."></div>
+    <div class="field"><label>صدای کودکان</label><div class="radio-row"><label><input type="checkbox" id="ai-tts"> فعال</label></div></div>
+    <div class="warn">کلید API را روی سرور عمومی قرار نده.</div>
+    <div class="actions">
+      <button class="btn-green" id="btn-ai-save">ذخیره</button>
+      <button class="btn-ghost" id="btn-ai-test">آزمایش</button>
+      <button class="btn-ghost" id="btn-ai-back">بازگشت</button>
+    </div>
+    <div id="ai-test-result" class="muted" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ================== BRIEF ================== -->
+<section id="screen-brief" class="screen">
+  <div class="panel">
+    <p class="tag" id="brief-year"></p>
+    <span class="tooth" id="brief-tooth"></span>
+    <h2 id="brief-title"></h2>
+    <p id="brief-text"></p>
+    <div class="voice" id="brief-voice"></div>
+    <div id="brief-doomed-note"></div>
+    <div class="stat-row" id="brief-stats"></div>
+    <div class="actions"><button class="btn-green" id="btn-brief-go">ورود به میدان</button></div>
+  </div>
+</section>
+
+<!-- ================== PLAY ================== -->
+<section id="screen-play" class="screen">
+  <div id="play-wrap">
+    <div id="hud">
+      <div class="left">
+        <div class="chip" style="display:flex;align-items:center;gap:5px;">
+          <img class="hud-face" src="images/gaza-1.jpg" alt="" loading="lazy" onerror="this.style.background='radial-gradient(circle at 50% 40%,#d4b48c 0 8px,transparent 9px),linear-gradient(180deg,#1a6b3c 0 12px,#2a2118 12px)';this.style.opacity=0">
+          <span>سراج<br><strong id="hud-skill">حامل النور</strong></span>
+        </div>
+        <div class="chip">همراه <strong id="hud-follow">0</strong></div>
+        <div class="chip">خارج <strong id="hud-out">0</strong></div>
+        <div class="chip">جامانده <strong id="hud-left">0</strong></div>
+        <button type="button" id="btn-pack" aria-expanded="false">کوله</button>
+        <div id="hud-pack">
+          <div class="chip">دارو <strong id="hud-med">0</strong></div>
+          <div class="chip">آب <strong id="hud-water">0</strong></div>
+          <div class="chip">مدرک <strong id="hud-ev">0</strong></div>
+          <div class="chip">یادگار <strong id="hud-relic">0</strong></div>
+          <div class="chip res-chip">🪨 سنگ <strong id="hud-stone">0</strong></div>
+          <div class="chip res-chip">مهمات <strong id="hud-ammo">0</strong></div>
+          <div class="chip key-chip">🔑 کلید <strong id="hud-key">۰</strong></div>
+        </div>
+      </div>
+      <div class="chip" id="hud-phase"></div>
+      <div class="right">
+        <div class="chip">نفس <span class="bar"><i id="bar-sta" style="background:#c9a227"></i></span></div>
+        <div class="chip">باتری <span class="bar battery"><i id="bar-bat"></i></span></div>
+        <div class="chip">امید <span class="bar hope"><i id="bar-hope"></i></span></div>
+        <div class="chip">ایمان <span class="bar faith"><i id="bar-faith"></i></span></div>
+        <div class="chip res-chip">مقاومت <span class="bar resist"><i id="bar-resist"></i></span></div>
+        <div class="chip">زمان <span class="bar time"><i id="bar-time"></i></span> <strong id="hud-time">0</strong></div>
+      </div>
+    </div>
+    <div id="obj"></div>
+    <div id="canvas-box">
+      <canvas id="game" width="960" height="520"></canvas>
+      <div id="toast"></div>
+      <div id="hint"></div>
+      <div id="pause">
+        <h2>مکث</h2>
+        <button class="btn-gold" id="btn-resume">ادامه میدان</button>
+        <button class="btn-ghost" id="btn-quit">خروج به منو</button>
+      </div>
+      <div id="radio">
+        <div class="radio-card">
+          <h3 id="radio-who">بی‌سیم</h3>
+          <p id="radio-text"></p>
+          <div class="actions">
+            <button class="btn-green" id="radio-yes" type="button">می‌پذیرم</button>
+            <button class="btn-ghost" id="radio-no" type="button">رد می‌کنم</button>
+          </div>
+        </div>
+      </div>
+      <div id="tutor">
+        <div class="tutor-card">
+          <span class="step" id="tutor-step">۱ / ۴</span>
+          <div class="tutor-dots" id="tutor-dots"><i class="on"></i><i></i><i></i><i></i></div>
+          <h3 id="tutor-title">حرکت</h3>
+          <p id="tutor-text"></p>
+          <button class="btn-gold" id="btn-tutor" type="button">بعدی</button>
+        </div>
+      </div>
+    </div>
+    <div id="help-line">WASD · Shift دویدن · E همراه/پناه/پیام · Q آوار یا بستن پهپاد · R دلگرمی · C دوربین · F چراغ · T تونل · G سازمان‌دهی · V هم‌زمانی · Esc مکث</div>
+    <div id="touch">
+      <div class="pad">
+        <span class="empty"></span><button data-dir="up" aria-label="بالا">↑</button><span class="empty"></span>
+        <button data-dir="left" aria-label="چپ">←</button><button data-dir="down" aria-label="پایین">↓</button><button data-dir="right" aria-label="راست">→</button>
+      </div>
+      <button id="btn-act">همراه</button>
+      <div class="skill-btns">
+        <button id="btn-sprint">دویدن</button>
+        <button id="btn-rubble">آوار</button>
+        <button id="btn-comfort">دلگرمی</button>
+        <button id="btn-cam">دوربین</button>
+        <button id="btn-resist" class="res-btn">مقاومت</button>
+        <button id="btn-tunnel">تونل</button>
+        <button id="btn-organize" class="res-btn" hidden>سازمان</button>
+        <button id="btn-sync" class="res-btn" hidden>هم‌زمان</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== CHOICE ================== -->
+<section id="screen-choice" class="screen">
+  <div class="panel">
+    <h2 id="choice-title">انتخاب</h2>
+    <p id="choice-text"></p>
+    <div id="choice-list"></div>
+  </div>
+</section>
+
+<!-- ================== RESULT ================== -->
+<section id="screen-result" class="screen">
+  <div class="panel">
+    <h2 id="result-title"></h2>
+    <p id="result-text"></p>
+    <div class="stat-row" id="result-stats"></div>
+    <div class="actions">
+      <button class="btn-gold" id="btn-result-next">ادامه کارزار</button>
+      <button class="btn-ghost" id="btn-result-retry">تلاش دوباره</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================== END ================== -->
+<section id="screen-end" class="screen">
+  <div class="hero">
+    <h1 id="end-rank">پایان</h1>
+    <p class="sub">۲۰۴۸ — روایت سراج منصور</p>
+    <div class="principle-banner" style="font-size:.85rem;padding:10px 16px">
+      «مسئلهٔ فلسطین کلید رمزآلود ظهور است.»
+    </div>
+  </div>
+  <div class="panel">
+    <div class="quote" id="end-quote"></div>
+    <div class="stat-row" id="end-stats"></div>
+    <div id="end-text" style="line-height:2"></div>
+
+    <!-- تصویر پایانی -->
+    <div class="witness-single" style="margin-top:20px">
+      <div class="img-wrap">
+        <img src="images/gaza-2.jpg" alt="کودکی در خیابان ویران‌شده غزه" loading="lazy" onerror="this.closest('.witness-single').classList.add('img-broken')">
+        <div class="img-fallback">✦ شاهد</div>
+        <div class="overlay">
+          <b>✦ و در آن سحر...</b>
+          این کودک، وارث زمین است. ظهور، نزدیک است.
+        </div>
+      </div>
+    </div>
+
+    <div class="principle-block" style="margin-top:18px">
+      <h4>✦ چهار اصل، یک کلید</h4>
+      <p>
+        <strong>فلسطین، کلید رمزآلود ظهور است.</strong> هر فاز، یک دندانه؛ هر کودک، یک حرف.<br>
+        <strong>امید، اصل لاینفک است.</strong> حذف‌شدنی نیست؛ در تاریک‌ترین لحظه‌ها تنها چیزی است که می‌ماند.<br>
+        <strong>ایمان، ابزار پیشرفت است.</strong> نه باور منفعل، بلکه مکانیزمی فعال که راه را می‌گشاید.<br>
+        <strong>مقاومت، راه رهایی است.</strong> نه فقط صبر، بلکه عمل — و در میدان، انتخاب.
+      </p>
+    </div>
+
+    <div class="mustazaf-block" style="margin-top:18px">
+      <h4>✦ وعدهٔ الهی — مستضعفان، وارثان زمین‌اند</h4>
+      <p>
+        <span class="ayah">«وَنُرِیدُ أَن نَّمُنَّ عَلَى الَّذِینَ اسْتُضْعِفُوا فِی الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِینَ»</span><br>
+        <span style="font-size:.82rem;opacity:.85">(قصص: ۵)</span><br><br>
+        ظهور، پایان خوش تاریخ است. کودکان غزه، مصداق زندهٔ مستضعفان‌اند؛ و آنان وارثان زمین خواهند بود. هر نجات، یک قدم به تحقق این وعدهٔ الهی نزدیک‌تر است.
+      </p>
+    </div>
+
+    <p class="muted" style="margin-top:14px">آمار کودکان از گزارش‌های یونیسف و سازمان ملل گرفته شده است. این بازی از تصویر واقعی قربانی استفاده نمی‌کند.</p>
+    <div class="actions">
+      <button class="btn-gold" id="btn-again">کارزار دوباره</button>
+      <button class="btn-ghost" id="btn-end-journal">دفتر سراج</button>
+      <button class="btn-ghost" id="btn-end-archive">اسناد</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   بخش ۱: ثابت‌ها
+   ============================================================ */
+const TILE=40, COLS=24, ROWS=13, W=COLS*TILE, H=ROWS*TILE;
+const SAVE='siraj-v91';
+const AISAVE='siraj-ai-v2';
+const HOPE_FLOOR=12;
+const LOCK_KEY=2;
+const LOCK_EV=3;
+const WITNESS_EV=4;
+const DOOMED_NEAR_LINE='اگر ببری قیمت دارد؛ اگر بمانی هم. هر دو راه، حرفی از رمز است.';
+const DOOMED_RESCUE_LINE='نجاتم تمام داستان نیست. بردن یا جا گذاشتن — هر دو قیمت دارد.';
+
+const PHASE_LOOK=[
+  {wallA:'#4a3824',wallB:'#3a2c1c',brick:'rgba(132,96,54,0.58)',floorA:'#3d2e1a',floorB:'#332616',dust:'#d4b48c',dark:'18,12,6',miniW:'#5c4030',miniF:'#2c2014'},
+  {wallA:'#5c3a32',wallB:'#4a2c28',brick:'rgba(168,82,70,0.52)',floorA:'#2c2220',floorB:'#241c1a',dust:'#c9a090',dark:'12,6,8',miniW:'#6a4038',miniF:'#221816'},
+  {wallA:'#6a6558',wallB:'#58544a',brick:'rgba(210,200,178,0.38)',floorA:'#3c3a32',floorB:'#323028',dust:'#d8d0c0',dark:'8,8,12',miniW:'#6a6658',miniF:'#2a2820'},
+  {wallA:'#1c1a20',wallB:'#121018',brick:'rgba(48,46,58,0.5)',floorA:'#121016',floorB:'#0c0a12',dust:'#6a6070',dark:'2,2,8',miniW:'#2a2832',miniF:'#0c0a12'}
+];
+
+const TUTOR_STEPS=[
+  {title:'حرکت',text:'با WASD یا فلش، یا پد لمسی، در خاک روستا راه برو. یک لمس این کارت را تمام نمی‌کند — چهار گام است.'},
+  {title:'همراه کردن',text:'نزدیک کودک شو و E بزن (یا دکمهٔ سبز «همراه»). او پشت سرت می‌آید تا دروازه.'},
+  {title:'مقاومت',text:'رزمندهٔ زخمی (◆ سبز) را با E به دوش بگیر و به سنگر (◇) برسان. مقاومت +۱۵، اما زمان می‌گیرد. اگر رهایش کنی، مقاومت کم می‌شود.'},
+  {title:'دروازه و کلید',text:'نقطهٔ سبز روی مینی‌مپ دروازه است. طلایی کلید است. دو کاشی طلایی راهرو را می‌بندند تا کلید را بیابی.'}
+];
+
+function look(){return PHASE_LOOK[phaseIndex]||PHASE_LOOK[0]}
+
+/* ============================================================
+   اصول بنیادین
+   ============================================================ */
+const PRINCIPLE={
+  core:'مسئلهٔ فلسطین کلید رمزآلود ظهور است.',
+  hope:'امید، اصل لاینفک است.',
+  faith:'ایمان، ابزار پیشرفت است.',
+  resist:'مقاومت، راه رهایی است.',
+  mustazaf:'مستضعفان، وارثان زمین‌اند.',
+  full:'فلسطین کلید رمزآلود ظهور است؛ امید اصل لاینفک آن، ایمان ابزار پیشرفت، مقاومت راه رهایی، و مستضعفان وارثان زمین‌اند.'
+};
+
+const MUSTAZAF_AYAH='وَنُرِیدُ أَن نَّمُنَّ عَلَى الَّذِینَ اسْتُضْعِفُوا فِی الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِینَ';
+
+const KEY_MESSAGES=[
+  'کلید، در دستان کودک گمشده است. ظهور، در بازگشت به ریشه‌هاست.',
+  'کلید، در سنگ‌های کوچه است. ظهور، در مقاومتِ ماندن.',
+  'کلید، در دفترهای سوخته است. ظهور، در حافظه‌ای که نمی‌میرد.',
+  'کلید، در شب آخر است. ظهور، در سحرگاهی که می‌آید.'
+];
+
+const RELIC_MESSAGES=[
+  'یادگار روستا — ایمان، ابزار پیشرفت است.',
+  'یادگار کوچه — ایمان، ابزار پیشرفت است.',
+  'یادگار مدرسه — ایمان، ابزار پیشرفت است.',
+  'یادگار شب — ایمان، ابزار پیشرفت است.'
+];
+
+const MUSTAZAF_MESSAGES=[
+  'این کودک، وارث زمین است. — وعدهٔ الهی نزدیک‌تر شد.',
+  'مستضعفان، وارثان زمین‌اند. — این یکی هم نجات یافت.',
+  'هر نجات، دندانه‌ای از کلید ظهور است.',
+  'زمین، در انتظار وارثانش است. — این یکی از آن‌هاست.'
+];
+
+const RESIST_MESSAGES=[
+  'رزمنده‌ای در سنگر — مقاومت، راه رهایی است.',
+  'سنگر محکم شد. — یک قدم به رهایی نزدیک‌تر.',
+  'مقاومت، نه فقط صبر — عمل.',
+  'این سنگر، دندانه‌ای از کلید رهایی است.'
+];
+
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+canvas.width=W; canvas.height=H;
+const light=document.createElement('canvas');
+light.width=W; light.height=H;
+const ltx=light.getContext('2d');
+const mini=document.createElement('canvas');
+mini.width=132; mini.height=78;
+
+const NAMES=['آمال','نور','یوسف','لمی','کرم','هدی','سامی','رنا','لیث','میسان','جوری','سلمی','مراد','بشر','روان'];
+const HERO_RANKS=['امدادگر روستا','بازوی انتفاضه','حافظ مدرسه','سپرده آزادی'];
+
+const ITEM_COLORS={med:'#4caf50',water:'#5b9bd5',battery:'#c9a227',evidence:'#7ec8e3',relic:'#c9a227',tree:'#1a6b3c',key:'#f0d890',stone:'#8a8a8a',ammo:'#6b8f71'};
+
+/* فاز ۰: کودک اجتناب‌ناپذیر */
+const DOOMED_BY_PHASE=[
+  {name:'سلمی',relation:'خواهر کوچک'},
+  {name:'میسان',relation:'دختر همسایه'},
+  {name:'رنا',relation:'شاگرد مدرسه'},
+  {name:'کرم',relation:'پسر عمو'}
+];
+
+const ENDING_KEYS={RETURN:'return',WITNESS:'witness',WOUND:'wound',RESIST:'resist',EMPTY:'empty',BOTH:'both'};
+
+const ENDINGS={
+  return:{
+    rank:'سپردهٔ بازگشت',
+    quote:'هر بار برگشتی، یک نام ماند — و یک دندانه از کلید.',
+    text:[
+      'سراج روی تپه ایستاد. زیتون‌ها تازه شکوفه داده بودند.',
+      'در دفترش نوشته بود: «آن‌ها که ماندند، اسم دارند. اسم، حرفی از رمز است.»',
+      'سلمی. میسان. رنا. کرم.',
+      'هر بار برگشتی، یک اسم بود که ماند. یک اسم که نمی‌گذاشت فراموش شود.',
+      'کودکان در دو ردیف ایستادند. یکی پرسید: «حالا کجا برویم؟»',
+      'سراج گفت: «هرجا که زیتون باشد. اما اول اسم بچه‌ها را می‌خوانم. اسم، کلید است.»',
+      'و در آن سحرگاه، برای اولین بار، حس کرد که دروازه — نه در انتهای راه — بلکه در خودِ راه است.',
+      'و در آن راه، صدایی از قدس می‌آمد که می‌گفت: «مستضعفان، وارثان زمین‌اند. ظهور، نزدیک است.»'
+    ]
+  },
+  witness:{
+    rank:'شاهد و امانت‌دار',
+    quote:'جهان تصویر را دید. تو دست را کشیدی — و کلید را کامل کردی.',
+    text:[
+      'سراج دوربین را روی سنگ گذاشت. سه نسخه فرستاد: قاهره، ژنو، نیویورک.',
+      'عکس‌ها منتشر شدند. جهان دید.',
+      'اما دست‌هایی که از زیر آوار بیرون کشید، در هیچ عکسی نبودند.',
+      'در دفترش نوشت: «جهان تصویر را دید. من دست را کشیدم. دست، کلید است.»',
+      'هیچ‌کدام جای آن یکی را نمی‌گیرد.',
+      'اما هیچ‌کدام هم دیگری را از بین نمی‌برد.',
+      'و در دلِ آن همه تصویر، یک حقیقت زنده ماند: ظهور، در شهادت است. و مستضعفان، وارثان زمین‌اند.'
+    ]
+  },
+  wound:{
+    rank:'زخمِ مانده',
+    quote:'زنده ماندی. اما یک صدا در گوشت مانده — صدایی که کلید را می‌خواند.',
+    text:[
+      'سراج پشت دروازه نشست. آسمان صبح شد، اما هیچ پرنده‌ای نبود.',
+      'کودکانی که بیرون آورد، در دو ردیف ایستادند.',
+      'یکی پرسید: «حالا کجا برویم؟»',
+      'سراج جوابی نداشت. فقط گفت: «صبر کنید. من هم صبر می‌کنم. صبر، ایمان است.»',
+      'در گوشش، صدایی که در آوار مانده، هر شب تکرار می‌شود.',
+      'او زنده ماند. اما آن صدا هم زنده ماند.',
+      'و در آن صدا، حرفی از رمز بود که هنوز کامل نشده بود: «وَنَجْعَلَهُمُ الْوَارِثِینَ» — و آنان را وارثان گردانیم.'
+    ]
+  },
+  resist:{
+    rank:'سپیدهٔ مقاومت',
+    quote:'امداد و مقاومت یکی شدند. کلید، در دستان کوچک آنان است.',
+    text:[
+      'سراج بر تپه ایستاد. از پشت، صدای رزمنده‌ها می‌آمد — نه فریاد، فقط نفس.',
+      'در دفترش نوشت: «امشب، سه کودک را بردم و دو سنگر را نگه داشتم. هیچ‌کدام جای دیگری را نگرفت. اما هر دو، دندانه‌ای از یک کلیدند.»',
+      'کودکان در دو ردیف ایستادند. یکی پرسید: «تو امدادگری یا رزمنده؟»',
+      'سراج خندید. «هر دو. و هیچ‌کدام. من فقط سراج‌ام.»',
+      'در همان شب، صدایی از سنگر آمد: «پیام رسید. رزمنده‌ها زنده‌اند.»',
+      'و در آن سحر، برای اولین بار، سراج حس کرد که ظهور نه از آسمان، بلکه از زمین می‌آید — از دست‌هایی که هم کودک می‌گیرند، هم سنگ.',
+      'مستضعفان، وارثان زمین‌اند. «وَنَجْعَلَهُمُ الْوَارِثِینَ» — وارثان، نه قربانیان.'
+    ]
+  },
+  empty:{
+    rank:'سنگر خالی',
+    quote:'مقاومت پیروز شد، اما کودکان رفتند. پیروزی تلخ.',
+    text:[
+      'سراج سنگر را نگه داشت. مهمات رسید. پهپاد برگشت.',
+      'اما در همان شب، سه کودک در آوار ماندند.',
+      'در دفترش نوشت: «سنگر ماند، اما کسی نماند که برایش بجنگم.»',
+      'رزمنده‌ها ساکت بودند. یکی گفت: «ما بردیم.»',
+      'سراج گفت: «نه. ما فقط نمردیم.»',
+      'و در آن سکوت، حرفی از رمز بود که کامل نشده بود: «وَنَجْعَلَهُمُ الْوَارِثِینَ» — اما وارثی نماند.',
+      'ظهور، از راه می‌رسد. اما سراج، آن شب، تنها ماند.'
+    ]
+  },
+  emptyHands:{
+    rank:'دست‌های خالی',
+    quote:'نه نجات، نه مقاومت. فقط سکوت.',
+    text:[
+      'سراج پشت دروازه نشست. نه کودکی بیرون آمد، نه سنگری ماند.',
+      'در دفترش فقط یک خط نوشت: «امشب، فقط نفس کشیدم.»',
+      'آسمان صبح شد. هیچ پرنده‌ای نبود.',
+      'در گوشش، صدای باد بود و صدای کودکی که نرسید.',
+      'و در آن سکوت، آیه‌ای زنده ماند که او از حفظ می‌خواند: «وَنَجْعَلَهُمُ الْوَارِثِینَ» — و آنان را وارثان گردانیم.',
+      'اما این‌بار، وارثی نبود که وارث شود.',
+      'و ظهور، به تأخیر افتاد — نه به خواست خدا، بلکه به دست خودمان.'
+    ]
+  },
+  both:{
+    rank:'هر دو، یکی',
+    quote:'امداد و مقاومت، دو روی یک سکه‌اند.',
+    text:[
+      'سراج بر تپه ایستاد. کودکان پشت سرش، رزمنده‌ها پیش رویش.',
+      'در دفترش نوشت: «من نمی‌توانم انتخاب کنم. انتخاب، کار کسانی است که از دور تماشا می‌کنند.»',
+      'کودکی پرسید: «تو کی هستی؟»',
+      'سراج گفت: «من آن دستی‌ام که هم کودک را می‌گیرد، هم سنگ را.»',
+      'در همان شب، صدای اذان آمد. رزمنده‌ها سجده کردند. کودکان خوابیدند.',
+      'و سراج، برای اولین بار، حس کرد که ظهور نه در یک راه، بلکه در همهٔ راه‌ها است.',
+      'مستضعفان، وارثان زمین‌اند. و این‌بار، وارثان، هم دست دارند، هم سنگ.'
+    ]
+  }
+};
+
+/* ============================================================
+   فازها
+   ============================================================ */
+const PHASES=[
+  {year:'۱۹۱۷ — ۱۹۴۸', title:'فاز اول: نکبه در بیت‌دراس', tooth:'دندانهٔ ریشه',
+   sub:'شب اول، سنگر اول',
+   keyLine:'کلید، در دست‌هایی است که هم کودک را می‌گیرند، هم سنگ را.',
+   text:'ستون نظامی نزدیک است. کودکان روستا را پیدا کن، پشت سرت بیاور، و از دروازه سبز بیرون ببر. زیرفاز «شب اول، سنگر اول»: یا کودک را می‌بری، یا مهمات را به سنگر روستا می‌رسانی. ابو سیف زخمی است — پناه یا رها. کلید رمز، در همین ریشه‌هاست.',
+   voice:'پدربزرگ کفیه را روی دوشم انداخت: سراج، نور را خاموش نکن. کلید را پیدا کن. و ابو سیف را تنها نگذار.',
+   stats:[['کشته‌شدگان','+۱۵٬۰۰۰'],['روستاهای محو','۵۳۱'],['آوارگان','۷۵۰٬۰۰۰']],
+   time:120, battery:100, hope:82, faith:30, resistance:25, darkness:0.84,
+   fighter:'ابو سیف', commander:'ام‌خالد', hasTunnel:false, hasMessageChild:false,
+   radio:'از بی‌سیم، آرام: مهمات سنگر کم است. اگر یک جعبه ببری، مسیر پهپاد دیرتر بسته می‌شود. دستور نیست. می‌توانی رد کنی.'},
+
+  {year:'۱۹۶۷ — ۱۹۸۷', title:'فاز دوم: کوچه‌های انتفاضه', tooth:'دندانهٔ مقاومت',
+   sub:'سنگ و صدا',
+   keyLine:'کلید، در مشت کوچکی است که سنگ را رها نمی‌کند.',
+   text:'بعد از صبرا، سنگ در دست کودک است. زیرفاز «سنگ و صدا»: با G یا دکمهٔ سازمان، هدف را نشان بده و نگه دار تا کودکان اطراف آوار را کنار بزنند. نور پیام‌بر است — اگر به دروازه ببری‌اش، پیام می‌سوزد. اگر به سنگر برسانی‌اش، پیام می‌رسد و او می‌ماند.',
+   voice:'کار من شلیک نیست. کار من این است که بعد از شلیک، او را از کوچه بیرون بکشم. کلید، در دست اوست.',
+   stats:[['صبرا و شتیلا','۳٬۵۰۰'],['کودکان انتفاضه','۱٬۲۰۰'],['اشغال','کرانه و غزه']],
+   time:110, battery:88, hope:74, faith:38, resistance:30, darkness:0.88,
+   fighter:'ابو خالد', commander:'ام‌خالد', hasTunnel:false, hasMessageChild:true,
+   radio:'ام‌خالد، کوتاه: سنگ را سازمان بده، نه فریاد. اگر نور را ببری، نامه نمی‌رسد. انتخاب با توست.'},
+
+  {year:'۲۰۰۰ — ۲۰۲۳', title:'فاز سوم: مدرسه آنروا', tooth:'دندانهٔ حافظه',
+   sub:'تونل',
+   keyLine:'کلید، در تاریکی تونل است — جایی که مقاومت نفس می‌کشد.',
+   text:'سقف کلاس فرو ریخته. مدرک‌ها را با دوربین ثبت کن، کودکان را به حیاط برسان. زیرفاز «تونل»: T لایهٔ زیرزمین را باز می‌کند. از همان راه کودک و مهمات جابه‌جا می‌شوند. بدون T، تونل دیوار است.',
+   voice:'اگر دستی از سیمان بیرون باشد رهایش نمی‌کنم. کلید، در همان دست است.',
+   stats:[['کودکان ۲۰۰۰–۲۰۲۳','۲٬۳۵۷'],['خانه‌های ۲۰۱۴','۱۸٬۰۰۰'],['وتوها','۴۵']],
+   time:105, battery:76, hope:66, faith:46, resistance:35, darkness:0.91,
+   fighter:'ابو یاسر', commander:'ام‌خالد', hasTunnel:true, hasMessageChild:false,
+   radio:'ام‌خالد: تونل باز است اگر T را بزنی. مهمات آن زیر است. کودک را هم می‌شود از همان تاریکی برد. مجبور نیستی.'},
+
+  {year:'۲۰۲۳ — ۲۰۴۸', title:'فاز چهارم: آخرین شب غزه', tooth:'دندانهٔ گشایش',
+   sub:'هم‌زمانی',
+   keyLine:'کلید، در لحظه‌ای است که امداد و مقاومت یکی می‌شوند.',
+   text:'تاریک‌ترین مرحله. وحشت زیاد است. همه را تا دروازه آزادی همراه کن. زیرفاز «هم‌زمانی»: با V گروه را دو دسته کن — امداد با تو تا دروازه، مقاومت به سمت سنگر. کلید نهایی، در همین شب است.',
+   voice:'شانه‌ام هنوز آوار را برمی‌دارد. آخرین کودک را هم با خود می‌برم. کلید، در همان کودک است. و مستضعفان، وارثان زمین‌اند.',
+   stats:[['کودکان شهید','+۲۱٬۰۰۰'],['یتیمان','+۶۰٬۰۰۰'],['مدارس ویران','۹۳٪']],
+   time:100, battery:64, hope:60, faith:54, resistance:40, darkness:0.94,
+   fighter:'ابو عمار', commander:'ام‌خالد', hasTunnel:true, hasMessageChild:false,
+   radio:'ام‌خالد، خسته: امشب دو جبهه است. اگر بپذیری، نصف همراهان به سنگر می‌روند. اگر رد کنی، همه با تو می‌مانند.'}
+];
+
+/* ============================================================
+   CHOICES
+   ============================================================ */
+const CHOICES=[
+  {title:'داروی آخر',
+   text:'سراج آمپول آخر را در مشت دارد. یک کودک جلو پایش است؛ همان دارو پنج نفر را در درمانگاه پایدار می‌کند. از سنگر پیام آمده که رزمنده‌ای هم زخمی است.',
+   options:[
+     {label:'این یکی را رها نمی‌کنم',desc:'زانو می‌زند و همان کودک را نجات می‌دهد.',_type:'rescue',hope:8,faith:4,resistance:-3,med:-1,rescuedBonus:1},
+     {label:'دارو مال جمع است',desc:'کیف را می‌بندد و به درمانگاه می‌دود.',_type:'survival',hope:-3,faith:-2,resistance:-2,med:2,water:1},
+     {label:'نصف برای او، نصف برای سنگر',desc:'هیچ‌کدام کامل نیست؛ هر دو کمی زنده می‌مانند.',_type:'resist',hope:3,faith:5,resistance:8,med:1}
+   ]},
+  {title:'دوربین یا آوار',
+   text:'ریزش شروع شده. جهان باید ببیند، یا یک دست کوچک باید بیرون بیاید؟ در همان لحظه، صدای رزمنده‌ای از سنگر می‌آید.',
+   options:[
+     {label:'ثبت می‌کنم، بعد می‌کشم بیرون',desc:'چند ثانیه برای سند.',_type:'witness',evidence:2,faith:6,hope:4,resistance:2,time:-8},
+     {label:'اول دست، بعد تصویر',desc:'زمان برای زندگی می‌ماند.',_type:'rescue',hope:6,faith:3,resistance:-2,water:1},
+     {label:'به سنگر خبر می‌دهم تا کمک بیاید',desc:'نه تصویر کامل، نه دست فوری — اما سنگر بیدار می‌شود.',_type:'resist',hope:1,faith:4,resistance:10,evidence:1}
+   ]},
+  {title:'نان خشک',
+   text:'کودکان به کفیه چسبیده‌اند. نان ذخیره فرداست، اما امشب از پهپاد می‌لرزند. سنگر هم نان می‌خواهد.',
+   options:[
+     {label:'نان را امشب پاره می‌کنم',desc:'آسیب روانی کمتر می‌شود.',_type:'rescue',hope:12,faith:5,resistance:-2,water:-1},
+     {label:'ذخیره برای فردا',desc:'منابع می‌ماند.',_type:'survival',hope:-6,faith:-3,resistance:-2,med:1,water:1},
+     {label:'نان را به سنگر می‌فرستم',desc:'مقاومت می‌ماند؛ کودکان امشب گرسنه می‌خوابند.',_type:'resist',hope:-4,faith:8,resistance:12,evidence:1}
+   ]},
+  {title:'یک نفر دیگر',
+   text:'گروه آماده خروج است. از دور گریه می‌آید. شانه سراج هنوز جا دارد. و از سنگر، پیام «کمک» می‌آید.',
+   options:[
+     {label:'برمی‌گردم. جا هست',desc:'یک نجات بیشتر؛ زمان کمتر.',_type:'rescue',rescuedBonus:1,hope:10,faith:7,resistance:-4,time:-10},
+     {label:'این‌ها را زنده بیرون می‌برم',desc:'آن‌هایی که هستند می‌مانند.',_type:'survival',hope:3,faith:2,resistance:-3,water:1},
+     {label:'به سنگر می‌روم. کودک را می‌سپارم به دیگری',desc:'شاهد می‌مانی؛ کودک به دیگری سپرده می‌شود.',_type:'resist',hope:2,faith:6,resistance:10,evidence:1}
+   ]}
+];
+
+/* ============================================================
+   ابزارها
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const clampHope=v=>clamp(v,HOPE_FLOOR,100);
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashTile(x,y,s){let h=(x*374761393+y*668265263+(s||0)*974634)|0;h=(h^(h>>13))*1274126177|0;return((h^(h>>16))>>>0)/4294967296}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ============================================================
+   موتور دیالوگ محلی
+   ============================================================ */
+const DLG={
+  rescue:{low:['{name} دوید طرفت: آمدی! صدای قدم‌هات رو شنیدم.','{name}: دستم رو بگیر، گم نشم.','{name}: می‌دونستم یکی میاد.','{name}: تو نور داری، نه؟'],
+    mid:['{name} سرش را از پشت دیوار بیرون آورد: ...تو کی هستی؟','{name}: مادرم گفت منتظر بمونم.','{name}: خواهرم اون‌طرفه. می‌شه بریم؟','{name}: تو هم مثل من خواب سبزی می‌بینی؟'],
+    high:['{name} تکان نخورد. فقط چشم‌هایش را بست و باز کرد.','{name}: ...صدای انفجار... قطع... قطع شد...','{name}: اسمم رو یادم رفت. اما تو رو یادم می‌مونه.']},
+  comfort:{low:['{name} نفس عمیق کشید: باشه، با تو میام.','{name}: دستت گرمه. مثل دست مادرم.','{name}: صدات آرومه. مثل صدای بارون.'],
+    mid:['{name} به تو نگاه کرد و آرام شد.','{name}: قول می‌دی ولم نکنی؟','{name}: ایمان دارم که می‌رسیم.'],
+    high:['{name} نفسش را حبس کرد و بعد رها کرد.','{name} فقط سرش را تکان داد.','{name}: صبر... صبر کن. همین کافیه.']},
+  panic:{low:['{name}: اون چیه؟ اون صدای چیه؟','{name} خودش را به دیوار چسباند.'],
+    mid:['{name}: صدا... صدا نزدیکه...','{name} دست‌هایش را روی گوشش گذاشت.'],
+    high:['{name} خشک شد. حتی پلک نزد.','{name}: ...نمی‌تونم... حرکت کنم...']},
+  exit:{low:['{name}: اومدیم بیرون!','{name}: بریم پیش بقیه؟','{name}: دروازه سبز بود، مثل خوابم!'],
+    mid:['{name} از دروازه گذشت. نفسش را تازه کرد.','{name}: اینجا امنه؟','{name}: یه نور دیگه اون‌طرفه می‌بینم.'],
+    high:['{name} از دروازه گذشت، اما صدایش درنیامد.','{name} پشت دروازه نشست.','{name}: دیدی؟ گفتم می‌رسیم.']},
+  injury:{low:['{name}: پام درد می‌کنه ولی می‌تونم راه برم.','{name}: خون نیست، فقط درد داره.'],
+    mid:['{name}: می‌سوزه... ولی تحمل می‌کنم.','{name} لبش را گزید.'],
+    high:['{name}: ...صبر کن... فقط یک لحظه...','{name} رنگش پرید.']},
+  idle:{low:['{name} آرام زیر لب چیزی می‌خواند.','{name}: ستاره‌ها رو می‌بینی؟','{name} به زیتون نگاه کرد.','{name}: مادربزرگم می‌گفت صبر، کلیده.'],
+    mid:['{name} پشت سرت قدم برمی‌دارد.','{name}: چند نفر دیگه موندن؟','{name}: تو فکر می‌کنی صبح میاد؟'],
+    high:['{name} فقط نفس می‌کشد.','{name}: ...هنوز صدا رو می‌شنوم...']},
+  fighter:{low:['{name}: دستت درد نکنه. پام هنوز کار می‌کنه.','{name}: یه فشنگ دارم، بسه برای سه تا.','{name}: تو امدادگری؟ منم یه روز امدادگر بودم.'],
+    mid:['{name}: نگران من نباش. برو بچه‌ها رو ببر.','{name}: سنگر اون‌طرفه. اگه برسیم، یه شب دیگه می‌مونیم.','{name}: تو اگه منو ببری، یکی دیگه جا می‌مونه. می‌دونم.'],
+    high:['{name}: ...رهام کن... برو...','{name}: من دیگه بارِ توام.','{name} چیزی نگفت. فقط نفس کشید.']},
+  resist:{low:['{name}: سنگر رسید! حالا می‌تونم نفس بکشم.','{name}: تو فقط امدادگر نیستی، رفیقی.','{name}: این سنگر، امشب می‌مونه.'],
+    mid:['{name}: پیام رسید. مقاومت زنده است.','{name}: هر سنگر، یه دندانه از کلیده.','{name}: تو هم سنگ داری، هم دست.'],
+    high:['{name}: یه رزمنده کم، یه سنگر کمتر. اما تو کاری که باید بکنی، کردی.','{name}: ...خدا نگهت داره.']},
+  doomed:{low:['{name} گفت: تو برگشتی. من می‌دونستم. کلید پیش منه.','{name} لبخند زد: اسم من رو یادت می‌مونه؟ اسم، یه حرف از رمزه.','{name} گفت: من خواب دیدم که یه جایی سبزه. تو هم دیدی؟'],
+    mid:['{name}: اگه من نبودم، باز هم می‌اومدی؟','{name}: من که ترسی ندارم. ایمان دارم.','{name}: تو رو دیدم که برگشتی. همین کافیه. کلید کامل شد.'],
+    high:['{name} فقط نگاهت کرد.','{name}: من قبلاً رفتم. تو هنوز نرفتی.','{name}: دستم رو ول نکن، حتی اگه من برم. کلید، توی دستته.']},
+  key:{low:['{name}: یه کلید پیدا کردی؟ پس رمز واقعیه!'],mid:['{name}: کلید... یعنی دروازه واقعاً هست.'],high:['{name}: کلید رو دیدی؟ پس همه چیز بیهوده نبود.']}
+};
+
+const DOOMED_DEATH_LINES=[
+  '{name} را در بیت‌دراس نجات دادی. اما او در راه کوچه‌های انتفاضه نفس نکشید. کلید، نیمه‌کامل ماند.',
+  '{name} با تو از دروازه گذشت. اما قلبش در کوچه جا ماند. کلید، در همان کوچه گم شد.',
+  '{name} را در آغوش گرفتی. صبح فردا، دیگر نبود. کلید، با او رفت.',
+  '{name} یک شب کنارت خوابید. صبح، تختش خالی بود. کلید، در خواب ماند.'
+];
+
+const LocalDlg={
+  _recent:new Map(),
+  tier(t){return t<35?'low':t<70?'mid':'high'},
+  fill(t,c){return t.replace(/{name}/g,c.name)},
+  _isRecent(n,l){const a=this._recent.get(n)||[];return a.includes(l)},
+  _remember(n,l){const a=this._recent.get(n)||[];a.push(l);if(a.length>3)a.shift();this._recent.set(n,a)},
+  generate(c){
+    const pool=(DLG[c.event]||{})[this.tier(c.trauma)]||(DLG[c.event]||{}).mid||[];
+    if(!pool.length)return '';
+    let line='';
+    for(let i=0;i<6;i++){line=this.fill(pick(pool),c);if(!this._isRecent(c.name,line))break}
+    this._remember(c.name,line);
+    return line;
+  },
+  endingKey(c){
+    const r=c.rescueChoices||0, w=c.witnessChoices||0, rs=c.resistChoices||0, s=c.survivalChoices||0;
+    const total=(r+w+rs+s)||1;
+    const rescueRatio=(c.rescued||0)/Math.max(1,(c.rescued||0)+(c.lost||0));
+    const res=c.resistance||0;
+    if(res<=20&&rescueRatio<=0.2) return 'emptyHands';
+    if(res>=70&&rescueRatio<=0.3) return ENDING_KEYS.EMPTY;
+    if(res>=70&&rescueRatio>=0.8) return ENDING_KEYS.RESIST;
+    if(rs>=2&&r>=2&&rescueRatio>0.5&&res>=50) return ENDING_KEYS.BOTH;
+    if(r>=3&&r/Math.max(1,total)>=0.5) return ENDING_KEYS.RETURN;
+    if(w>=1&&(c.evidence||0)>=WITNESS_EV) return ENDING_KEYS.WITNESS;
+    if(w>=2&&(c.evidence||0)>=3) return ENDING_KEYS.WITNESS;
+    return ENDING_KEYS.WOUND;
+  },
+  endingArray(c){
+    const key=this.endingKey(c);
+    const e=ENDINGS[key]||ENDINGS.wound;
+    const lines=[...e.text];
+    if(c.doomedHistory&&c.doomedHistory.length){
+      const names=c.doomedHistory.map(d=>d.name).join('. ');
+      lines.splice(2,0,'اسم‌هایی که در دفتر ماند: '+names+'. — و هر اسم، یک دندانه از کلید.');
+    }
+    if(c.keysFound){
+      lines.push('کلیدهایی که یافتی: '+c.keysFound+'. هر کلید، یک حرف از رمز بود.');
+    }
+    if(c.resistance){
+      lines.push('نوار مقاومت تو: '+c.resistance+'/100. مقاومت، راه رهایی است.');
+    }
+    lines.push('و در آن سحر، وعدهٔ الهی زنده شد: مستضعفان، وارثان زمین‌اند. ظهور، نزدیک است.');
+    return {key,lines,rank:e.rank,quote:e.quote};
+  },
+  ending(c){return this.endingArray(c).lines.join('\n')}
+};
+
+/* ============================================================
+   پل هوش مصنوعی
+   ============================================================ */
+const AIBridge={
+  cfg:{mode:'off',url:'',key:'',tts:false},
+  cache:new Map(),
+  load(){try{const c=JSON.parse(localStorage.getItem(AISAVE)||'null');if(c)this.cfg=Object.assign(this.cfg,c)}catch(e){}this.refreshBadge()},
+  save(){localStorage.setItem(AISAVE,JSON.stringify(this.cfg));this.refreshBadge()},
+  refreshBadge(){const b=$('ai-badge');if(!b)return;if(this.cfg.mode==='off'){b.textContent='AI محلی';b.classList.add('off')}else if(this.cfg.mode==='proxy'){b.textContent='AI پروکسی';b.classList.remove('off')}else{b.textContent='AI مستقیم';b.classList.remove('off')}},
+  async _call(p){
+    if(this.cfg.mode==='off')return null;
+    try{
+      const ctl=new AbortController();
+      const to=setTimeout(()=>ctl.abort(),9000);
+      if(this.cfg.mode==='proxy'){
+        if(!this.cfg.url)return null;
+        const res=await fetch(this.cfg.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctl.signal});
+        clearTimeout(to);
+        if(!res.ok)return null;
+        const d=await res.json();
+        return d.text||null;
+      } else {
+        if(!this.cfg.key)return null;
+        const sys=this._sys(p),usr=this._usr(p);
+        const res=await fetch('https://api.openai.com/v1/chat/completions',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.cfg.key},
+          body:JSON.stringify({model:'gpt-4o-mini',temperature:p.task==='ending'?0.5:0.9,max_tokens:p.task==='ending'?420:70,messages:[{role:'system',content:sys},{role:'user',content:usr}]}),
+          signal:ctl.signal
+        });
+        clearTimeout(to);
+        if(!res.ok)return null;
+        const d=await res.json();
+        return (d.choices&&d.choices[0]&&d.choices[0].message.content||'').trim()||null;
+      }
+    }catch(e){return null}
+  },
+  _sys(p){
+    if(p.task==='dialogue'){
+      const base='تو '+p.name+' هستی، '+(p.role==='fighter'?'رزمنده‌ای فلسطینی':'کودکی فلسطینی')+' در '+p.year+'. ترومای تو '+p.trauma+'/100. ';
+      if(p.event==='doomed') return base+'این لحظه‌ای است که سراج تو را پیدا کرده و تو می‌دانی که شاید زنده نمانی. حداکثر ۱۲ کلمه. لحن کودکانه، پذیرفته. بدون خشونت گرافیکی.';
+      if(p.event==='key') return base+'سراج کلید رمز را پیدا کرده است. حداکثر ۱۲ کلمه. لحن امیدوار.';
+      if(p.event==='fighter'||p.event==='resist'){
+        return base+'رزمنده‌ای زخمی هستی. مقاومت را وظیفه می‌دانی، نه شعار. حداکثر ۱۲ کلمه. بدون خشونت گرافیکی، بدون شعار سیاسی.';
+      }
+      return base+(p.injured?'مجروحی.':'')+(p.panic?'می‌لرزی.':'')+'\nحداکثر ۱۲ کلمه. لحن کودکانه. بدون شعار سیاسی. بدون خشونت گرافیکی. اگر trauma>70 بریده‌بریده.';
+    }
+    if(p.task==='ending')return 'تو یک نویسندهٔ ادبی فارسی‌زبان هستی. آرام، تصویری، با تصویر «آستانه»، «گشایش» و «ظهور». اشاره به وعدهٔ الهی دربارهٔ مستضعفان و به مقاومت به‌عنوان راه رهایی. بدون شعار سیاسی. بدون توصیف خشونت گرافیکی.';
+    return 'دستیار.';
+  },
+  _usr(p){
+    if(p.task==='dialogue'){
+      const map={rescue:'سراج تو را پیدا کرد.',comfort:'سراج کنارت زانو زد.',panic:'صدای انفجار نزدیک آمد.',exit:'از دروازه گذشتی.',idle:'در راهی.',doomed:'سراج تو را پیدا کرد، اما تو می‌دانی که این کافی نیست.',key:'سراج کلید رمز را یافت.',fighter:'سراج تو را به دوش گرفت.',resist:'سراج تو را به سنگر رساند.'};
+      return map[p.event]||'...';
+    }
+    if(p.task==='ending'){
+      const c=p.campaign;
+      return 'کارزار تمام شد. نجات‌یافته: '+c.rescued+'، جامانده: '+c.lost+'، مدارک: '+c.evidence+'، یادگار: '+c.relics+'، مقاومت: '+(c.resistance||0)+'، امید: '+c.hope+'، ایمان: '+c.faith+'. یک پایان چهارپاراگرافی بنویس با تصویر «آستانه»، «گشایش» و «ظهور». اشاره کن به وعدهٔ الهی دربارهٔ مستضعفان (قصص: ۵) و به مقاومت به‌عنوان راه رهایی. حداکثر ۲۲۰ کلمه. بدون خشونت گرافیکی.';
+    }
+    return '...';
+  },
+  async dialogue(c){
+    const local=LocalDlg.generate(c);
+    if(this.cfg.mode==='off')return local;
+    const k='d:'+c.name+':'+c.event+':'+Math.floor(c.trauma/20);
+    if(this.cache.has(k))return this.cache.get(k);
+    const r=await this._call({task:'dialogue',...c});
+    const out=r||local;
+    this.cache.set(k,out);
+    return out;
+  },
+  async ending(c){
+    const local=LocalDlg.ending(c);
+    if(this.cfg.mode==='off')return local;
+    const r=await this._call({task:'ending',campaign:c});
+    return r||local;
+  },
+  async test(){
+    if(this.cfg.mode==='off')return 'حالت آفلاین.';
+    const r=await this._call({task:'dialogue',name:'آمال',year:'۱۹۴۸',trauma:40,event:'rescue',role:'child'});
+    return r?'اتصال برقرار: '+r:'اتصال ناموفق.';
+  }
+};
+
+/* ============================================================
+   TTS
+   ============================================================ */
+function speakAsChild(text,trauma){
+  if(!AIBridge.cfg.tts)return;
+  if(!('speechSynthesis' in window))return;
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='fa-IR';
+    u.pitch=1.5+Math.random()*0.35;
+    u.rate=trauma>70?0.75:1.05;
+    u.volume=0.85;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+const Speech={
+  q:[],busy:false,
+  say(text,opts){
+    if(!text)return;
+    opts=opts||{};
+    this.q.push({text,opts});
+    if(!this.busy)this._next();
+  },
+  _next(){
+    const item=this.q.shift();
+    if(!item){this.busy=false;return}
+    this.busy=true;
+    toast(item.text);
+    speakAsChild(item.text,item.opts.trauma||30);
+    const ms=clamp(item.text.length*65,1800,4200);
+    setTimeout(()=>this._next(),ms);
+  },
+  clear(){this.q=[];this.busy=false}
+};
+
+/* ============================================================
+   کارگردان
+   ============================================================ */
+const Director={
+  last:0,
+  tick(){
+    if(!mission)return;
+    if(performance.now()-this.last<9000)return;
+    this.last=performance.now();
+    if(!mission||mission.done)return;
+    const m=mission;
+    const ratio=m.rescued/Math.max(1,m.children.length);
+    const tr=m.time/m.maxTime;
+    if(ratio>0.6&&tr>0.5){m.darkness=Math.min(0.98,m.darkness+0.03);m.droneTimer=(m.droneTimer||60)*0.85;hint('پهپاد مسیرش را عوض کرد... آزمایش سخت‌تر شد.',3)}
+    else if(ratio<0.25&&tr<0.35){m.darkness=Math.max(0.62,m.darkness-0.08);m.hope=clampHope(m.hope+6);m.moonlight=8;hint('نور ماه از پشت ابرها آمد — گشایش نزدیک است.',3)}
+  },
+  reset(){this.last=0}
+};
+
+/* ============================================================
+   مغز کودکان
+   ============================================================ */
+const ChildBrain={
+  update(c,dt){
+    if(!mission)return;
+    const danger=mission.warning;
+    const p=mission.player;
+    const d=dist(c,p);
+    const s={
+      follow:c.state==='follow'?1:0,
+      hide:(danger>0.4&&!c.injured)?danger*1.4:0,
+      freeze:c.trauma>75?0.9:0,
+      helpBuddy:(!c.injured&&mission.children.some(o=>o.injured&&o.state!=='out'&&dist(o,c)<60))?0.85:0,
+      rushExit:(mission.rescued>mission.children.length*0.7&&d<140)?0.7:0
+    };
+    let best='follow',bv=0;
+    for(const k in s){if(s[k]>bv){bv=s[k];best=k}}
+    c.behavior=(bv>0.5)?best:(c.behavior||'follow');
+    if(c.behavior==='freeze')c.panic=Math.max(c.panic,0.4);
+    if(c.behavior==='hide'){
+      if(!c._hideTarget){
+        let bx=c.x,by=c.y,bd=1e9;
+        for(let yy=1;yy<ROWS-1;yy++)for(let xx=1;xx<COLS-1;xx++){
+          if(mission.grid[yy][xx]!==0)continue;
+          const wall=mission.grid[yy][xx-1]===1||mission.grid[yy][xx+1]===1||mission.grid[yy-1][xx]===1||mission.grid[yy+1][xx]===1;
+          if(!wall)continue;
+          const wx=xx*TILE+20,wy=yy*TILE+20;
+          const dd=Math.hypot(wx-c.x,wy-c.y);
+          if(dd<bd){bd=dd;bx=wx;by=wy}
+        }
+        c._hideTarget={x:bx,y:by};
+      }
+      if(c._hideTarget){
+        const hd=dist(c,c._hideTarget);
+        if(hd>6){const sp=110*dt;moveBody(c,(c._hideTarget.x-c.x)/hd*sp,(c._hideTarget.y-c.y)/hd*sp,8)}
+      }
+    } else c._hideTarget=null;
+  }
+};
+
+/* ============================================================
+   تولید نقشه
+   ============================================================ */
+function generateGrid(rng,pi){
+  pi=pi||0;
+  const spec=[
+    {tries:55,maxRooms:6,w0:5,wR:4,h0:4,hR:3,corridor:2},
+    {tries:48,maxRooms:8,w0:3,wR:3,h0:3,hR:2,corridor:1},
+    {tries:52,maxRooms:9,w0:2,wR:3,h0:2,hR:2,corridor:1},
+    {tries:44,maxRooms:7,w0:3,wR:2,h0:2,hR:2,corridor:1}
+  ][pi]||{tries:40,maxRooms:8,w0:3,wR:4,h0:3,hR:2,corridor:1};
+  const carve=(gx,gy)=>{
+    if(gy<1||gx<1||gy>=ROWS-1||gx>=COLS-1)return;
+    grid[gy][gx]=0;
+    if(spec.corridor>=2){if(gx+1<COLS-1)grid[gy][gx+1]=0;if(gy+1<ROWS-1)grid[gy+1][gx]=0}
+  };
+  const grid=Array.from({length:ROWS},()=>Array(COLS).fill(1));
+  const rooms=[];
+  for(let i=0;i<spec.tries&&rooms.length<spec.maxRooms;i++){
+    const w=Math.min(spec.w0+Math.floor(rng()*spec.wR),COLS-6);
+    const h=Math.min(spec.h0+Math.floor(rng()*spec.hR),ROWS-6);
+    const x=2+Math.floor(rng()*Math.max(1,COLS-w-4));
+    const y=2+Math.floor(rng()*Math.max(1,ROWS-h-4));
+    let ov=false;
+    for(const r of rooms){if(x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y){ov=true;break}}
+    if(ov)continue;
+    rooms.push({x,y,w,h});
+    for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)grid[yy][xx]=0;
+  }
+  if(rooms.length<3)return generateGrid(rng,pi>0?0:1);
+  for(let i=1;i<rooms.length;i++){
+    const a=rooms[i-1],b=rooms[i];
+    const ax=a.x+(a.w>>1),ay=a.y+(a.h>>1);
+    const bx=b.x+(b.w>>1),by=b.y+(b.h>>1);
+    for(let x=Math.min(ax,bx);x<=Math.max(ax,bx);x++)carve(x,ay);
+    for(let y=Math.min(ay,by);y<=Math.max(ay,by);y++)carve(bx,y);
+  }
+  return {grid,rooms};
+}
+function pickFloor(rng,grid,avoid){
+  for(let t=0;t<200;t++){
+    const x=1+Math.floor(rng()*(COLS-2));
+    const y=1+Math.floor(rng()*(ROWS-2));
+    if(grid[y][x]!==0)continue;
+    if(avoid&&avoid.some(p=>Math.abs(p.x-x)<2&&Math.abs(p.y-y)<2))continue;
+    return {x,y};
+  }
+  return {x:2,y:2};
+}
+function findLockSpots(grid,start,exitTile){
+  const spots=[];
+  for(let y=2;y<ROWS-2;y++){
+    for(let x=2;x<COLS-2;x++){
+      if(grid[y][x]!==0)continue;
+      if(x===start.x&&y===start.y)continue;
+      if(x===exitTile.x&&y===exitTile.y)continue;
+      const horiz=grid[y][x-1]===1&&grid[y][x+1]===1;
+      const vert=grid[y-1][x]===1&&grid[y+1][x]===1;
+      if(!horiz&&!vert)continue;
+      spots.push({x,y,d:Math.hypot(x-exitTile.x,y-exitTile.y),ds:Math.hypot(x-start.x,y-start.y)});
+    }
+  }
+  spots.sort((a,b)=>a.d-b.d||b.ds-a.ds);
+  return spots;
+}
+function applyLocks(grid,start,exitTile,kind,n,skip){
+  skip=skip||[];
+  const taken=new Set(skip.map(p=>p.x+','+p.y));
+  const used=[];
+  for(const s of findLockSpots(grid,start,exitTile)){
+    if(used.length>=n)break;
+    const k=s.x+','+s.y;
+    if(taken.has(k)||grid[s.y][s.x]!==0)continue;
+    if(s.ds<3||s.d<1.5)continue;
+    grid[s.y][s.x]=kind;
+    used.push({x:s.x,y:s.y});
+    taken.add(k);
+  }
+  if(used.length<n){
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2],[1,1],[-1,1]];
+    for(const [dx,dy] of dirs){
+      if(used.length>=n)break;
+      const x=exitTile.x+dx,y=exitTile.y+dy;
+      if(x<=1||y<=1||x>=COLS-2||y>=ROWS-2)continue;
+      if(x===start.x&&y===start.y)continue;
+      if(grid[y][x]!==0)continue;
+      const k=x+','+y;
+      if(taken.has(k))continue;
+      grid[y][x]=kind;
+      used.push({x,y});
+      taken.add(k);
+    }
+  }
+  return used;
+}
+function unlockKind(kind,label,color){
+  if(!mission)return 0;
+  let n=0;
+  for(let y=1;y<ROWS-1;y++){
+    for(let x=1;x<COLS-1;x++){
+      if(mission.grid[y][x]!==kind)continue;
+      mission.grid[y][x]=0;
+      const cx=x*TILE+20,cy=y*TILE+20;
+      burst(cx,cy,14,color,{speed:120,life:0.7});
+      ring(cx,cy,color,40);
+      n++;
+    }
+  }
+  if(n)toast(label);
+  return n;
+}
+function buildFromGenerated(phaseIndex,seed){
+  const rng=mulberry32(seed);
+  const {grid,rooms}=generateGrid(rng,phaseIndex);
+  const s=rooms[0];
+  const start={x:s.x+1,y:s.y+1};
+  const last=rooms[rooms.length-1];
+  let exitTile={x:last.x+1,y:last.y+1};
+  if(Math.hypot(exitTile.x-start.x,exitTile.y-start.y)<8){
+    exitTile={x:Math.max(2,COLS-4-Math.floor(rng()*3)),y:Math.max(2,2+Math.floor(rng()*3))};
+  }
+  grid[start.y][start.x]=0;
+  grid[exitTile.y][exitTile.x]=0;
+  const used=[start,exitTile];
+  const children=[],pickups=[];
+  const childCount=4+Math.floor(rng()*2);
+  const injuredCount=1+Math.floor(rng()*2);
+
+  const doomedSpec=DOOMED_BY_PHASE[phaseIndex]||DOOMED_BY_PHASE[0];
+  const doomedIndex=1+Math.floor(rng()*(childCount-1));
+  const phase=PHASES[phaseIndex];
+  const messageChildIndex=phase.hasMessageChild?(1+Math.floor(rng()*(childCount-1))):-1;
+
+  for(let i=0;i<childCount;i++){
+    const pos=pickFloor(rng,grid,used);used.push(pos);
+    const inj=i<injuredCount;
+    const isDoomed=(i===doomedIndex);
+    const isMessage=(i===messageChildIndex&&i!==doomedIndex);
+    let childName=isDoomed?doomedSpec.name:(isMessage?'نور':NAMES[i%NAMES.length]);
+    if(!isDoomed&&!isMessage&&childName==='نور') childName='آمال';
+    children.push({
+      x:pos.x*TILE+20,y:pos.y*TILE+20,
+      name:childName,
+      injured:inj,
+      trauma:isDoomed?30+rng()*25:(inj?55+rng()*30:20+rng()*45),
+      doomed:isDoomed,
+      message:isMessage,
+      doomedRelation:isDoomed?doomedSpec.relation:null,
+      state:'wait',panic:0,walk:0,behavior:'follow',_history:[]
+    });
+  }
+
+  const fighterPos=pickFloor(rng,grid,used);used.push(fighterPos);
+  const fighter={
+    x:fighterPos.x*TILE+20,y:fighterPos.y*TILE+20,
+    name:phase.fighter||'رزمنده',
+    trauma:60+rng()*25,
+    state:'wait',walk:0
+  };
+
+  const shelterPos=pickFloor(rng,grid,used);used.push(shelterPos);
+  const shelter={x:shelterPos.x*TILE+20,y:shelterPos.y*TILE+20,active:false};
+  const dronePos=pickFloor(rng,grid,used);used.push(dronePos);
+  const dronePoint={x:dronePos.x*TILE+20,y:dronePos.y*TILE+20,blocked:false};
+  const checkPos=pickFloor(rng,grid,used);used.push(checkPos);
+  const checkpoint={x:checkPos.x*TILE+20,y:checkPos.y*TILE+20,passed:false};
+  const tunnelCells=phase.hasTunnel?carveTunnel(grid):[];
+
+  const kinds=[
+    ['med',2+Math.floor(rng()*2)],
+    ['water',2+Math.floor(rng()*2)],
+    ['battery',1+Math.floor(rng()*2)],
+    ['evidence',2+Math.floor(rng()*2)],
+    ['relic',1+Math.floor(rng()*2)],
+    ['tree',3+Math.floor(rng()*3)],
+    ['stone',1+Math.floor(rng()*2)],
+    ['ammo',1+Math.floor(rng()*2)],
+    ['key',1]
+  ];
+  for(const [kind,n] of kinds){
+    for(let i=0;i<n;i++){
+      const pos=pickFloor(rng,grid,used);used.push(pos);
+      pickups.push({x:pos.x*TILE+20,y:pos.y*TILE+20,kind,shot:0});
+    }
+  }
+  if(tunnelCells.length){
+    const t=tunnelCells[0];
+    pickups.push({x:t.x*TILE+20,y:t.y*TILE+20,kind:'ammo',shot:0});
+  }
+  const keyLocks=applyLocks(grid,start,exitTile,LOCK_KEY,2,used);
+  used.push(...keyLocks);
+  const evLocks=(phaseIndex===2)?applyLocks(grid,start,exitTile,LOCK_EV,2,used):[];
+  return {grid,children,pickups,start,exit:{x:exitTile.x*TILE+20,y:exitTile.y*TILE+20},keyLocks,evLocks,fighter,shelter,dronePoint,checkpoint,tunnelCells};
+}
+function carveTunnel(grid){
+  const walls=[];
+  for(let y=2;y<ROWS-2;y++){
+    for(let x=2;x<COLS-2;x++){
+      if(grid[y][x]!==1)continue;
+      const touch=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>grid[y+dy][x+dx]===0);
+      if(touch)walls.push({x,y});
+    }
+  }
+  walls.sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+  const cells=walls.slice(0,7);
+  cells.forEach(w=>{grid[w.y][w.x]=4});
+  return cells;
+}
+
+/* ============================================================
+   حالت بازی
+   ============================================================ */
+const keys=Object.create(null);
+const mouse={x:W*0.5,y:H*0.5};
+const hold={x:0,y:0,sprint:false,cam:false,resist:false};
+let state='menu',phaseIndex=0,last=0,toastT=0,hintT=0;
+let campaign=null,mission=null,pendingChoice=null,lastTimeBonus=0,paused=false;
+let ambientT=0,lastIdleT=12,loopActive=false,lastMoveDir={x:0,y:-1};
+
+const Tutor={
+  i:0,
+  active(){return !!(mission&&mission.tutor)},
+  render(){
+    const s=TUTOR_STEPS[this.i];if(!s)return;
+    $('tutor-step').textContent=(this.i+1)+' / ۴';
+    $('tutor-title').textContent=s.title;
+    $('tutor-text').textContent=s.text;
+    $('btn-tutor').textContent=this.i>=TUTOR_STEPS.length-1?'ورود به میدان':'بعدی';
+    $('tutor-dots').innerHTML=TUTOR_STEPS.map((_,k)=>'<i'+(k===this.i?' class="on"':'')+'></i>').join('');
+  },
+  start(){if(phaseIndex!==0||!mission)return;this.i=0;mission.tutor=true;this.render();$('tutor').classList.add('show')},
+  next(){if(!this.active())return;this.i+=1;if(this.i>=TUTOR_STEPS.length)this.end();else this.render()},
+  end(){this.i=0;if(mission)mission.tutor=false;$('tutor').classList.remove('show');last=performance.now();Speech.say('من سراج‌ام. بچه‌ها را تا دروازه سبز بیاور. کلید را پیدا کن. و سنگر را تنها نگذار. مستضعفان، وارثان زمین‌اند.',{trauma:20});hint('نزدیک کودک شو و E بزن. رزمندهٔ زخمی ◆ را به سنگر ◇ برسان.',6);setTimeout(openRadio,700)}
+};
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const el=$('screen-'+id);if(el)el.classList.add('active');
+  state=id;paused=false;
+  $('pause').classList.remove('show');
+  const radioEl=$('radio'); if(radioEl&&id!=='play') radioEl.classList.remove('show');
+  if(id==='menu')refreshContinue();
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');toastT=2.4}
+function hint(msg,t){$('hint').textContent=msg;$('hint').classList.add('show');hintT=t||4}
+
+function spawnFloat(text,color,x,y,size){mission.floats.push({text,color,x,y,life:1.6,max:1.6,vy:-38,size:size||18})}
+function pulseHud(el,color){
+  if(!el)return;
+  el.style.transition='none';
+  el.style.transform='scale(1.7)';
+  el.style.color=color||'#fff';
+  el.style.textShadow='0 0 14px '+color;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.style.transition='color .5s,text-shadow .5s,transform .55s cubic-bezier(.2,.9,.3,1.5)';
+    el.style.transform='scale(1)';
+    el.style.color='';
+    el.style.textShadow='';
+  }));
+}
+function screenFlash(a,c){mission.flash=Math.max(mission.flash||0,a||0.3);mission.flashColor=c||'#fff'}
+function burst(x,y,n,color,opts){
+  opts=opts||{};
+  for(let i=0;i<n;i++){
+    const ang=Math.random()*Math.PI*2,sp=opts.speed?opts.speed*(0.5+Math.random()):80;
+    mission.particles.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-20,life:(opts.life||0.5)+Math.random()*0.6,color,size:(opts.size||2)+Math.random()*3});
+  }
+}
+function ring(x,y,color,maxR){mission.rings.push({x,y,r:4,max:maxR||50,life:0.7,maxLife:0.7,color})}
+
+/* ============================================================
+   ذخیره
+   ============================================================ */
+function loadSave(){try{return JSON.parse(localStorage.getItem(SAVE)||'null')}catch(e){return null}}
+function writeSave(){if(!campaign)return;try{localStorage.setItem(SAVE,JSON.stringify({campaign,phaseIndex,lastTimeBonus}))}catch(e){}}
+function refreshContinue(){const s=loadSave();const b=$('btn-continue');if(b)b.style.display=s&&s.phaseIndex<PHASES.length?'inline-block':'none'}
+function newCampaign(){
+  const seed=Math.floor(Math.random()*1e9);
+  campaign={
+    seed,
+    rescued:0,lost:0,evidence:0,relics:0,keysFound:0,stones:0,
+    hope:80,faith:28,resistance:25,
+    med:2,water:2,ammo:1,timeBonus:0,
+    journal:[],
+    doomedHistory:[],
+    fightersHistory:[],
+    pendingDoomedDeath:null,
+    rescueChoices:0,witnessChoices:0,survivalChoices:0,resistChoices:0
+  };
+  phaseIndex=0;lastTimeBonus=0;
+  LocalDlg._recent.clear();
+  AIBridge.cache.clear();
+  writeSave();
+}
+
+/* ============================================================
+   مأموریت
+   ============================================================ */
+function buildMission(){
+  const phase=PHASES[phaseIndex];
+  const seed=(campaign.seed||12345)+phaseIndex*9973;
+  const parsed=buildFromGenerated(phaseIndex,seed);
+  return {
+    grid:parsed.grid,
+    exit:parsed.exit,
+    player:{x:parsed.start.x*TILE+20,y:parsed.start.y*TILE+20,r:13,speed:168,stamina:100,walk:0,rubbleCd:0,comfortCd:0,burst:0,carryingFighter:false},
+    children:parsed.children,
+    pickups:parsed.pickups,
+    fighter:parsed.fighter,
+    shelter:parsed.shelter,
+    dronePoint:parsed.dronePoint,
+    checkpoint:parsed.checkpoint,
+    particles:[],rings:[],floats:[],
+    dust:Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*8,vy:-3-Math.random()*6,r:0.4+Math.random()*1.2,a:0.06+Math.random()*0.12,life:3+Math.random()*5})),
+    flashlight:true,
+    battery:phase.battery,
+    time:Math.max(40,phase.time+lastTimeBonus),
+    maxTime:Math.max(40,phase.time+lastTimeBonus),
+    hope:clampHope(Math.max(campaign.hope,22)),
+    faith:clamp(campaign.faith,10,100),
+    resistance:clamp(campaign.resistance||25,0,100),
+    med:campaign.med+1,
+    water:campaign.water+1,
+    stones:campaign.stones||0,
+    ammo:campaign.ammo||0,
+    rescued:0,evidence:0,relics:0,keys:0,
+    fighterSheltered:false,fighterAbandoned:false,
+    messageDelivered:false,messageChildRescued:false,
+    shake:0,warning:0,darkness:phase.darkness,
+    photo:0,droneSaid:false,crySaid:false,keySaid:false,done:false,
+    droneInterval:60,droneTimer:60,
+    flash:0,flashColor:'#fff',
+    tutor:false,doomedWarned:false,keyExitHint:false,evOpened:false,
+    fighterHint:false,shelterHint:false,
+    moonlight:0,droneDark:0,
+    tunnelView:false,
+    engaged:false,organized:false,split:false,
+    returnOffered:false,leftExitAfterReturn:false,
+    organizeTarget:null,radioOpen:false,radioDone:false,
+    motherSaid:false
+  };
+}
+
+/* ============================================================
+   چرخه فازها
+   ============================================================ */
+function openBrief(){
+  const p=PHASES[phaseIndex];
+  $('brief-year').textContent=p.year;
+  $('brief-tooth').textContent='✦ '+p.tooth+(p.sub?' — '+p.sub:'');
+  $('brief-title').textContent=p.title;
+  $('brief-text').textContent=p.text;
+  $('brief-voice').innerHTML='<b>سراج:</b> «'+p.voice+'»'+(p.keyLine?'<br><b>کلید:</b> '+p.keyLine:'');
+
+  const noteEl=$('brief-doomed-note');
+  let noteHtml='';
+  if(campaign.pendingSilence){
+    noteHtml+=`<div class="mustazaf-block"><h4>سکوت</h4><p>${escapeHtml(campaign.pendingSilence)}</p></div>`;
+    campaign.pendingSilence='';
+    writeSave();
+  }
+  if(campaign.pendingDoomedDeath){
+    const {name}=campaign.pendingDoomedDeath;
+    const line=pick(DOOMED_DEATH_LINES).replace(/{name}/g,name);
+    noteHtml+=`<div class="ending-doomed">
+      <h3 style="margin-bottom:8px">📜 یادداشت دفتر سراج</h3>
+      <p style="color:#f0c8c8;margin:0;line-height:1.9">${escapeHtml(line)}</p>
+    </div>`;
+    campaign.pendingDoomedDeath=null;writeSave();
+  }
+  if(campaign.fightersHistory&&campaign.fightersHistory.length){
+    const last=campaign.fightersHistory[campaign.fightersHistory.length-1];
+    if(last.sheltered){
+      noteHtml+=`<div class="resist-block"><h4>◆ سنگر مقاومت</h4><p>${escapeHtml(last.name)} را در سنگر ${escapeHtml(last.phase)} پناه دادی. مقاومت، راه رهایی است.</p></div>`;
+    } else if(last.abandoned){
+      noteHtml+=`<div class="ending-doomed"><h3 style="color:#e08080;margin-bottom:6px">◆ رها شده</h3><p style="color:#ffcaca;margin:0">${escapeHtml(last.name)} را رها کردی. مقاومت، راه رهایی است — اما تو راه دیگری رفتی.</p></div>`;
+    }
+  }
+  noteEl.innerHTML=noteHtml;
+
+  $('brief-stats').innerHTML=p.stats.map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  showScreen('brief');
+}
+
+function startMission(){
+  if(campaign.timeBonus){lastTimeBonus=campaign.timeBonus;campaign.timeBonus=0}
+  Speech.clear();Director.reset();
+  mission=buildMission();
+  $('hud-phase').textContent=PHASES[phaseIndex].year;
+  $('hud-skill').textContent=HERO_RANKS[phaseIndex];
+  syncHud();
+  showScreen('play');
+  if(phaseIndex===0)Tutor.start();
+  else {
+    Speech.say('من سراج‌ام. بچه‌ها را تا دروازه سبز بیاور. کلید را پیدا کن. و سنگر را تنها نگذار.',{trauma:20});
+    setTimeout(openRadio,900);
+  }
+  if(phaseIndex===1)hint('کوچه: G را نگه دار و هدف را نشان بده. نور را یا به سنگر برسان یا به دروازه.',6);
+  else if(phaseIndex===2)hint('مدرسه: T تونل را باز می‌کند. مهمات زیر زمین است.',5);
+  else if(phaseIndex===3)hint('شب آخر: V گروه را دو دسته می‌کند. بدون کلید، دروازه بسته است.',5);
+  last=performance.now();
+  loopActive=true;
+  requestAnimationFrame(loop);
+  beep(220,0.12,'triangle',0.03);
+  Atmos.start();
+}
+
+function afterResult(){
+  if(phaseIndex<CHOICES.length){
+    pendingChoice=CHOICES[phaseIndex];
+    $('choice-title').textContent=pendingChoice.title;
+    $('choice-text').textContent=pendingChoice.text;
+    $('choice-list').innerHTML=pendingChoice.options.map((o,i)=>{
+      const typeClass=o._type||'survival';
+      const typeLabel=o._type==='rescue'?'امید':(o._type==='witness'?'ایمان':(o._type==='resist'?'مقاومت':'عقلانیت'));
+      return `<div class="choice-card" data-opt="${i}"><span class="opt-type ${typeClass}">${typeLabel}</span><h3>${o.label}</h3><p>${o.desc}</p></div>`;
+    }).join('');
+    showScreen('choice');
+    return;
+  }
+  phaseIndex+=1;writeSave();
+  if(phaseIndex>=PHASES.length)openEnd();
+  else openBrief();
+}
+
+function applyChoice(opt){
+  const typeLabel=opt._type==='rescue'?'امید':(opt._type==='witness'?'ایمان':(opt._type==='resist'?'مقاومت':'عقلانیت'));
+  campaign.journal.push({choice:opt.label,desc:opt.desc||'',type:opt._type,typeLabel,hope:opt.hope||0,faith:opt.faith||0,resistance:opt.resistance||0,evidence:opt.evidence||0});
+
+  if(opt._type==='rescue')        campaign.rescueChoices  =(campaign.rescueChoices||0)+1;
+  else if(opt._type==='witness')  campaign.witnessChoices =(campaign.witnessChoices||0)+1;
+  else if(opt._type==='survival') campaign.survivalChoices=(campaign.survivalChoices||0)+1;
+  else if(opt._type==='resist')   campaign.resistChoices  =(campaign.resistChoices||0)+1;
+
+  if(opt._type==='resist') campaign.pendingSilence='چند ثانیه به کودکی که عقب ماند نگاه کردی. هیچ‌کس حرف نزد.';
+  campaign.hope=clampHope(campaign.hope+(opt.hope||0));
+  campaign.faith=clamp(campaign.faith+(opt.faith||0),0,100);
+  campaign.resistance=clamp((campaign.resistance||0)+(opt.resistance||0),0,100);
+  campaign.med=Math.max(0,campaign.med+(opt.med||0));
+  campaign.water=Math.max(0,campaign.water+(opt.water||0));
+  campaign.evidence+=opt.evidence||0;
+  campaign.rescued+=opt.rescuedBonus||0;
+  campaign.timeBonus=opt.time||0;
+  lastTimeBonus=0;phaseIndex+=1;writeSave();
+  if(phaseIndex>=PHASES.length)openEnd();
+  else openBrief();
+}
+
+function finishMission(ok){
+  if(!mission||mission.done)return;
+  mission.done=true;loopActive=false;
+  Atmos.stop();
+  const stayed=mission.children.filter(c=>c.state==='stayed').length;
+  const left=waiting().length+following().length+stayed;
+  campaign.lost+=left;
+
+  const f=mission.fighter;
+  if(f){
+    if(f.state==='sheltered'){
+      campaign.fightersHistory.push({phase:phaseIndex,name:f.name,sheltered:true,abandoned:false});
+    } else {
+      if(f.state!=='abandoned') mission.resistance=clamp(mission.resistance-12,0,100);
+      campaign.fightersHistory.push({phase:phaseIndex,name:f.name,sheltered:false,abandoned:true});
+    }
+  }
+  campaign.resistance=clamp(mission.resistance,0,100);
+
+  if(mission.messageDelivered){
+    campaign.journal.push({phase:PHASES[phaseIndex].title,message:'پیام رسید. نور ماند تا نامه به سنگر برسد.'});
+  } else if(mission.messageChildRescued){
+    campaign.journal.push({phase:PHASES[phaseIndex].title,message:'نور نجات یافت. پیام در کوچه سوخت.'});
+  }
+
+  const doomedChild=mission.children.find(c=>c.doomed);
+  if(doomedChild){
+    const wasRescued=(doomedChild.state==='out');
+    campaign.doomedHistory.push({phase:phaseIndex,name:doomedChild.name,relation:doomedChild.doomedRelation||'',rescued:wasRescued,diedInPhase:wasRescued?(phaseIndex+1):phaseIndex});
+    if(wasRescued){campaign.pendingDoomedDeath={name:doomedChild.name,phase:phaseIndex};campaign.hope=clampHope(campaign.hope-3)}
+  }
+
+  if(ok){
+    campaign.hope=clampHope(mission.hope+6);
+    campaign.faith=clamp(mission.faith+5,0,100);
+    campaign.med=Math.max(0,mission.med);
+    campaign.water=Math.max(0,mission.water);
+    campaign.stones=Math.max(0,mission.stones);
+    campaign.ammo=Math.max(0,mission.ammo||0);
+  }
+
+  campaign.journal.push({
+    phase:PHASES[phaseIndex].title,
+    out:mission.rescued,left,
+    ev:mission.evidence,relics:mission.relics,ok,
+    key:mission.keys,
+    resistance:mission.resistance,
+    fighter:{name:f.name,state:f.state},
+    doomed:doomedChild?{name:doomedChild.name,rescued:doomedChild.state==='out'}:null
+  });
+  writeSave();
+
+  $('result-title').textContent=ok?'دروازه باز ماند':'سراج دیر رسید';
+
+  let resultText='';
+  if(doomedChild&&doomedChild.state==='out'){
+    resultText=`${doomedChild.name} را نجات دادی. اما دست‌هایت می‌لرزد — تو می‌دانی که این تمام داستان نیست. کلید، هنوز کامل نشده.`;
+  } else if(doomedChild){
+    resultText=`${doomedChild.name} جا ماند. اسمش در دفتر سراج ثبت شد — و یک دندانه از کلید، در همان کوچه ماند.`;
+  } else if(ok){
+    resultText='کفیه خاکی است. سراج می‌گوید: هنوز تمام نشده. اما گشایش نزدیک است. مستضعفان، وارثان زمین‌اند. مقاومت، راه رهایی.';
+  } else {
+    resultText=left+' کودک به دروازه نرسید. روایت بازی تصویر قربانی نشان نمی‌دهد — فقط سایه‌ای از رمز.';
+  }
+  $('result-text').textContent=resultText;
+
+  $('result-stats').innerHTML=[
+    ['خارج‌شده',String(mission.rescued)],
+    ['جامانده',String(left)],
+    ['مدرک',String(mission.evidence)],
+    ['یادگار',String(mission.relics)],
+    ['🔑 کلید',String(mission.keys)],
+    ['◆ مقاومت',String(mission.resistance)],
+    ['مدرک کارزار / شاهد',(campaign.evidence||0)+'/'+WITNESS_EV],
+    ['امید',String(campaign.hope)],
+    ['ایمان',String(campaign.faith)]
+  ].map(([k,v])=>`<div class="stat${k.includes('کلید')?' key-stat':''}${k.includes('مقاومت')?' res-stat':''}"><b>${v}</b><span>${k}</span></div>`).join('');
+
+  $('btn-result-retry').style.display=ok?'none':'inline-block';
+  showScreen('result');
+}
+
+async function openEnd(){
+  const e=LocalDlg.endingArray(campaign);
+  $('end-rank').textContent=e.rank;
+  $('end-quote').textContent='«'+e.quote+'»';
+
+  const stats=[
+    ['خارج‌شده',String(campaign.rescued)],
+    ['جامانده',String(campaign.lost)],
+    ['مدارک',String(campaign.evidence)+' / '+WITNESS_EV+' شاهد'],
+    ['یادگار',String(campaign.relics)],
+    ['🔑 کلید',String(campaign.keysFound||0)],
+    ['◆ مقاومت',String(campaign.resistance||0)],
+    ['امید',String(campaign.hope)],
+    ['ایمان',String(campaign.faith)]
+  ];
+  const r=campaign.rescueChoices||0,w=campaign.witnessChoices||0,s=campaign.survivalChoices||0,rs=campaign.resistChoices||0;
+  if(r||w||s||rs){
+    stats.push(['انتخاب بازگشت (امید)',String(r)]);
+    stats.push(['انتخاب شاهد (ایمان)',String(w)]);
+    stats.push(['انتخاب مقاومت',String(rs)]);
+    stats.push(['انتخاب بقا (عقلانیت)',String(s)]);
+  }
+  if(campaign.fightersHistory&&campaign.fightersHistory.length){
+    const sh=campaign.fightersHistory.filter(x=>x.sheltered).length;
+    const ab=campaign.fightersHistory.filter(x=>x.abandoned).length;
+    stats.push(['رزمنده‌های پناه‌داده',String(sh)]);
+    stats.push(['رزمنده‌های رهاشده',String(ab)]);
+  }
+  $('end-stats').innerHTML=stats.map(([k,v])=>`<div class="stat${k.includes('کلید')?' key-stat':''}${k.includes('مقاومت')?' res-stat':''}"><b>${v}</b><span>${k}</span></div>`).join('');
+
+  $('end-text').innerHTML='<p class="muted">در حال نوشتن پایان کارزار...</p>';
+  showScreen('end');
+
+  const lines=e.lines;
+  $('end-text').innerHTML='';
+  for(let i=0;i<lines.length;i++){
+    const p=document.createElement('p');
+    p.textContent=lines[i];
+    p.className='ending-line';
+    p.style.animationDelay=(i*0.55)+'s';
+    $('end-text').appendChild(p);
+  }
+
+  if(AIBridge.cfg.mode!=='off'){
+    const aiEnding=await AIBridge.ending(campaign);
+    if(aiEnding&&aiEnding!==LocalDlg.ending(campaign)){
+      const aiLines=String(aiEnding).split('\n').filter(Boolean);
+      if(aiLines.length){
+        $('end-text').innerHTML='';
+        aiLines.forEach((l,i)=>{
+          const p=document.createElement('p');
+          p.textContent=l;
+          p.className='ending-line';
+          p.style.animationDelay=(i*0.55)+'s';
+          $('end-text').appendChild(p);
+        });
+      }
+    }
+  }
+  localStorage.removeItem(SAVE);
+}
+
+function renderJournal(){
+  const s=campaign||(loadSave()&&loadSave().campaign);
+  if(!s){$('journal-list').innerHTML='<p class="muted">هنوز چیزی نوشته نشده.</p>';return}
+  const parts=[];
+
+  if(s.keysFound){
+    parts.push(`<div class="principle-block"><h4>✦ کلیدهایی که یافتی</h4><p>${s.keysFound} کلید — هر کلید، یک حرف از رمز ظهور بود. «مسئلهٔ فلسطین کلید رمزآلود ظهور است.»</p></div>`);
+  }
+  if(s.resistance){
+    parts.push(`<div class="resist-block"><h4>◆ نوار مقاومت</h4><p>مقاومت تو: <b>${s.resistance}/100</b>. مقاومت، راه رهایی است — نه فقط صبر، بلکه عمل.</p></div>`);
+  }
+  parts.push(`<div class="mustazaf-block"><h4>✦ وعدهٔ الهی</h4><p><span class="ayah">${MUSTAZAF_AYAH}</span><br><span style="font-size:.82rem;opacity:.85">(قصص: ۵)</span><br>مستضعفان، وارثان زمین‌اند. هر کودکی که نجات یافت، یک قدم به تحقق این وعده نزدیک‌تر شد.</p></div>`);
+
+  const dh=s.doomedHistory||[];
+  if(dh.length){
+    const dhHtml=dh.map(d=>{
+      if(d.rescued){
+        return `<div class="log-item" style="border-right:3px solid #c9a227"><div><h3 style="color:#e0c060">${escapeHtml(d.name)} — ${escapeHtml(d.relation||'')}</h3><p class="muted">در ${escapeHtml(PHASES[d.phase]?PHASES[d.phase].title:'')} نجات یافت. در ${d.diedInPhase<PHASES.length?escapeHtml(PHASES[d.diedInPhase].title):'راه'} رفت. — حرفی از رمز، نیمه‌کامل ماند.</p></div></div>`;
+      }
+      return `<div class="log-item" style="border-right:3px solid #8b0000"><div><h3 style="color:#e08080">${escapeHtml(d.name)} — ${escapeHtml(d.relation||'')}</h3><p class="muted">در ${escapeHtml(PHASES[d.phase]?PHASES[d.phase].title:'')} جا ماند. اسمش در دفتر ماند — دندانه‌ای که کامل نشد.</p></div></div>`;
+    }).join('');
+    parts.push('<h3 style="color:#c9a227;margin:14px 0 8px">کودکان محکوم — حروف رمز</h3>'+dhHtml);
+  }
+
+  const fh=s.fightersHistory||[];
+  if(fh.length){
+    const fhHtml=fh.map(f=>{
+      if(f.sheltered){
+        return `<div class="log-item" style="border-right:3px solid #2d7a4a"><div><h3 style="color:#7dffa0">${escapeHtml(f.name)} — پناه یافت</h3><p class="muted">در ${escapeHtml(PHASES[f.phase]?PHASES[f.phase].title:'')} به سنگر رسید. مقاومت، راه رهایی است.</p></div></div>`;
+      }
+      return `<div class="log-item" style="border-right:3px solid #8b0000"><div><h3 style="color:#e08080">${escapeHtml(f.name)} — رها شد</h3><p class="muted">در ${escapeHtml(PHASES[f.phase]?PHASES[f.phase].title:'')} رها شد. یک سنگر خالی ماند.</p></div></div>`;
+    }).join('');
+    parts.push('<h3 style="color:#c9a227;margin:20px 0 8px">رزمنده‌ها — سنگرهای مقاومت</h3>'+fhHtml);
+  }
+
+  const choices=(s.journal||[]).filter(j=>j.choice);
+  if(choices.length){
+    parts.push('<h3 style="color:#c9a227;margin:20px 0 8px">انتخاب‌های سراج</h3>'+
+      choices.map(j=>`<div class="log-item"><div><h3>${escapeHtml(j.choice)}</h3><p class="muted">${escapeHtml(j.desc||'')}${j.typeLabel? ' · '+escapeHtml(j.typeLabel):''}${j.hope||j.faith||j.resistance? ' · امید '+(j.hope||0)+' / ایمان '+(j.faith||0)+' / مقاومت '+(j.resistance||0):''}</p></div></div>`).join(''));
+  }
+
+  const phases=(s.journal||[]).filter(j=>j.phase);
+  if(phases.length){
+    parts.push('<h3 style="color:#c9a227;margin:20px 0 8px">فازها — دندانه‌های کلید</h3>'+
+      phases.map(j=>{
+        const doomedNote=j.doomed?` · <span style="color:${j.doomed.rescued?'#c9a227':'#e08080'}">${escapeHtml(j.doomed.name)}: ${j.doomed.rescued?'نجات‌یافته اما رفته':'جامانده'}</span>`:'';
+        const keyNote=j.key?` · 🔑 ${j.key}`:'';
+        const resNote=j.resistance?` · ◆ ${j.resistance}`:'';
+        const fNote=j.fighter?` · ${escapeHtml(j.fighter.name)}: ${j.fighter.state==='sheltered'?'پناه یافت':'رها شد'}`:'';
+        return `<div class="log-item"><div><h3>${escapeHtml(j.phase)}</h3><p class="muted">خروج ${j.out} · جامانده ${j.left} · مدرک ${j.ev}${keyNote}${resNote} · ${j.ok?'موفق':'ناتمام'}${doomedNote}${fNote}</p></div></div>`;
+      }).join(''));
+  }
+
+  $('journal-list').innerHTML=parts.length?parts.join(''):'<p class="muted">هنوز چیزی نوشته نشده.</p>';
+}
+
+/* ============================================================
+   منطق میدان
+   ============================================================ */
+function tileAt(x,y){
+  const tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);
+  if(tx<0||ty<0||tx>=COLS||ty>=ROWS)return 1;
+  return mission.grid[ty][tx];
+}
+function isWalkable(cell){
+  if(cell===0)return true;
+  if(cell===4)return !!(mission&&mission.tunnelView);
+  return false;
+}
+function moveBody(body,dx,dy,r){
+  r=r||10;
+  if(isWalkable(tileAt(body.x+dx,body.y))&&isWalkable(tileAt(body.x+dx,body.y-r+4)))body.x+=dx;
+  if(isWalkable(tileAt(body.x,body.y+dy))&&isWalkable(tileAt(body.x,body.y+dy+6)))body.y+=dy;
+}
+const waiting=()=>mission.children.filter(c=>c.state==='wait');
+const following=()=>mission.children.filter(c=>c.state==='follow');
+const extracted=()=>mission.children.filter(c=>c.state==='out');
+function nearestWait(){
+  let best=null,bd=40;
+  for(const c of waiting()){const d=dist(mission.player,c);if(d<bd){best=c;bd=d}}
+  return best;
+}
+function nearestFighter(){
+  if(!mission.fighter||mission.fighter.state!=='wait')return null;
+  const d=dist(mission.player,mission.fighter);
+  return d<46?mission.fighter:null;
+}
+function nearShelter(){
+  if(!mission.shelter)return false;
+  return dist(mission.player,mission.shelter)<46;
+}
+
+async function tryRescue(){
+  if(!mission||mission.done||paused||Tutor.active())return;
+  const p=mission.player;
+  if(p.carryingFighter&&nearShelter()){shelterFighter();return}
+  const relay=nearMessageRelay();
+  if(relay){deliverMessage(relay);return}
+  const f=nearestFighter();
+  if(f){await pickUpFighter(f);return}
+  const child=nearestWait();
+  if(!child){
+    const item=mission.pickups.find(pk=>pk.kind!=='tree'&&pk.kind!=='evidence'&&pk.kind!=='key'&&dist(p,pk)<30);
+    if(item)collect(item);
+    else toast('نزدیک کودک منتظر شو، رزمنده را بردار، یا به دروازه برو.');
+    return;
+  }
+  if(child.injured){
+    if(mission.med<=0){Speech.say(child.name+' مجروح است. جعبه سبز دارو را پیدا کن.'+(phaseIndex===1?' در کوچه بدون دارو همراه نمی‌شود.':''),{trauma:child.trauma});mission.hope=clampHope(mission.hope-2);if(phaseIndex===1)hint('فاز کوچه: اول دارو، بعد همراه.',3);return}
+    mission.med-=1;child.injured=false;child.trauma=Math.max(12,child.trauma-18);
+    const line=await AIBridge.dialogue({name:child.name,trauma:child.trauma,injured:false,panic:false,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'injury',role:'child'});
+    Speech.say(line||(child.name+' زخمش را بستم.'),{trauma:child.trauma});
+    spawnFloat('درمان',ITEM_COLORS.med,child.x,child.y-24,16);
+    ring(child.x,child.y,ITEM_COLORS.med,36);
+    pulseHud($('hud-med'),ITEM_COLORS.med);
+    beep(420,0.1,'sine',0.05);beep(620,0.07,'sine',0.03);
+    return;
+  }
+  child.state='follow';child.behavior='follow';
+  child.trauma=Math.max(10,child.trauma-6);
+  mission.hope=clampHope(mission.hope+3);
+  if(child.message){
+    child.message=false;
+    mission.messageChildRescued=true;
+    setTimeout(()=>{toast('نور با تو آمد. پیام در کوچه سوخت.');hint('پیام یا می‌رسد، یا نور نجات می‌یابد — نه هر دو.',4)},800);
+  }
+  if(!mission.motherSaid&&Math.random()<0.45){
+    mission.motherSaid=true;
+    setTimeout(()=>Speech.say('مادرِ کودک، آهسته: اسمش را بلند نخوان.',{trauma:40}),700);
+  }
+  if(child.doomed){
+    Speech.say(child.name+' گفت: «'+DOOMED_RESCUE_LINE+'»',{trauma:child.trauma});
+    campaign.journal.push({doomed:true,phase:phaseIndex,name:child.name,relation:child.doomedRelation});
+    writeSave();
+  } else {
+    const line=await AIBridge.dialogue({name:child.name,trauma:child.trauma,injured:false,panic:false,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'rescue',role:'child'});
+    Speech.say(line||(child.name+' پشت سر من است.'),{trauma:child.trauma});
+    if(Math.random()<0.5)setTimeout(()=>toast(pick(MUSTAZAF_MESSAGES)),1200);
+  }
+  spawnFloat('همراه شد',ITEM_COLORS.relic,child.x,child.y-24,16);
+  ring(child.x,child.y,ITEM_COLORS.relic,40);
+  pulseHud($('hud-follow'),ITEM_COLORS.relic);
+  beep(520,0.09,'triangle',0.04);
+  hint('کودکان همراه را به دروازه سبز برسان. کلید، طلایی می‌درخشد.',3.2);
+}
+
+async function pickUpFighter(f){
+  if(mission.player.carryingFighter)return;
+  mission.player.carryingFighter=true;
+  f.state='carried';
+  mission.faith=clamp(mission.faith+2,0,100);
+  const line=await AIBridge.dialogue({name:f.name,trauma:f.trauma,injured:true,panic:false,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'fighter',role:'fighter'});
+  Speech.say(line||(f.name+': دستت درد نکنه.'),{trauma:f.trauma});
+  spawnFloat('به دوش',ITEM_COLORS.stone,f.x,f.y-26,16);
+  ring(f.x,f.y,ITEM_COLORS.stone,44);
+  hint('رزمنده را به سنگر ◇ برسان. اما کند می‌شوی.',4);
+  beep(300,0.14,'sine',0.04);
+}
+
+function shelterFighter(){
+  const f=mission.fighter;
+  const sh=mission.shelter;
+  if(!f||!sh||!mission.player.carryingFighter)return;
+  f.state='sheltered';
+  mission.player.carryingFighter=false;
+  mission.fighterSheltered=true;
+  mission.resistance=clamp(mission.resistance+15,0,100);
+  mission.time=Math.max(1,mission.time-8);
+  mission.faith=clamp(mission.faith+5,0,100);
+  sh.active=true;
+  spawnFloat('مقاومت +۱۵',ITEM_COLORS.stone,sh.x,sh.y-30,20);
+  burst(sh.x,sh.y,30,ITEM_COLORS.stone,{speed:140,life:1.0});
+  burst(sh.x,sh.y,15,'#7dffa0',{speed:100,life:0.9});
+  ring(sh.x,sh.y,ITEM_COLORS.stone,70);
+  ring(sh.x,sh.y,'#7dffa0',95);
+  pulseHud($('bar-resist'),ITEM_COLORS.stone);
+  screenFlash(0.22,'#7dffa0');
+  beep(196,0.16,'sine',0.055);beep(392,0.14,'triangle',0.035);beep(587,0.12,'sine',0.025);
+  toast(pick(RESIST_MESSAGES));
+  mission.engaged=true;
+  setTimeout(()=>Speech.say('سنگر رسید. حالا می‌تونم نفس بکشم.',{trauma:30}),500);
+  setTimeout(()=>Speech.say('مادرِ رزمنده، از پشت دیوار: فقط برش گردون. نلرز.',{trauma:35}),2200);
+  hint('مقاومت، راه رهایی است. اما زمان از دست رفته.',4);
+}
+function nearMessageRelay(){
+  if(!mission.shelter||mission.messageDelivered)return null;
+  return following().find(c=>c.message&&dist(c,mission.shelter)<52&&dist(mission.player,mission.shelter)<52)||null;
+}
+function deliverMessage(child){
+  child.state='stayed';
+  child.message=false;
+  mission.messageDelivered=true;
+  mission.engaged=true;
+  mission.resistance=clamp(mission.resistance+20,0,100);
+  mission.time=Math.max(1,mission.time-4);
+  spawnFloat('مقاومت +۲۰','#7dffa0',mission.shelter.x,mission.shelter.y-28,18);
+  ring(child.x,child.y,'#7dffa0',60);
+  pulseHud($('bar-resist'),'#7dffa0');
+  toast('پیام رسید. نور ماند.');
+  hint('سراج چند لحظه به کودکی که عقب ماند نگاه کرد. هیچ‌کس حرف نزد.',5);
+  Speech.say('نور: نامه را ببر. من همین‌جا می‌مانم.',{trauma:child.trauma});
+}
+function blockDrone(){
+  const d=mission.dronePoint;
+  if(!d){toast('نقطهٔ پهپاد این‌جا نیست.');return}
+  if(dist(mission.player,d)>48){return false}
+  if(d.blocked){toast('مسیر پهپاد بسته است.');return true}
+  if(mission.battery<20){toast('باتری برای بستن مسیر کم است.');return true}
+  d.blocked=true;
+  mission.battery=clamp(mission.battery-20,0,100);
+  mission.resistance=clamp(mission.resistance+10,0,100);
+  mission.engaged=true;
+  mission.droneTimer=999;
+  mission.droneDark=0;
+  spawnFloat('مقاومت +۱۰','#7dffa0',d.x,d.y-24,16);
+  ring(d.x,d.y,'#7dffa0',54);
+  pulseHud($('bar-resist'),'#7dffa0');
+  toast('مسیر پهپاد بسته شد. باتری −۲۰.');
+  beep(240,0.12,'square',0.04);
+  return true;
+}
+function passCheckpoint(){
+  const c=mission.checkpoint;
+  if(!c||c.passed)return;
+  if(dist(mission.player,c)>=34)return;
+  c.passed=true;
+  if(!mission.engaged){
+    mission.resistance=clamp(mission.resistance-5,0,100);
+    toast('از ایست بازرسی بی‌درگیری گذشتی. مقاومت −۵.');
+  } else toast('ایست را رد کردی. این‌بار درگیری پشت سرت بود.');
+}
+function supplyShelter(){
+  if(!nearShelter()||mission.player.carryingFighter)return false;
+  if(mission.med>0){
+    mission.med-=1;
+    mission.resistance=clamp(mission.resistance+8,0,100);
+    mission.engaged=true;
+    mission.shelter.active=true;
+    spawnFloat('دارو به سنگر','#4caf50',mission.shelter.x,mission.shelter.y-24,16);
+    toast('دارو به سنگر رفت. یک جعبه برای کودک نماند.');
+    pulseHud($('hud-med'),'#4caf50');
+    return true;
+  }
+  if((mission.ammo||0)>0){
+    mission.ammo-=1;
+    mission.resistance=clamp(mission.resistance+8,0,100);
+    mission.engaged=true;
+    mission.shelter.active=true;
+    spawnFloat('مهمات به سنگر','#6b8f71',mission.shelter.x,mission.shelter.y-24,16);
+    toast('مهمات به سنگر رسید.');
+    pulseHud($('hud-ammo'),'#6b8f71');
+    return true;
+  }
+  return false;
+}
+function updateOrganize(dt){
+  if(phaseIndex!==1||!hold.organize||!mission.organizeTarget)return;
+  const t=mission.organizeTarget;
+  let reached=0;
+  for(const c of waiting()){
+    if(c.injured)continue;
+    if(dist(c,mission.player)>170&&dist(c,t)>150)continue;
+    const d=dist(c,t);
+    if(d<22){reached++;continue}
+    const sp=78*dt;
+    moveBody(c,(t.x-c.x)/d*sp,(t.y-c.y)/d*sp,8);
+    c.walk+=dt*6;
+  }
+  if(reached<2||mission.organized)return;
+  const tx=Math.floor(t.x/TILE),ty=Math.floor(t.y/TILE);
+  for(let dy=-1;dy<=1;dy++){
+    for(let dx=-1;dx<=1;dx++){
+      const x=tx+dx,y=ty+dy;
+      if(x<=0||y<=0||x>=COLS-1||y>=ROWS-1)continue;
+      if(mission.grid[y][x]!==1)continue;
+      mission.grid[y][x]=0;
+      mission.organized=true;
+      mission.engaged=true;
+      mission.resistance=clamp(mission.resistance+10,0,100);
+      const cx=x*TILE+20,cy=y*TILE+20;
+      burst(cx,cy,18,'#8a8a8a',{speed:140,life:0.7});
+      spawnFloat('راه باز شد','#7dffa0',cx,cy-20,16);
+      toast('سنگ و صدا: آوار کنار رفت.');
+      return;
+    }
+  }
+}
+function splitGroup(){
+  if(!mission||mission.done||paused)return;
+  if(phaseIndex!==3){toast('هم‌زمانی فقط در شب آخر است.');return}
+  if(mission.split){toast('گروه قبلاً تقسیم شد.');return}
+  const fol=following();
+  if(fol.length<2){toast('حداقل دو همراه لازم است.');return}
+  mission.split=true;
+  mission.engaged=true;
+  fol.forEach((c,i)=>{if(i%2===1)c.squad='resist'});
+  toast('دو دسته: امداد با تو، مقاومت به سمت سنگر.');
+  hint('دستهٔ مقاومت خودش به سنگر می‌رود و همان‌جا می‌ماند.',4);
+}
+function updateResistSquad(dt){
+  if(!mission.split||!mission.shelter)return;
+  for(const c of mission.children){
+    if(c.squad!=='resist'||c.state!=='follow')continue;
+    const sh=mission.shelter;
+    const d=dist(c,sh);
+    if(d<26){
+      c.state='stayed';
+      c.squad=null;
+      mission.resistance=clamp(mission.resistance+8,0,100);
+      spawnFloat('سنگر','#7dffa0',c.x,c.y-18,14);
+      toast(c.name+' در سنگر ماند.');
+      continue;
+    }
+    const sp=(c.injured?48:72)*dt;
+    moveBody(c,(sh.x-c.x)/d*sp,(sh.y-c.y)/d*sp,8);
+    c.walk+=dt*6;
+  }
+}
+function openRadio(){
+  if(!mission||mission.radioDone||mission.done||Tutor.active())return;
+  mission.radioDone=true;
+  mission.radioOpen=true;
+  const p=PHASES[phaseIndex];
+  $('radio-who').textContent=(p.commander||'ام‌خالد')+' — بی‌سیم';
+  $('radio-text').textContent=p.radio||'پیشنهادی هست. می‌توانی رد کنی.';
+  $('radio').classList.add('show');
+}
+function closeRadio(accept){
+  if(!mission)return;
+  mission.radioOpen=false;
+  $('radio').classList.remove('show');
+  const p=PHASES[phaseIndex];
+  if(!accept){
+    mission.faith=clamp(mission.faith+2,0,100);
+    toast((p.commander||'ام‌خالد')+' ساکت شد. رد کردی.');
+    return;
+  }
+  mission.engaged=true;
+  if((mission.ammo||0)>0){mission.ammo-=1;mission.resistance=clamp(mission.resistance+6,0,100);toast('پیشنهاد را پذیرفتی. یک مهمات به سنگر رفت.')}
+  else if(mission.med>0){mission.med-=1;mission.resistance=clamp(mission.resistance+6,0,100);toast('پیشنهاد را پذیرفتی. یک دارو از کودکان کم شد.')}
+  else {mission.time=Math.max(1,mission.time-6);mission.resistance=clamp(mission.resistance+4,0,100);toast('چیزی در کوله نبود. زمان دادی.')}
+}
+function markOrganizeTarget(){
+  if(phaseIndex!==1||!mission)return;
+  mission.organizeTarget={x:mouse.x,y:mouse.y};
+}
+
+function abandonFighter(){
+  const f=mission.fighter;
+  if(!f||f.state==='sheltered')return;
+  if(f.state==='wait'||f.state==='carried'){
+    f.state='abandoned';
+    mission.player.carryingFighter=false;
+    mission.fighterAbandoned=true;
+    mission.resistance=clamp(mission.resistance-12,0,100);
+    toast('رزمنده رها شد. مقاومت کم شد.');
+    hint('رزمنده رها شد. یک سنگر خالی ماند.',3);
+  }
+}
+
+function collect(item){
+  const i=mission.pickups.indexOf(item);
+  if(i<0)return;
+  if(item.kind==='tree')return;
+  mission.pickups.splice(i,1);
+  const c=ITEM_COLORS[item.kind]||'#fff';
+  const px=item.x,py=item.y;
+  if(item.kind==='med'){
+    mission.med+=1;spawnFloat('+ دارو',c,px,py-24);burst(px,py,16,c,{speed:110});ring(px,py,c,50);pulseHud($('hud-med'),c);screenFlash(0.10,c);beep(440,0.08,'triangle',0.05);beep(660,0.06,'sine',0.03);
+  } else if(item.kind==='water'){
+    mission.water+=1;spawnFloat('+ آب',c,px,py-24);burst(px,py,16,c,{speed:110});ring(px,py,c,50);pulseHud($('hud-water'),c);screenFlash(0.10,c);beep(520,0.08,'sine',0.05);beep(780,0.06,'sine',0.025);
+  } else if(item.kind==='battery'){
+    mission.battery=clamp(mission.battery+28,0,100);spawnFloat('+ باتری',c,px,py-24);burst(px,py,18,c,{speed:130});ring(px,py,c,55);pulseHud($('bar-bat'),c);screenFlash(0.15,c);beep(380,0.1,'square',0.04);beep(760,0.09,'square',0.025);
+  } else if(item.kind==='ammo'){
+    mission.ammo=(mission.ammo||0)+1;spawnFloat('+ مهمات',c,px,py-24);burst(px,py,16,c,{speed:110});ring(px,py,c,50);pulseHud($('hud-ammo'),c);beep(200,0.1,'square',0.04);
+  } else if(item.kind==='stone'){
+    mission.stones+=1;mission.resistance=clamp(mission.resistance+4,0,100);
+    spawnFloat('+ سنگ',c,px,py-24);burst(px,py,16,c,{speed:110});ring(px,py,c,50);pulseHud($('hud-stone'),c);beep(180,0.12,'square',0.04);
+    if(Math.random()<0.4)setTimeout(()=>toast('سنگ، اولین سلاح مقاومت است.'),600);
+  } else if(item.kind==='relic'){
+    mission.relics+=1;campaign.relics+=1;mission.hope=clampHope(mission.hope+5);mission.faith=clamp(mission.faith+4,0,100);
+    spawnFloat('یادگار روستا',c,px,py-26,20);
+    burst(px,py,24,c,{speed:140,life:0.9});burst(px,py,10,'#7dffa0',{speed:90});
+    ring(px,py,c,70);ring(px,py,'#7dffa0',90);
+    pulseHud($('hud-relic'),c);screenFlash(0.22,'#ffe9b0');
+    beep(196,0.16,'sine',0.055);beep(392,0.14,'triangle',0.035);beep(587,0.12,'sine',0.025);
+    setTimeout(()=>toast(pick(RELIC_MESSAGES)),400);
+  } else if(item.kind==='key'){
+    mission.keys+=1;campaign.keysFound=(campaign.keysFound||0)+1;
+    mission.hope=clampHope(mission.hope+10);
+    mission.faith=clamp(mission.faith+12,0,100);
+    const keyMsg=KEY_MESSAGES[phaseIndex]||KEY_MESSAGES[0];
+    spawnFloat('🔑 کلید',c,px,py-30,24);
+    burst(px,py,40,c,{speed:180,life:1.2,size:3});
+    burst(px,py,20,'#fff8d0',{speed:120,life:1.0});
+    ring(px,py,c,90);ring(px,py,'#fff8d0',120);ring(px,py,'#7dffa0',150);
+    pulseHud($('hud-key'),c);
+    screenFlash(0.35,'#ffe9b0');
+    beep(880,0.12,'triangle',0.05);beep(1320,0.1,'sine',0.04);beep(1760,0.08,'sine',0.03);
+    setTimeout(()=>Speech.say(keyMsg,{trauma:10}),500);
+    hint('راهروی طلایی باز شد. کلید رمز را یافتی. ظهور، نزدیک‌تر شد.',5);
+    unlockKind(LOCK_KEY,'راهروی طلایی گشوده شد.','#f0d890');
+  }
+}
+
+function shootEvidence(dt){
+  const ev=mission.pickups.find(p=>p.kind==='evidence'&&dist(mission.player,p)<40);
+  if(!ev){mission.photo=0;return}
+  mission.photo+=dt;
+  if(mission.photo>=1.05){
+    mission.photo=0;
+    mission.pickups.splice(mission.pickups.indexOf(ev),1);
+    mission.evidence+=1;campaign.evidence+=1;mission.hope=clampHope(mission.hope+4);mission.faith=clamp(mission.faith+2,0,100);
+    spawnFloat('مدرک ثبت شد',ITEM_COLORS.evidence,ev.x,ev.y-26,20);
+    burst(ev.x,ev.y,20,ITEM_COLORS.evidence,{speed:120,life:0.8});
+    ring(ev.x,ev.y,ITEM_COLORS.evidence,60);
+    pulseHud($('hud-ev'),ITEM_COLORS.evidence);
+    screenFlash(0.25,'#ffffff');
+    beep(1200,0.04,'square',0.03);beep(900,0.06,'square',0.02);
+    if(phaseIndex===2&&mission.evidence>=1&&!mission.evOpened){
+      mission.evOpened=true;
+      unlockKind(LOCK_EV,'حیاط مدرسه با مدرک باز شد.','#7ec8e3');
+    }
+  }
+}
+
+function breakRubble(){
+  if(!mission||mission.done||paused)return;
+  const p=mission.player;
+  if(p.rubbleCd>0||p.stamina<26){toast('نفس تمام است.');return}
+  const ang=Math.atan2(mouse.y-p.y,mouse.x-p.x);
+  const tx=Math.floor((p.x+Math.cos(ang)*40)/TILE);
+  const ty=Math.floor((p.y+Math.sin(ang)*40)/TILE);
+  if(tx<=0||ty<=0||tx>=COLS-1||ty>=ROWS-1){toast('دیوار بیرونی را نمی‌شود برداشت.');return}
+  const cell=mission.grid[ty][tx];
+  if(cell===LOCK_KEY||cell===LOCK_EV){toast('این قفل با آوار باز نمی‌شود.');return}
+  if(cell!==1){toast('نورافکن را روی آوار بگیر.');return}
+  mission.grid[ty][tx]=0;
+  p.rubbleCd=6;p.stamina-=26;p.burst=0.35;mission.shake=0.3;
+  const cx=tx*TILE+20,cy=ty*TILE+20;
+  burst(cx,cy,22,'#8a6a48',{speed:150,life:0.9,size:3});
+  ring(cx,cy,'#c9a227',55);
+  spawnFloat('راه باز شد','#c9a227',cx,cy-24,16);
+  toast('آوار کنار رفت — یک مانع از مسیر ظهور.');
+  beep(90,0.18,'sawtooth',0.04);
+}
+
+async function comfortNear(){
+  if(!mission||mission.done||paused)return;
+  const p=mission.player;
+  if(p.comfortCd>0){toast('هنوز صدایم نرسیده.');return}
+  const near=mission.children.filter(c=>c.state!=='out'&&dist(p,c)<90);
+  if(!near.length){toast('کسی نزدیک نیست.');return}
+  near.forEach(c=>{c.trauma=Math.max(6,c.trauma-26);c.panic=0;c.behavior='follow'});
+  mission.hope=clampHope(mission.hope+5);
+  mission.faith=clamp(mission.faith+7,0,100);
+  p.comfortCd=8;
+  const target=near[0];
+  const line=await AIBridge.dialogue({name:target.name,trauma:target.trauma,injured:target.injured,panic:false,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'comfort',role:'child'});
+  Speech.say(line||'نترسید. با هم بیرون می‌رویم.',{trauma:target.trauma});
+  spawnFloat('آرام شد — ایمان +','#7dffa0',target.x,target.y-26,15);
+  ring(target.x,target.y,'#7dffa0',44);
+  beep(330,0.2,'sine',0.04);
+}
+
+function resistAction(){
+  if(!mission||mission.done||paused)return;
+  const p=mission.player;
+  if(mission.dronePoint&&dist(p,mission.dronePoint)<48){blockDrone();return}
+  if(p.carryingFighter&&nearShelter()){shelterFighter();return}
+  const f=nearestFighter();
+  if(f){pickUpFighter(f);return}
+  if(supplyShelter())return
+  if(nearShelter()&&mission.fighter&&mission.fighter.state==='sheltered'){
+    toast('سنگر امن است. مقاومت، راه رهایی.');
+    return;
+  }
+  if(mission.stones>0){
+    mission.stones-=1;
+    mission.resistance=clamp(mission.resistance+3,0,100);
+    spawnFloat('سنگ پرتاب شد','#8a8a8a',p.x,p.y-26,16);
+    burst(p.x,p.y,14,'#8a8a8a',{speed:150,life:0.6});
+    toast('سنگ، اولین سلاح مقاومت است.');
+    beep(180,0.1,'square',0.05);
+    return;
+  }
+  toast('نزدیک رزمنده یا سنگر شو، یا سنگ بردار.');
+}
+
+function extractNearExit(){
+  const ex=mission.exit;
+  if(phaseIndex===3&&mission.keys<1){
+    if(following().some(c=>dist(c,ex)<36&&dist(mission.player,ex)<80)){
+      if(!mission.keyExitHint){mission.keyExitHint=true;toast('شب آخر: بدون کلید، دروازه کسی را نمی‌پذیرد.')}
+    }
+    return;
+  }
+  for(const c of following()){
+    if(c.squad==='resist')continue;
+    if(dist(c,ex)<36&&dist(mission.player,ex)<80){
+      c.state='out';
+      mission.rescued+=1;campaign.rescued+=1;
+      if(mission.water>0&&c.trauma>40){mission.water-=1;c.trauma-=12}
+      mission.hope=clampHope(mission.hope+5);
+      AIBridge.dialogue({name:c.name,trauma:c.trauma,injured:false,panic:false,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'exit',role:'child'}).then(l=>{if(l)Speech.say(l,{trauma:c.trauma})});
+      spawnFloat(c.name+' رفت','#7dffa0',ex.x,ex.y-30,18);
+      burst(ex.x,ex.y,20,'#4caf50',{speed:130,life:0.9});
+      ring(ex.x,ex.y,'#4caf50',70);
+      pulseHud($('hud-out'),'#7dffa0');
+      beep(620,0.12,'triangle',0.045);beep(880,0.1,'sine',0.03);
+    }
+  }
+  const still=waiting().length+following().length;
+  const fighterOpen=mission.fighter&&mission.fighter.state!=='sheltered'&&mission.fighter.state!=='abandoned';
+  if(still===0&&extracted().length>0){
+    const atExit=dist(mission.player,mission.exit)<80;
+    if(fighterOpen){
+      if(atExit&&!mission.returnOffered){
+        mission.returnOffered=true;
+        hint('کودکان بیرون‌اند. برای رزمنده برگرد — یا از دروازه دور شو و دوباره بیا تا او را رها کنی.',6);
+        toast('بازگشت: سنگر هنوز کسی را نپذیرفته.');
+      }
+      if(atExit&&mission.leftExitAfterReturn){
+        abandonFighter();
+        finishMission(true);
+      }
+      return;
+    }
+    if(atExit||mission.returnOffered)finishMission(true);
+  }
+}
+
+function nearOlive(body,r){
+  r=r||56;
+  return mission.pickups.some(p=>p.kind==='tree'&&dist(body,p)<r);
+}
+function shelterTick(dt){
+  if(!mission)return;
+  for(const c of mission.children){
+    if(c.state==='out')continue;
+    if(nearOlive(c,58)){
+      c._underTree=true;
+      c.panic=Math.max(0,c.panic-dt*2.4);
+      c.trauma=Math.max(8,c.trauma-dt*5);
+      if(c.behavior==='freeze')c.behavior='follow';
+    } else c._underTree=false;
+  }
+}
+function updateFollowers(dt){
+  const chain=[mission.player].concat(following().filter(c=>c.squad!=='resist'));
+  for(let i=1;i<chain.length;i++){
+    const c=chain[i],lead=chain[i-1];
+    ChildBrain.update(c,dt);
+    if(c.panic>0){c.panic-=dt;if(c._underTree)c.panic=Math.max(0,c.panic-dt*1.6);continue}
+    if(c.trauma>68&&Math.random()<0.0018){
+      if(c._underTree)continue;
+      c.panic=2.2;
+      AIBridge.dialogue({name:c.name,trauma:c.trauma,injured:c.injured,panic:true,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'panic',role:'child'}).then(l=>{if(l)Speech.say(l,{trauma:c.trauma})});
+      mission.hope=clampHope(mission.hope-2);
+      continue;
+    }
+    if(c.behavior==='freeze'||c.behavior==='hide')continue;
+    const d=dist(c,lead);
+    const need=c.injured?26:22;
+    if(d>need){
+      const sp=(c.injured?(phaseIndex===1?58:95):150)*dt;
+      moveBody(c,(lead.x-c.x)/d*sp,(lead.y-c.y)/d*sp,8);
+      c.walk+=dt*8;
+    }
+  }
+}
+function inputVector(){
+  let x=hold.x,y=hold.y;
+  if(keys.KeyA||keys.ArrowLeft)x-=1;
+  if(keys.KeyD||keys.ArrowRight)x+=1;
+  if(keys.KeyW||keys.ArrowUp)y-=1;
+  if(keys.KeyS||keys.ArrowDown)y+=1;
+  const len=Math.hypot(x,y);if(len){x/=len;y/=len}
+  return {x,y};
+}
+
+function update(dt){
+  if(!mission||mission.done||state!=='play'||paused)return;
+  if(Tutor.active()||mission.radioOpen)return;
+  const p=mission.player;
+  const v=inputVector();
+  const sp=(keys.ShiftLeft||keys.ShiftRight||hold.sprint)&&p.stamina>3;
+  const carryPenalty=p.carryingFighter?0.62:1;
+  const inTunnel=tileAt(p.x,p.y)===4;
+  const speed=p.speed*(sp?1.52:1)*carryPenalty*(inTunnel?0.72:1);
+  p.stamina=clamp(p.stamina+(sp?-22:15)*dt,0,100);
+  moveBody(p,v.x*speed*dt,v.y*speed*dt);
+  if(v.x||v.y)p.walk+=dt*(sp?10:7);
+
+  if(!mission.doomedWarned){
+    const doomed=mission.children.find(c=>c.doomed&&c.state!=='out');
+    if(doomed&&dist(p,doomed)<58){
+      mission.doomedWarned=true;
+      Speech.say(doomed.name+' گفت: «'+DOOMED_NEAR_LINE+'»',{trauma:doomed.trauma});
+      hint('کودک ✦ : ماندن یا بردن، هر دو قیمت دارد.',5);
+    }
+  }
+  if(!mission.fighterHint&&mission.fighter&&mission.fighter.state==='wait'&&dist(p,mission.fighter)<70){
+    mission.fighterHint=true;
+    hint('رزمندهٔ زخمی ◆ — با E به دوش بگیر و به سنگر ◇ برسان.',5);
+  }
+  if(!mission.shelterHint&&nearShelter()&&!mission.fighterSheltered&&dist(p,mission.shelter)<70){
+    mission.shelterHint=true;
+    hint('این سنگر مقاومت است. رزمنده را با E اینجا پناه بده.',5);
+  }
+  if(p.carryingFighter&&mission.fighter&&mission.fighter.state==='carried'){
+    mission.fighter.x=p.x-10;mission.fighter.y=p.y-4;
+  }
+
+  const isTouch=matchMedia('(any-pointer:coarse)').matches;
+  if(isTouch&&(v.x||v.y)){
+    lastMoveDir={x:v.x,y:v.y};
+    mouse.x=p.x+v.x*120;
+    mouse.y=p.y+v.y*120;
+  }
+
+  p.rubbleCd=Math.max(0,p.rubbleCd-dt);
+  p.comfortCd=Math.max(0,p.comfortCd-dt);
+  p.burst=Math.max(0,p.burst-dt);
+
+  if(mission.flashlight){
+    mission.battery-=3.6*dt;
+    if(mission.battery<=0){mission.battery=0;mission.flashlight=false;toast('باتری تمام شد.')}
+  } else mission.battery=clamp(mission.battery+3.4*dt,0,100);
+
+  if(keys.KeyC||hold.cam)shootEvidence(dt);
+  else mission.photo=0;
+
+  mission.pickups.slice().forEach(item=>{
+    if(item.kind==='tree'||item.kind==='evidence')return;
+    if(item.kind==='key'){if(dist(p,item)<28)collect(item);return}
+    if(dist(p,item)<24)collect(item);
+  });
+
+  updateFollowers(dt);
+  updateResistSquad(dt);
+  updateOrganize(dt);
+  shelterTick(dt);
+  passCheckpoint();
+  if(mission.returnOffered&&dist(p,mission.exit)>120)mission.leftExitAfterReturn=true;
+  extractNearExit();
+  Director.tick();
+
+  mission.time-=dt;
+  mission.warning=Math.max(0,mission.warning-dt);
+  mission.shake=Math.max(0,mission.shake-dt);
+  if(mission.warning>0)mission.shake=Math.max(mission.shake,mission.warning*0.45);
+  mission.flash=Math.max(0,(mission.flash||0)-dt*2.4);
+  mission.moonlight=Math.max(0,(mission.moonlight||0)-dt);
+  mission.droneDark=Math.max(0,(mission.droneDark||0)-dt);
+
+  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').classList.remove('show')}
+  if(hintT>0){hintT-=dt;if(hintT<=0)$('hint').classList.remove('show')}
+
+  mission.particles=mission.particles.filter(q=>{q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=60*dt;q.vx*=0.98;q.vy*=0.98;return q.life>0});
+  mission.rings=mission.rings.filter(r=>{r.life-=dt;const k=1-r.life/r.maxLife;r.r=4+(r.max-4)*k;return r.life>0});
+  mission.floats=mission.floats.filter(f=>{f.life-=dt;f.y+=f.vy*dt;f.vy*=0.94;return f.life>0});
+  for(const d of mission.dust){
+    const gust=mission.warning>0?2.2:(mission.moonlight>0?0.55:1);
+    d.x+=d.vx*dt*gust;d.y+=d.vy*dt*gust;d.life-=dt;
+    if(d.life<=0||d.y<-10||d.x<-10||d.x>W+10){d.x=Math.random()*W;d.y=H+5;d.life=3+Math.random()*5;d.warn=mission.warning>0}
+  }
+
+  mission.droneTimer-=dt;
+  if(mission.droneTimer<=0&&!mission.droneSaid&&!(mission.dronePoint&&mission.dronePoint.blocked)){
+    mission.droneSaid=true;mission.warning=2.1;mission.shake=0.9;mission.droneDark=3.2;
+    mission.hope=clampHope(mission.hope-2);
+    toast('پهپاد است. چراغ را کم کن.');
+    Atmos.drone();
+    for(let i=0;i<28;i++)mission.dust.push({x:Math.random()*W,y:H*0.2+Math.random()*H*0.6,vx:(Math.random()-0.5)*40,vy:-8-Math.random()*18,r:0.8+Math.random()*2.2,a:0.18+Math.random()*0.22,life:1.2+Math.random()*1.6,warn:true});
+  }
+  if(!mission.crySaid&&waiting().length&&mission.time<mission.maxTime*0.7){
+    mission.crySaid=true;
+    toast('گریه '+waiting()[0].name+' از آن طرف دیوار می‌آید.');
+    hint('فلش طلایی سمت نزدیک‌ترین کودک است.',4);
+  }
+  if(!mission.keySaid&&mission.time<mission.maxTime*0.5&&mission.keys===0){
+    mission.keySaid=true;
+    toast('کلید رمز، جایی در این ویرانه پنهان است...');
+  }
+  ambientT-=dt;
+  if(ambientT<=0){ambientT=4.8;Atmos.rumble()}
+  lastIdleT-=dt;
+  if(lastIdleT<=0&&following().length){
+    lastIdleT=14+Math.random()*10;
+    const c=pick(following());
+    AIBridge.dialogue({name:c.name,trauma:c.trauma,injured:c.injured,panic:c.panic>0,year:PHASES[phaseIndex].year,phase:PHASES[phaseIndex].title,event:'idle',role:'child'}).then(l=>{if(l)Speech.say(l,{trauma:c.trauma})});
+  }
+  if(mission.time<=0){
+    if(mission.fighter&&mission.fighter.state!=='sheltered')abandonFighter();
+    finishMission(false);
+  }
+  mission.hope=clampHope(mission.hope);
+  syncHud();
+}
+
+function syncHud(){
+  if(!mission)return;
+  $('hud-follow').textContent=following().length;
+  $('hud-out').textContent=extracted().length;
+  $('hud-left').textContent=waiting().length;
+  $('hud-med').textContent=mission.med;
+  $('hud-water').textContent=mission.water;
+  $('hud-ev').textContent=mission.evidence;
+  $('hud-relic').textContent=mission.relics;
+  $('hud-stone').textContent=mission.stones;
+  $('hud-ammo').textContent=mission.ammo||0;
+  $('hud-key').textContent=mission.keys;
+  const orgBtn=$('btn-organize'); if(orgBtn) orgBtn.hidden=phaseIndex!==1;
+  const syncBtn=$('btn-sync'); if(syncBtn) syncBtn.hidden=phaseIndex!==3;
+  $('hud-time').textContent=Math.max(0,Math.ceil(mission.time));
+  $('bar-sta').style.width=clamp(mission.player.stamina,0,100)+'%';
+  $('bar-bat').style.width=clamp(mission.battery,0,100)+'%';
+  $('bar-hope').style.width=clampHope(mission.hope)+'%';
+  $('bar-faith').style.width=clamp(mission.faith,0,100)+'%';
+  $('bar-resist').style.width=clamp(mission.resistance,0,100)+'%';
+  $('bar-time').style.width=clamp(mission.time/mission.maxTime*100,0,100)+'%';
+
+  const left=waiting().length,fol=following().length;
+  const evNeed=Math.max(0,WITNESS_EV-(campaign.evidence||0));
+  const witnessBit=' · شاهد '+(campaign.evidence||0)+'/'+WITNESS_EV+(evNeed? ' (مانده '+evNeed+')':' آماده');
+  let rule='';
+  if(mission.keys<1)rule+=' · راهروی طلایی بسته است';
+  if(phaseIndex===1&&waiting().some(c=>c.injured))rule+=' · مجروح منتظر دارو';
+  if(phaseIndex===2&&!mission.evOpened)rule+=' · حیاط تا مدرک قفل است';
+  if(phaseIndex===3&&mission.keys<1)rule+=' · دروازه شب بی‌کلید';
+  if(!mission.fighterSheltered&&mission.fighter&&mission.fighter.state!=='sheltered')rule+=' · ◆ سنگر خالی';
+  const totalKids=mission.children.length;
+  const core=left?(left+' کودک تنهاست · '+fol+' همراه'):(fol?(fol+' همراه تا دروازه'):'همه از دروازه گذشتند');
+  const dual='امداد '+extracted().length+'/'+totalKids+' · مقاومت '+Math.round(mission.resistance);
+  $('obj').textContent=dual+' · '+core+witnessBit+rule;
+}
+
+/* ============================================================
+   رندر
+   ============================================================ */
+function drawTiles(){
+  const pal=look();
+  for(let y=0;y<ROWS;y++){
+    for(let x=0;x<COLS;x++){
+      const px=x*TILE,py=y*TILE;
+      const t=mission.grid[y][x];
+      if(t===LOCK_KEY||t===LOCK_EV){
+        const gold=t===LOCK_KEY;
+        ctx.fillStyle=gold?'#3a2f14':'#2a3238';
+        ctx.fillRect(px,py,TILE,TILE);
+        ctx.fillStyle=gold?'#c9a227':'#7ec8e3';
+        ctx.fillRect(px+4,py+4,TILE-8,TILE-8);
+        ctx.strokeStyle=gold?'#f0d890':'#c8eef8';ctx.lineWidth=2;
+        ctx.strokeRect(px+7,py+7,TILE-14,TILE-14);
+        ctx.fillStyle='#0c0c0c';
+        ctx.font='700 11px Vazirmatn,Tahoma';ctx.textAlign='center';
+        ctx.fillText(gold?'🔑':'📷',px+20,py+25);
+        continue;
+      }
+      if(t===4&&mission.tunnelView){
+        ctx.fillStyle='#3a2a18';
+        ctx.fillRect(px,py,TILE,TILE);
+        ctx.fillStyle='#6a5030';
+        ctx.fillRect(px+4,py+TILE-10,TILE-8,6);
+        ctx.fillStyle='#e7d3a1';
+        ctx.font='700 11px Vazirmatn,Tahoma';
+        ctx.textAlign='center';
+        ctx.fillText('تونل',px+20,py+18);
+        continue;
+      }
+      if(t===1||t===4){
+        const base=hashTile(x,y,1)>0.5?pal.wallA:pal.wallB;
+        ctx.fillStyle=base;ctx.fillRect(px,py,TILE,TILE);
+        ctx.fillStyle=pal.brick;
+        ctx.fillRect(px+2,py+4,16,8);ctx.fillRect(px+21,py+4,17,8);
+        ctx.fillRect(px+2,py+15,10,8);ctx.fillRect(px+15,py+15,23,8);
+        ctx.fillRect(px+2,py+26,20,8);ctx.fillRect(px+25,py+26,13,8);
+        if(hashTile(x,y,7)>0.6){
+          ctx.strokeStyle='rgba(0,0,0,0.4)';ctx.lineWidth=1;
+          const cx=px+10+hashTile(x,y,8)*20;
+          ctx.beginPath();ctx.moveTo(cx,py+4);ctx.lineTo(cx+3,py+16);ctx.lineTo(cx-2,py+26);ctx.stroke();
+        }
+        ctx.fillStyle='rgba(255,220,150,0.07)';ctx.fillRect(px,py,TILE,2);
+        ctx.fillStyle='rgba(0,0,0,0.3)';ctx.fillRect(px,py+TILE-3,TILE,3);
+      } else {
+        ctx.fillStyle=(x+y)%2?pal.floorA:pal.floorB;
+        ctx.fillRect(px,py,TILE,TILE);
+        ctx.fillStyle='rgba(120,90,60,0.07)';
+        ctx.beginPath();ctx.arc(px+20,py+20,10+hashTile(x,y,5)*10,0,Math.PI*2);ctx.fill();
+        for(let i=0;i<4;i++){
+          const h1=hashTile(x,y,20+i*3),h2=hashTile(x,y,21+i*3);
+          ctx.fillStyle=`rgba(90,70,50,${0.25+h1*0.3})`;
+          ctx.fillRect(px+h1*TILE,py+h2*TILE,1.5,1.5);
+        }
+      }
+    }
+  }
+}
+
+function drawExit(){
+  const e=mission.exit;
+  const t=performance.now()/1000;
+  const pulse=0.5+Math.sin(t*2)*0.5;
+  const faithBoost=mission.faith/100*1.5;
+  const g=ctx.createRadialGradient(e.x,e.y,4,e.x,e.y,46+faithBoost*20);
+  g.addColorStop(0,`rgba(76,175,80,${0.45+pulse*0.3+faithBoost*0.15})`);
+  g.addColorStop(0.5,'rgba(76,175,80,0.15)');
+  g.addColorStop(1,'rgba(76,175,80,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(e.x,e.y,46+faithBoost*20,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(120,220,140,'+(0.5+pulse*0.4)+')';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.arc(e.x,e.y,18+pulse*5,0,Math.PI*2);ctx.stroke();
+  const beam=ctx.createLinearGradient(e.x,e.y-80,e.x,e.y);
+  beam.addColorStop(0,'rgba(120,220,140,0)');
+  beam.addColorStop(1,`rgba(140,240,160,${0.12+pulse*0.1+faithBoost*0.1})`);
+  ctx.fillStyle=beam;
+  ctx.beginPath();ctx.moveTo(e.x-16,e.y-90);ctx.lineTo(e.x+16,e.y-90);ctx.lineTo(e.x+22,e.y);ctx.lineTo(e.x-22,e.y);ctx.fill();
+  ctx.strokeStyle='#9a9a9a';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(e.x,e.y-6);ctx.lineTo(e.x,e.y-50);ctx.stroke();
+  ctx.fillStyle='#c9a227';ctx.beginPath();ctx.arc(e.x,e.y-51,2.5,0,Math.PI*2);ctx.fill();
+  ctx.save();
+  ctx.translate(e.x,e.y-49);
+  const wave=Math.sin(t*2.6),wave2=Math.sin(t*2.6+0.6);
+  ctx.fillStyle='#1a6b3c';
+  ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(11,-2+wave,22,1+wave);ctx.lineTo(22,11+wave2);ctx.quadraticCurveTo(11,9+wave2,0,12);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#8b0000';
+  ctx.beginPath();ctx.moveTo(0,4);ctx.quadraticCurveTo(11,2+wave,22,5+wave);ctx.lineTo(22,7+wave2);ctx.quadraticCurveTo(11,5+wave2,0,6);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c9a227';
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(7,6);ctx.lineTo(0,12);ctx.closePath();ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#b8e0b8';ctx.font='700 11px Vazirmatn,Tahoma';ctx.textAlign='center';
+  ctx.fillText('دروازهٔ گشایش',e.x,e.y-58);
+}
+
+function drawFieldMarks(){
+  const t=performance.now()/1000;
+  const pulse=0.5+Math.sin(t*3)*0.5;
+  if(mission.dronePoint){
+    const d=mission.dronePoint;
+    ctx.strokeStyle=d.blocked?`rgba(125,255,160,${0.45+pulse*0.4})`:`rgba(180,60,60,${0.35+pulse*0.4})`;
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(d.x,d.y,16+pulse*3,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=d.blocked?'#7dffa0':'#e08080';
+    ctx.font='700 11px Vazirmatn,Tahoma';ctx.textAlign='center';
+    ctx.fillText(d.blocked?'مسیر بسته':'پهپاد · Q',d.x,d.y-22);
+  }
+  if(mission.checkpoint&&!mission.checkpoint.passed){
+    const c=mission.checkpoint;
+    ctx.strokeStyle=`rgba(201,162,39,${0.4+pulse*0.4})`;
+    ctx.strokeRect(c.x-14,c.y-10,28,20);
+    ctx.fillStyle='#e7d3a1';
+    ctx.font='700 10px Vazirmatn,Tahoma';ctx.textAlign='center';
+    ctx.fillText('ایست',c.x,c.y+4);
+  }
+  if(mission.organizeTarget&&hold.organize){
+    const o=mission.organizeTarget;
+    ctx.strokeStyle='#7dffa0';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(o.x,o.y,12,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o.x-16,o.y);ctx.lineTo(o.x+16,o.y);ctx.moveTo(o.x,o.y-16);ctx.lineTo(o.x,o.y+16);ctx.stroke();
+  }
+}
+function drawShelter(){
+  if(!mission.shelter)return;
+  const s=mission.shelter;
+  const t=performance.now()/1000;
+  const pulse=0.5+Math.sin(t*2.4)*0.5;
+  const active=s.active;
+  const g=ctx.createRadialGradient(s.x,s.y,4,s.x,s.y,44);
+  g.addColorStop(0,`rgba(45,122,74,${0.35+pulse*0.2})`);
+  g.addColorStop(1,'rgba(45,122,74,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,44,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=active?`rgba(125,255,160,${0.6+pulse*0.3})`:`rgba(180,180,180,${0.4+pulse*0.3})`;
+  ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.arc(s.x,s.y,18+pulse*4,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle=active?`rgba(125,255,160,${0.3+pulse*0.2})`:`rgba(150,150,150,${0.25+pulse*0.2})`;
+  ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.arc(s.x,s.y,28+pulse*5,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle=active?'#2d5a3a':'#3a3a3a';
+  ctx.beginPath();ctx.moveTo(s.x-14,s.y+8);ctx.lineTo(s.x-10,s.y-4);ctx.lineTo(s.x+10,s.y-4);ctx.lineTo(s.x+14,s.y+8);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1a1a1a';
+  ctx.fillRect(s.x-6,s.y-2,12,6);
+  ctx.fillStyle=active?'#7dffa0':'#c9a227';
+  ctx.font='700 14px Vazirmatn';ctx.textAlign='center';
+  ctx.fillText('◆',s.x,s.y-18);
+  ctx.fillStyle=active?'#c8e8d0':'#b8b8b8';
+  ctx.font='700 10px Vazirmatn,Tahoma';
+  ctx.fillText(active?'سنگر فعال':'سنگر مقاومت',s.x,s.y-30);
+}
+
+function drawFighter(f){
+  if(!f||f.state==='sheltered')return;
+  const t=performance.now()/1000;
+  const bob=Math.sin(t*2.4+f.x*0.05)*1.2;
+  const yb=f.y+bob*0.3;
+  const carried=f.state==='carried';
+  const abandoned=f.state==='abandoned';
+
+  ctx.fillStyle='rgba(0,0,0,0.4)';
+  ctx.beginPath();ctx.ellipse(f.x,f.y+12,10,3.5,0,0,Math.PI*2);ctx.fill();
+
+  if(!carried&&!abandoned){
+    const pulse=0.5+Math.sin(t*2.6)*0.5;
+    const g=ctx.createRadialGradient(f.x,yb,4,f.x,yb,42);
+    g.addColorStop(0,`rgba(45,122,74,${0.30+pulse*0.20})`);
+    g.addColorStop(0.55,`rgba(45,122,74,${0.10+pulse*0.10})`);
+    g.addColorStop(1,'rgba(45,122,74,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(f.x,yb,42,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=`rgba(125,255,160,${0.55+pulse*0.4})`;ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(f.x,yb,20+pulse*3,0,Math.PI*2);ctx.stroke();
+  } else if(abandoned){
+    ctx.globalAlpha=0.45;
+  }
+
+  ctx.strokeStyle='#2a2118';ctx.lineWidth=2.6;
+  ctx.beginPath();
+  ctx.moveTo(f.x-4,yb+8);ctx.lineTo(f.x-5,yb+15);
+  ctx.moveTo(f.x+4,yb+8);ctx.lineTo(f.x+5,yb+15);
+  ctx.stroke();
+  ctx.fillStyle='#2a3a25';ctx.fillRect(f.x-8,yb-2,16,11);
+  ctx.fillStyle='#0d1a0d';ctx.fillRect(f.x-8,yb+3,16,3);
+  ctx.fillStyle='#3a4a30';ctx.fillRect(f.x-8,yb-6,16,6);
+  ctx.fillStyle='#c9a227';ctx.fillRect(f.x-8,yb+2,16,2);
+  ctx.fillStyle='#d4b48c';ctx.beginPath();ctx.arc(f.x,yb-12,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#14532d';ctx.beginPath();ctx.arc(f.x,yb-15,6.4,Math.PI,0);ctx.fill();
+  ctx.fillStyle='#0d3a1f';ctx.fillRect(f.x-6.5,yb-15,13,2.4);
+  ctx.fillStyle='#1a1a1a';
+  ctx.beginPath();ctx.arc(f.x-1.8,yb-12,1,0,Math.PI*2);ctx.arc(f.x+1.8,yb-12,1,0,Math.PI*2);ctx.fill();
+  if(!carried){
+    ctx.fillStyle='#ff4444';
+    ctx.fillRect(f.x-1,yb-4,2,7);
+    ctx.fillRect(f.x-3.5,yb-1,7,2);
+  }
+  ctx.globalAlpha=1;
+
+  ctx.font='700 11px Vazirmatn,Tahoma';ctx.textAlign='center';
+  ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,0.88)';
+  ctx.strokeText(f.name+' ◆',f.x,yb-30);
+  ctx.fillStyle=abandoned?'#c08080':'#7dffa0';
+  ctx.fillText(f.name+(carried?' · به دوش':' ◆'),f.x,yb-30);
+}
+
+function drawItemSprite(kind,x,y,t){
+  ctx.save();ctx.translate(x,y);
+  const pulse=0.5+Math.sin(t*3+x*0.07)*0.5;
+  const col=ITEM_COLORS[kind]||'#fff';
+  const grd=ctx.createRadialGradient(0,0,2,0,0,22);
+  grd.addColorStop(0,col+'cc');grd.addColorStop(0.5,col+'55');grd.addColorStop(1,col+'00');
+  ctx.fillStyle=grd;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=col;ctx.globalAlpha=0.35+pulse*0.35;ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(0,0,12+pulse*3,0,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=1;
+  if(kind==='med'){
+    ctx.fillStyle='#1a6b3c';ctx.fillRect(-8,-7,16,14);
+    ctx.fillStyle='#0d3a1f';ctx.fillRect(-8,-7,16,3);
+    ctx.fillStyle='#fff';ctx.fillRect(-1.8,-5,3.6,10);ctx.fillRect(-6,-1.5,12,3.6);
+  } else if(kind==='water'){
+    ctx.fillStyle='rgba(0,0,0,0.35)';ctx.beginPath();ctx.ellipse(0,9,6,2,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#5b9bd5';ctx.fillRect(-5,-7,10,16);
+    ctx.fillStyle='#2a5a80';ctx.fillRect(-2.5,-10,5,3.5);
+    ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fillRect(-3.5,-5,1.8,12);
+  } else if(kind==='battery'){
+    ctx.fillStyle='#c9a227';ctx.fillRect(-7,-6,14,13);
+    ctx.fillStyle='#8a6d15';ctx.fillRect(-3,-8,6,2.5);
+    ctx.fillStyle='#1a1408';ctx.font='bold 10px Vazirmatn';ctx.textAlign='center';ctx.fillText('+',0,3.5);
+  } else if(kind==='evidence'){
+    ctx.fillStyle='#2a2a2a';ctx.fillRect(-9,-5,18,12);
+    ctx.fillStyle='#141414';ctx.fillRect(-4,-8,8,4);
+    ctx.fillStyle='#7ec8e3';ctx.beginPath();ctx.arc(0,0.5,4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(0,0.5,2,0,Math.PI*2);ctx.fill();
+  } else if(kind==='relic'){
+    ctx.strokeStyle='#3d2a14';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-9,6);ctx.quadraticCurveTo(0,0,9,-6);ctx.stroke();
+    const leafPos=[[-7,4,-0.6],[-4,1.5,-0.3],[-1,-0.5,-0.1],[2,-2,0.2],[5,-4,0.4],[7,-5.5,0.6]];
+    for(const [lx,ly,rot] of leafPos){
+      ctx.save();ctx.translate(lx,ly-2.5);ctx.rotate(rot);
+      ctx.fillStyle='#1a6b3c';ctx.beginPath();ctx.ellipse(0,0,3.2,1.8,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+  } else if(kind==='ammo'){
+    ctx.fillStyle='#3d4a32';ctx.fillRect(-8,-6,16,12);
+    ctx.strokeStyle='#c9a227';ctx.lineWidth=1.2;ctx.strokeRect(-8,-6,16,12);
+    ctx.fillStyle='#d7c9a3';ctx.fillRect(-2,-4,4,8);
+  } else if(kind==='stone'){
+    ctx.fillStyle='#5a5a5a';
+    ctx.beginPath();
+    ctx.moveTo(-7,2);ctx.lineTo(-4,-5);ctx.lineTo(3,-6);ctx.lineTo(8,-1);ctx.lineTo(6,5);ctx.lineTo(-3,6);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#7a7a7a';
+    ctx.beginPath();ctx.moveTo(-4,-3);ctx.lineTo(2,-4);ctx.lineTo(5,-1);ctx.lineTo(0,1);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#3a3a3a';
+    ctx.fillRect(-2,3,3,1.5);
+  } else if(kind==='key'){
+    const glow=0.7+Math.sin(t*4)*0.3;
+    ctx.strokeStyle='#f0d890';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(-3,-3,4,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#f0d890';ctx.beginPath();ctx.arc(-3,-3,1.5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#f0d890';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(7,7);ctx.lineTo(9,5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(5,5);ctx.lineTo(6,4);ctx.stroke();
+    ctx.fillStyle=`rgba(255,248,208,${glow*0.4})`;
+    ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawOliveTree(item){
+  const t=performance.now()/1000;
+  const shelter=mission.children.some(c=>c.state!=='out'&&dist(c,item)<58)||dist(mission.player,item)<58;
+  if(shelter){
+    const pulse=0.45+Math.sin(t*2.2)*0.25;
+    const g=ctx.createRadialGradient(item.x,item.y,6,item.x,item.y,48);
+    g.addColorStop(0,`rgba(120,200,130,${0.18+pulse*0.12})`);
+    g.addColorStop(1,'rgba(120,200,130,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(item.x,item.y,48,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle='rgba(0,0,0,0.4)';ctx.beginPath();ctx.ellipse(item.x,item.y+14,14,4,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#3d2a14';
+  ctx.beginPath();ctx.moveTo(item.x-3,item.y+14);ctx.lineTo(item.x-2,item.y+2);ctx.lineTo(item.x+2,item.y+2);ctx.lineTo(item.x+3,item.y+14);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#3d2a14';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(item.x,item.y+2);ctx.lineTo(item.x-8,item.y-6);ctx.moveTo(item.x,item.y+3);ctx.lineTo(item.x+8,item.y-4);ctx.stroke();
+  const foliage=[[-10,-9,11],[-3,-13,13],[7,-10,12],[-6,-2,9],[5,-2,10],[0,-8,12]];
+  for(const [fx,fy,fr] of foliage){ctx.fillStyle='#14532d';ctx.beginPath();ctx.arc(item.x+fx,item.y+fy,fr,0,Math.PI*2);ctx.fill()}
+  const top=[[-8,-11,7],[-1,-15,8],[6,-12,7],[2,-9,6]];
+  for(const [fx,fy,fr] of top){ctx.fillStyle='#1a6b3c';ctx.beginPath();ctx.arc(item.x+fx,item.y+fy,fr,0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='rgba(140,220,140,0.18)';ctx.beginPath();ctx.arc(item.x-4,item.y-13,6,0,Math.PI*2);ctx.fill();
+}
+
+function drawPickups(){
+  const t=performance.now()/1000;
+  const p=mission.player;
+  for(const item of mission.pickups){
+    if(item.kind==='tree'){drawOliveTree(item);continue}
+    if(item.kind==='evidence'){
+      drawItemSprite('evidence',item.x,item.y,t);
+      if(dist(p,item)<40){
+        const rr=10+mission.photo*14;
+        ctx.strokeStyle='rgba(255,255,255,'+(0.6+Math.sin(t*8)*0.3)+')';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(item.x,item.y,rr,0,Math.PI*2);ctx.stroke();
+      }
+      continue;
+    }
+    if(item.kind==='key'){
+      drawItemSprite('key',item.x,item.y,t);
+      const kp=0.5+Math.sin(t*3)*0.5;
+      ctx.strokeStyle=`rgba(240,216,144,${0.4+kp*0.4})`;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(item.x,item.y,20+kp*8,0,Math.PI*2);ctx.stroke();
+      continue;
+    }
+    if(item.kind==='stone'){
+      drawItemSprite('stone',item.x,item.y,t);
+      continue;
+    }
+    drawItemSprite(item.kind,item.x,item.y,t);
+  }
+}
+
+function drawChild(c){
+  if(c.state==='out')return;
+  const t=performance.now()/1000;
+  const bob=Math.sin(t*2.2+c.x*0.05)*1.4;
+  const isFollow=c.state==='follow';
+  const isDoomed=c.doomed;
+  const isMessage=c.message;
+  const yb=c.y+bob*0.35;
+
+  ctx.fillStyle='rgba(0,0,0,0.4)';
+  ctx.beginPath();ctx.ellipse(c.x,c.y+12,9,3.2,0,0,Math.PI*2);ctx.fill();
+
+  if(isDoomed||isMessage){
+    const pulse=0.5+Math.sin(t*2.4)*0.5;
+    const col=isDoomed?'rgba(196,110,220,':'rgba(125,255,160,';
+    const hg=ctx.createRadialGradient(c.x,yb,4,c.x,yb,44);
+    hg.addColorStop(0,col+(0.28+pulse*0.22)+')');
+    hg.addColorStop(1,col+'0)');
+    ctx.fillStyle=hg;ctx.beginPath();ctx.arc(c.x,yb,44,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=(isDoomed?'rgba(230,180,255,':'rgba(180,255,190,')+(0.55+pulse*0.4)+')';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(c.x,yb,20+pulse*3,0,Math.PI*2);ctx.stroke();
+  }
+
+  const walk=c.walk||t*4;
+  ctx.strokeStyle='#2a2118';ctx.lineWidth=2.4;
+  ctx.beginPath();
+  ctx.moveTo(c.x-3,yb+6);ctx.lineTo(c.x-3+Math.sin(walk)*3,yb+13);
+  ctx.moveTo(c.x+3,yb+6);ctx.lineTo(c.x+3-Math.sin(walk)*3,yb+13);
+  ctx.stroke();
+
+  const shirt=isFollow?'#2f6a45':(c.injured?'#6b3a3a':'#4e4236');
+  ctx.fillStyle=shirt;ctx.fillRect(c.x-7,yb-2,14,11);
+  ctx.fillStyle=isDoomed?'#6b3a78':(isMessage?'#1a6b3c':'#1a6b3c');
+  ctx.fillRect(c.x-7,yb+2,14,3);
+
+  const skin=c.panic>0?'#d09050':(c.injured?'#c45c5c':'#e8c48a');
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(c.x,yb-8,6.2,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#2a2118';ctx.beginPath();ctx.arc(c.x,yb-11,6.4,Math.PI,0);ctx.fill();
+  ctx.fillStyle=isDoomed?'#c9a227':(isMessage?'#7dffa0':'#c8c2b0');
+  ctx.fillRect(c.x-6.5,yb-11,13,2.2);
+  ctx.fillStyle='#1a1a1a';
+  ctx.beginPath();ctx.arc(c.x-2.1,yb-8.2,1.15,0,Math.PI*2);ctx.arc(c.x+2.1,yb-8.2,1.15,0,Math.PI*2);ctx.fill();
+
+  if(c._underTree){
+    ctx.strokeStyle='rgba(125,255,160,0.7)';ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.arc(c.x,yb,14,0,Math.PI*2);ctx.stroke();
+  }
+  if(c.injured){
+    ctx.fillStyle='#ff4444';ctx.fillRect(c.x-1,yb-26,2,7);ctx.fillRect(c.x-3.5,yb-23,7,2);
+  }
+  if(isFollow){
+    ctx.strokeStyle=isDoomed?'#d4b0e8':'#c9a227';ctx.lineWidth=1.7;
+    ctx.beginPath();ctx.arc(c.x,yb,13,0,Math.PI*2);ctx.stroke();
+  }
+  if(isDoomed){
+    ctx.fillStyle=`rgba(230,190,255,${0.7+Math.sin(t*3)*0.3})`;
+    ctx.font='700 18px Vazirmatn';ctx.textAlign='center';
+    ctx.fillText('✦',c.x,yb-28);
+  }
+  if(isMessage){
+    ctx.fillStyle=`rgba(125,255,160,${0.7+Math.sin(t*3)*0.3})`;
+    ctx.font='700 18px Vazirmatn';ctx.textAlign='center';
+    ctx.fillText('✉',c.x,yb-28);
+  }
+  if(c.behavior==='hide'){
+    ctx.fillStyle='#7ec8e3';ctx.font='700 12px Vazirmatn';ctx.textAlign='center';
+    ctx.fillText('...',c.x,yb-22);
+  }
+  if(c.behavior==='freeze'){
+    ctx.fillStyle='#ff5a5a';ctx.font='700 12px Vazirmatn';ctx.textAlign='center';
+    ctx.fillText('!',c.x,yb-22);
+  }
+
+  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(c.x-9,c.y+14,18,3);
+  ctx.fillStyle=isDoomed?'#c090e0':'#8b0000';
+  ctx.fillRect(c.x-9,c.y+14,18*(c.trauma/100),3);
+
+  const showName=isDoomed||isMessage||isFollow||dist(mission.player,c)<96;
+  if(showName){
+    let label=c.name+(isFollow?' · همراه':'');
+    if(isDoomed)label+=' · ✦ رمز';
+    if(isMessage)label+=' · ✉ پیام‌بر';
+    if(c._underTree)label+=' · پناه';
+    ctx.font=(isDoomed||isMessage?'700 13px':'600 12px')+' Vazirmatn,Tahoma';
+    ctx.textAlign='center';
+    ctx.lineWidth=3.5;ctx.strokeStyle='rgba(0,0,0,0.88)';
+    ctx.strokeText(label,c.x,yb-(isDoomed||isMessage?42:24));
+    ctx.fillStyle=isDoomed?'#f3e2ff':(isMessage?'#c8ffd0':'#f6f1e6');
+    ctx.fillText(label,c.x,yb-(isDoomed||isMessage?42:24));
+  }
+}
+
+function drawHero(){
+  const p=mission.player;
+  const ang=Math.atan2(mouse.y-p.y,mouse.x-p.x);
+  const flip=Math.cos(ang)<0?-1:1;
+  ctx.save();
+  ctx.translate(p.x,p.y+Math.sin(p.walk)*2);
+  if(p.burst>0){ctx.fillStyle=`rgba(201,162,39,${p.burst})`;ctx.beginPath();ctx.arc(0,4,22,0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='rgba(0,0,0,0.35)';
+  ctx.beginPath();ctx.ellipse(0,12,10,4,0,0,Math.PI*2);ctx.fill();
+  const sw=Math.sin(p.walk)*5;
+  ctx.strokeStyle='#2a2118';ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(-4,8);ctx.lineTo(-4+sw,14);
+  ctx.moveTo(4,8);ctx.lineTo(4-sw,14);
+  ctx.stroke();
+  ctx.fillStyle='#14532d';ctx.fillRect(-8,-4,16,13);
+  ctx.fillStyle='#c9a227';ctx.fillRect(-8,2,16,2);
+  if(phaseIndex>=2){ctx.fillStyle='#8b0000';ctx.fillRect(6,-3,3,7)}
+  ctx.fillStyle='#3d2a1c';ctx.fillRect(6*flip,0,7*flip,6);
+  ctx.fillStyle='#d4b48c';ctx.beginPath();ctx.arc(0,-10,6.2,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#111';ctx.fillRect(-6,-16,12,7);
+  ctx.fillStyle='#e8e4d8';
+  for(let i=-5;i<6;i+=3)ctx.fillRect(i,-15,1.4,5);
+  ctx.fillStyle='#1a1a1a';
+  ctx.beginPath();ctx.arc(-2.1,-10,1.1,0,Math.PI*2);ctx.arc(2.1,-10,1.1,0,Math.PI*2);ctx.fill();
+  ctx.save();
+  ctx.rotate(ang);
+  ctx.fillStyle='#c9a227';ctx.fillRect(8,-2,16,4);
+  ctx.fillStyle=mission.flashlight?'#fff3c4':'#666';
+  ctx.beginPath();ctx.arc(26,0,3.2,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  if(p.carryingFighter){
+    ctx.fillStyle='#7dffa0';
+    ctx.font='700 14px Vazirmatn';ctx.textAlign='center';
+    ctx.fillText('◆',0,-28);
+  }
+  ctx.fillStyle='#c9a227';ctx.font='700 10px Vazirmatn,Tahoma';ctx.textAlign='center';
+  ctx.fillText('سراج',0,-22);
+  ctx.restore();
+}
+
+function drawCompass(){
+  const p=mission.player;
+  let target=waiting().slice().sort((a,b)=>dist(p,a)-dist(p,b))[0];
+  if(!target&&mission.keys===0){
+    const k=mission.pickups.find(pk=>pk.kind==='key');
+    if(k)target=k;
+  }
+  if(!target&&mission.fighter&&mission.fighter.state==='wait')target=mission.fighter;
+  if(!target&&mission.shelter&&!mission.fighterSheltered)target=mission.shelter;
+  if(!target&&following().length)target=mission.exit;
+  if(!target)return;
+  const ang=Math.atan2(target.y-p.y,target.x-p.x);
+  ctx.save();
+  ctx.translate(p.x+Math.cos(ang)*28,p.y+Math.sin(ang)*28);
+  ctx.rotate(ang);
+  ctx.fillStyle='rgba(201,162,39,0.85)';
+  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-5);ctx.lineTo(-6,5);ctx.fill();
+  ctx.restore();
+}
+
+function drawParticles(){
+  for(const q of mission.particles){
+    ctx.globalAlpha=clamp(q.life*2,0,1);
+    ctx.fillStyle=q.color;
+    ctx.fillRect(q.x,q.y,q.size,q.size);
+  }
+  ctx.globalAlpha=1;
+  for(const r of mission.rings){
+    const a=clamp(r.life/r.maxLife,0,1);
+    ctx.strokeStyle=r.color;
+    ctx.globalAlpha=a*0.85;ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  for(const f of mission.floats){
+    const a=clamp(f.life/f.max*1.4,0,1);
+    ctx.globalAlpha=a;
+    ctx.font='700 '+f.size+'px Vazirmatn,Tahoma';
+    ctx.textAlign='center';
+    ctx.strokeStyle='rgba(0,0,0,0.7)';ctx.lineWidth=3;
+    ctx.strokeText(f.text,f.x,f.y);
+    ctx.fillStyle=f.color;
+    ctx.fillText(f.text,f.x,f.y);
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawLight(){
+  ltx.clearRect(0,0,W,H);
+  ltx.fillStyle=`rgba(${look().dark},${clamp(mission.darkness+(mission.droneDark||0)*0.12-(mission.moonlight>0?0.16:0),0.42,0.98)})`;
+  ltx.fillRect(0,0,W,H);
+  const p=mission.player;
+  const ang=Math.atan2(mouse.y-p.y,mouse.x-p.x);
+  ltx.globalCompositeOperation='destination-out';
+  const faithT=clamp(mission.faith,0,100)/100;
+  const bodyR=42+faithT*32;
+  const body=ltx.createRadialGradient(p.x,p.y,4,p.x,p.y,bodyR);
+  body.addColorStop(0,'rgba(0,0,0,0.85)');
+  body.addColorStop(1,'rgba(0,0,0,0)');
+  ltx.fillStyle=body;
+  ltx.beginPath();ltx.arc(p.x,p.y,bodyR,0,Math.PI*2);ltx.fill();
+  if(mission.flashlight&&mission.battery>0){
+    const reach=160+mission.battery*0.55+phaseIndex*6+faithT*110;
+    const half=0.36+faithT*0.28;
+    const cone=ltx.createRadialGradient(p.x,p.y,10,p.x,p.y,reach);
+    cone.addColorStop(0,'rgba(0,0,0,0.95)');
+    cone.addColorStop(0.5,'rgba(0,0,0,0.55)');
+    cone.addColorStop(1,'rgba(0,0,0,0)');
+    ltx.fillStyle=cone;
+    ltx.beginPath();
+    ltx.moveTo(p.x,p.y);
+    ltx.arc(p.x,p.y,reach,ang-half,ang+half);
+    ltx.closePath();
+    ltx.fill();
+  }
+  if(mission.moonlight>0){
+    const k=clamp(mission.moonlight/8,0,1);
+    const moon=ltx.createRadialGradient(W*0.52,-10,8,W*0.52,70,300);
+    moon.addColorStop(0,`rgba(0,0,0,${0.58*k})`);
+    moon.addColorStop(1,'rgba(0,0,0,0)');
+    ltx.fillStyle=moon;
+    ltx.beginPath();ltx.arc(W*0.52,40,300,0,Math.PI*2);ltx.fill();
+  }
+  for(const c of following()){
+    const g=ltx.createRadialGradient(c.x,c.y,2,c.x,c.y,26);
+    g.addColorStop(0,'rgba(0,0,0,0.5)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    ltx.fillStyle=g;
+    ltx.beginPath();ltx.arc(c.x,c.y,26,0,Math.PI*2);ltx.fill();
+  }
+  if(mission.shelter&&mission.shelter.active){
+    const g=ltx.createRadialGradient(mission.shelter.x,mission.shelter.y,4,mission.shelter.x,mission.shelter.y,50);
+    g.addColorStop(0,'rgba(0,0,0,0.4)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    ltx.fillStyle=g;
+    ltx.beginPath();ltx.arc(mission.shelter.x,mission.shelter.y,50,0,Math.PI*2);ltx.fill();
+  }
+  const kItem=mission.pickups.find(pk=>pk.kind==='key');
+  if(kItem){
+    const kg=ltx.createRadialGradient(kItem.x,kItem.y,4,kItem.x,kItem.y,60);
+    kg.addColorStop(0,'rgba(0,0,0,0.4)');
+    kg.addColorStop(1,'rgba(0,0,0,0)');
+    ltx.fillStyle=kg;
+    ltx.beginPath();ltx.arc(kItem.x,kItem.y,60,0,Math.PI*2);ltx.fill();
+  }
+  ltx.globalCompositeOperation='source-over';
+  if(mission.warning>0){ltx.fillStyle=`rgba(139,0,0,${0.16*mission.warning})`;ltx.fillRect(0,0,W,H)}
+  if(mission.moonlight>0){ltx.fillStyle=`rgba(210,222,255,${0.07*clamp(mission.moonlight/8,0,1)})`;ltx.fillRect(0,0,W,H)}
+  ctx.drawImage(light,0,0);
+}
+
+function drawDust(){
+  for(const d of mission.dust){
+    ctx.globalAlpha=d.a*clamp(d.life/2,0,1);
+    ctx.fillStyle=d.warn?'#c9a090':(mission.moonlight>0?'#d8dce8':look().dust);
+    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawMinimap(){
+  const m=mini.getContext('2d');
+  const sx=mini.width/W,sy=mini.height/H;
+  m.fillStyle='rgba(0,0,0,0.55)';
+  m.fillRect(0,0,mini.width,mini.height);
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+    const cell=mission.grid[y][x];
+    const tunnelOpen=cell===4&&mission.tunnelView;
+    m.fillStyle=cell===LOCK_KEY?'#c9a227':(cell===LOCK_EV?'#7ec8e3':(tunnelOpen?'#8a6a48':(cell?look().miniW:look().miniF)));
+    m.fillRect(x*TILE*sx,y*TILE*sy,TILE*sx+0.5,TILE*sy+0.5);
+  }
+  if(mission.dronePoint){
+    m.fillStyle=mission.dronePoint.blocked?'#7dffa0':'#e08080';
+    m.fillRect(mission.dronePoint.x*sx-2,mission.dronePoint.y*sy-2,4,4);
+  }
+  if(mission.checkpoint&&!mission.checkpoint.passed){
+    m.fillStyle='#c9a227';
+    m.fillRect(mission.checkpoint.x*sx-2,mission.checkpoint.y*sy-2,4,4);
+  }
+  const faithT=clamp(mission.faith,0,100)/100;
+  const pulse=0.55+Math.sin(performance.now()/260)*0.45;
+  const gs=3.2+faithT*7+pulse*2.2;
+  m.fillStyle=`rgba(120,220,140,${0.35+faithT*0.45})`;
+  m.beginPath();m.arc(mission.exit.x*sx,mission.exit.y*sy,gs+3,0,Math.PI*2);m.fill();
+  m.fillStyle='#4caf50';
+  m.beginPath();m.arc(mission.exit.x*sx,mission.exit.y*sy,Math.max(2.5,gs*0.55),0,Math.PI*2);m.fill();
+  m.strokeStyle='#d8ffd8';m.lineWidth=1+faithT;
+  m.beginPath();m.arc(mission.exit.x*sx,mission.exit.y*sy,gs,0,Math.PI*2);m.stroke();
+
+  if(mission.shelter){
+    const active=mission.shelter.active;
+    m.fillStyle=active?'#7dffa0':'#8a8a8a';
+    m.beginPath();m.arc(mission.shelter.x*sx,mission.shelter.y*sy,3.6,0,Math.PI*2);m.fill();
+    m.strokeStyle=active?'#d0ffd8':'#c0c0c0';m.lineWidth=1.2;
+    m.beginPath();m.arc(mission.shelter.x*sx,mission.shelter.y*sy,5,0,Math.PI*2);m.stroke();
+  }
+  if(mission.fighter&&mission.fighter.state!=='sheltered'&&mission.fighter.state!=='abandoned'){
+    m.fillStyle='#7dffa0';
+    m.fillRect(mission.fighter.x*sx-2,mission.fighter.y*sy-2,4,4);
+    m.strokeStyle='#d0ffd8';m.lineWidth=1;
+    m.strokeRect(mission.fighter.x*sx-2.5,mission.fighter.y*sy-2.5,5,5);
+  }
+
+  for(const item of mission.pickups){
+    if(item.kind==='key'){
+      m.fillStyle='#f0d890';
+      m.beginPath();m.arc(item.x*sx,item.y*sy,3.4,0,Math.PI*2);m.fill();
+      m.strokeStyle='#fff8d0';m.lineWidth=1;
+      m.beginPath();m.arc(item.x*sx,item.y*sy,4.2,0,Math.PI*2);m.stroke();
+    }
+  }
+  let nearWait=null,nearD=1e9;
+  for(const c of waiting()){
+    const dd=dist(mission.player,c);
+    if(dd<nearD){nearD=dd;nearWait=c}
+  }
+  for(const c of mission.children){
+    if(c.state==='out')continue;
+    if(c===nearWait){
+      m.fillStyle='#ffffff';
+      m.beginPath();m.arc(c.x*sx,c.y*sy,4.2,0,Math.PI*2);m.fill();
+      m.strokeStyle='#ffffff';m.lineWidth=1.4;
+      m.beginPath();m.arc(c.x*sx,c.y*sy,5.4,0,Math.PI*2);m.stroke();
+      continue;
+    }
+    m.fillStyle=c.doomed?'#a06ad4':(c.message?'#7dffa0':(c.state==='follow'?'#c9a227':(c.injured?'#ff5555':'#e8c48a')));
+    m.fillRect(c.x*sx-1.5,c.y*sy-1.5,3,3);
+  }
+  m.fillStyle='#7dffa0';
+  m.fillRect(mission.player.x*sx-2,mission.player.y*sy-2,4,4);
+  ctx.drawImage(mini,10,10);
+  ctx.strokeStyle='#c9a227';ctx.lineWidth=1;
+  ctx.strokeRect(10,10,mini.width,mini.height);
+
+  if(mission.tunnelView){
+    ctx.fillStyle='rgba(201,162,39,0.85)';
+    ctx.font='700 9px Vazirmatn';
+    ctx.textAlign='left';
+    ctx.fillText('تونل ◆',12,mini.height+22);
+  }
+}
+
+function render(){
+  if(!mission)return;
+  ctx.save();
+  if(mission.shake>0)ctx.translate((Math.random()-0.5)*8,(Math.random()-0.5)*8);
+  drawTiles();
+  drawExit();
+  drawFieldMarks();
+  drawShelter();
+  drawPickups();
+  if(mission.fighter)drawFighter(mission.fighter);
+  mission.children.forEach(drawChild);
+  drawHero();
+  drawCompass();
+  drawDust();
+  drawParticles();
+  drawLight();
+  drawMinimap();
+  if(mission.flash>0){
+    ctx.save();
+    ctx.globalAlpha=clamp(mission.flash,0,0.5);
+    ctx.fillStyle=mission.flashColor||'#fff';
+    ctx.fillRect(0,0,W,H);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function loop(now){
+  const dt=Math.min(0.033,(now-last)/1000);
+  last=now;
+  if(state==='play'&&mission&&!mission.done){
+    if(!paused)update(dt);
+    render();
+    requestAnimationFrame(loop);
+  } else loopActive=false;
+}
+
+/* ============================================================
+   صدا
+   ============================================================ */
+let audio=null;
+function ensureAudio(){
+  try{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==='suspended')audio.resume();
+    return audio;
+  }catch(e){return null}
+}
+function beep(freq,dur,type,vol){
+  try{
+    const ac=ensureAudio();if(!ac)return;
+    const o=ac.createOscillator();const g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=freq;
+    g.gain.value=vol||0.035;
+    g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+dur);
+    o.connect(g);g.connect(ac.destination);
+    o.start();o.stop(ac.currentTime+dur);
+  }catch(e){}
+}
+const Atmos={
+  nodes:null,
+  start(){
+    try{
+      const ac=ensureAudio();if(!ac)return;
+      this.stop();
+      const o1=ac.createOscillator();o1.type='sine';o1.frequency.value=46;
+      const o2=ac.createOscillator();o2.type='triangle';o2.frequency.value=51.2;
+      const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=140;lp.Q.value=0.7;
+      const g=ac.createGain();g.gain.value=0.011;
+      o1.connect(lp);o2.connect(lp);lp.connect(g);g.connect(ac.destination);
+      o1.start();o2.start();
+      this.nodes={o1,o2,g};
+    }catch(e){}
+  },
+  stop(){
+    if(!this.nodes)return;
+    try{this.nodes.o1.stop();this.nodes.o2.stop()}catch(e){}
+    this.nodes=null;
+  },
+  rumble(){
+    try{
+      const ac=ensureAudio();if(!ac)return;
+      const o=ac.createOscillator();o.type='sine';o.frequency.value=38;
+      const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=90;
+      const g=ac.createGain();
+      g.gain.setValueAtTime(0.0001,ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.016,ac.currentTime+0.2);
+      g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+1.4);
+      o.connect(lp);lp.connect(g);g.connect(ac.destination);
+      o.start();o.stop(ac.currentTime+1.45);
+    }catch(e){}
+  },
+  drone(){
+    try{
+      const ac=ensureAudio();if(!ac)return;
+      const t=ac.currentTime;
+      const o=ac.createOscillator();o.type='sawtooth';
+      o.frequency.setValueAtTime(96,t);
+      o.frequency.exponentialRampToValueAtTime(38,t+1.7);
+      const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(420,t);
+      lp.frequency.exponentialRampToValueAtTime(110,t+1.7);lp.Q.value=5;
+      const g=ac.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.032,t+0.12);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.85);
+      o.connect(lp);lp.connect(g);g.connect(ac.destination);
+      o.start(t);o.stop(t+1.9);
+    }catch(e){}
+  }
+};
+
+/* ============================================================
+   ورودی
+   ============================================================ */
+function togglePause(){
+  if(state!=='play'||!mission||mission.done||Tutor.active())return;
+  paused=!paused;
+  $('pause').classList.toggle('show',paused);
+  if(!paused){last=performance.now();if(!loopActive){loopActive=true;requestAnimationFrame(loop)}}
+}
+window.addEventListener('keydown',e=>{
+  keys[e.code]=true;
+  if(mission&&mission.radioOpen){
+    if(e.code==='Escape')closeRadio(false);
+    return;
+  }
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
+  if(e.code==='Escape'){if(!Tutor.active())togglePause();return}
+  if(Tutor.active()){
+    if(e.code==='Enter'||e.code==='Space'||e.code==='KeyE'){e.preventDefault();Tutor.next()}
+    return;
+  }
+  if(state!=='play'||paused)return;
+  if(e.code==='KeyE'||e.code==='Space')tryRescue();
+  if(e.code==='KeyQ'){if(!blockDrone())breakRubble()}
+  if(e.code==='KeyG'&&phaseIndex===1){hold.organize=true;markOrganizeTarget()}
+  if(e.code==='KeyV')splitGroup();
+  if(e.code==='KeyR')comfortNear();
+  if(e.code==='KeyT'){
+    if(!PHASES[phaseIndex].hasTunnel){toast('تونل در این فاز نیست.');return}
+    mission.tunnelView=!mission.tunnelView;
+    toast(mission.tunnelView?'لایهٔ تونل روشن':'لایهٔ تونل خاموش');
+  }
+  if(e.code==='KeyF'){
+    mission.flashlight=!mission.flashlight;
+    toast(mission.flashlight?'نور روشن':'چراغ خاموش — باتری ذخیره می‌شود');
+  }
+});
+window.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyG')hold.organize=false});
+
+canvas.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const r=canvas.getBoundingClientRect();
+  mouse.x=(e.clientX-r.left)*(W/r.width);
+  mouse.y=(e.clientY-r.top)*(H/r.height);
+  if(state==='play'&&!paused&&!Tutor.active())tryRescue();
+});
+canvas.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse'||e.pointerType==='pen'){
+    const r=canvas.getBoundingClientRect();
+    mouse.x=(e.clientX-r.left)*(W/r.width);
+    mouse.y=(e.clientY-r.top)*(H/r.height);
+  }
+});
+
+document.querySelectorAll('#touch [data-dir]').forEach(btn=>{
+  const apply=on=>{
+    const d=btn.dataset.dir;
+    if(d==='left')hold.x=on?-1:0;
+    if(d==='right')hold.x=on?1:0;
+    if(d==='up')hold.y=on?-1:0;
+    if(d==='down')hold.y=on?1:0;
+  };
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(_){}apply(true)});
+  const rel=()=>apply(false);
+  btn.addEventListener('pointerup',rel);
+  btn.addEventListener('pointercancel',rel);
+  btn.addEventListener('lostpointercapture',rel);
+});
+
+$('btn-act').addEventListener('click',e=>{e.preventDefault();tryRescue()});
+$('btn-rubble').addEventListener('click',e=>{e.preventDefault();if(!blockDrone())breakRubble()});
+$('btn-comfort').addEventListener('click',e=>{e.preventDefault();comfortNear()});
+$('btn-resist').addEventListener('click',e=>{e.preventDefault();resistAction()});
+const orgBtn=$('btn-organize');
+orgBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(phaseIndex!==1)return;hold.organize=true;markOrganizeTarget();try{orgBtn.setPointerCapture(e.pointerId)}catch(_){}});
+const orgUp=()=>{hold.organize=false};
+orgBtn.addEventListener('pointerup',orgUp);
+orgBtn.addEventListener('pointercancel',orgUp);
+orgBtn.addEventListener('lostpointercapture',orgUp);
+$('btn-sync').addEventListener('click',e=>{e.preventDefault();splitGroup()});
+$('btn-tunnel').addEventListener('click',e=>{
+  e.preventDefault();
+  if(!PHASES[phaseIndex].hasTunnel){toast('تونل در این فاز نیست.');return}
+  mission.tunnelView=!mission.tunnelView;
+  toast(mission.tunnelView?'لایهٔ تونل روشن':'لایهٔ تونل خاموش');
+});
+$('btn-sprint').addEventListener('pointerdown',e=>{e.preventDefault();hold.sprint=true});
+$('btn-sprint').addEventListener('pointerup',()=>hold.sprint=false);
+$('btn-sprint').addEventListener('pointercancel',()=>hold.sprint=false);
+$('btn-sprint').addEventListener('lostpointercapture',()=>hold.sprint=false);
+$('btn-cam').addEventListener('pointerdown',e=>{e.preventDefault();hold.cam=true});
+$('btn-cam').addEventListener('pointerup',()=>hold.cam=false);
+$('btn-cam').addEventListener('pointercancel',()=>hold.cam=false);
+$('btn-cam').addEventListener('lostpointercapture',()=>hold.cam=false);
+
+function primeAudio(){try{ensureAudio()}catch(e){}}
+document.addEventListener('pointerdown',primeAudio,{once:true});
+document.addEventListener('touchstart',primeAudio,{once:true,passive:true});
+document.addEventListener('click',primeAudio,{once:true});
+
+/* ============================================================
+   بایند UI
+   ============================================================ */
+function ensureAge(then){
+  if(sessionStorage.getItem('siraj-age')==='1'){then();return}
+  $('age-gate').classList.add('show');
+  $('age-yes').onclick=()=>{sessionStorage.setItem('siraj-age','1');$('age-gate').classList.remove('show');then()};
+  $('age-no').onclick=()=>$('age-gate').classList.remove('show');
+}
+$('btn-start').addEventListener('click',()=>{ensureAge(()=>{primeAudio();newCampaign();openBrief()})});
+$('btn-continue').addEventListener('click',()=>{ensureAge(()=>{
+  const s=loadSave();if(!s)return;
+  campaign=s.campaign;phaseIndex=s.phaseIndex||0;lastTimeBonus=s.lastTimeBonus||0;
+  campaign.doomedHistory     =campaign.doomedHistory||[];
+  campaign.fightersHistory   =campaign.fightersHistory||[];
+  campaign.pendingDoomedDeath=campaign.pendingDoomedDeath||null;
+  campaign.rescueChoices     =campaign.rescueChoices||0;
+  campaign.witnessChoices    =campaign.witnessChoices||0;
+  campaign.survivalChoices   =campaign.survivalChoices||0;
+  campaign.resistChoices     =campaign.resistChoices||0;
+  campaign.faith             =campaign.faith||28;
+  campaign.resistance        =campaign.resistance||25;
+  campaign.keysFound         =campaign.keysFound||0;
+  campaign.stones            =campaign.stones||0;
+  primeAudio();openBrief();
+})});
+$('btn-howto').addEventListener('click',()=>showScreen('howto'));
+$('btn-howto-back').addEventListener('click',()=>showScreen('menu'));
+$('btn-howto-start').addEventListener('click',()=>{ensureAge(()=>{primeAudio();newCampaign();openBrief()})});
+$('btn-archive').addEventListener('click',()=>showScreen('archive'));
+$('btn-archive-back').addEventListener('click',()=>showScreen('menu'));
+$('btn-journal').addEventListener('click',()=>{renderJournal();showScreen('journal')});
+$('btn-journal-back').addEventListener('click',()=>showScreen('menu'));
+$('btn-brief-go').addEventListener('click',()=>{primeAudio();startMission()});
+$('btn-result-next').addEventListener('click',afterResult);
+$('btn-result-retry').addEventListener('click',()=>{
+  if(mission){
+    campaign.rescued=Math.max(0,campaign.rescued-mission.rescued);
+    campaign.evidence=Math.max(0,campaign.evidence-mission.evidence);
+    campaign.relics=Math.max(0,campaign.relics-mission.relics);
+    campaign.keysFound=Math.max(0,(campaign.keysFound||0)-mission.keys);
+    campaign.lost=Math.max(0,campaign.lost-waiting().length-following().length);
+    campaign.resistance=Math.max(0,(campaign.resistance||0)-15);
+    if(campaign.journal.length)campaign.journal.pop();
+    if(campaign.doomedHistory.length){
+      const last=campaign.doomedHistory[campaign.doomedHistory.length-1];
+      if(last.phase===phaseIndex)campaign.doomedHistory.pop();
+    }
+    if(campaign.fightersHistory.length){
+      const last=campaign.fightersHistory[campaign.fightersHistory.length-1];
+      if(last.phase===phaseIndex)campaign.fightersHistory.pop();
+    }
+    campaign.pendingDoomedDeath=null;
+  }
+  startMission();
+});
+$('choice-list').addEventListener('click',e=>{
+  const card=e.target.closest('.choice-card');
+  if(!card||!pendingChoice)return;
+  applyChoice(pendingChoice.options[Number(card.dataset.opt)]);
+});
+$('btn-again').addEventListener('click',()=>{newCampaign();openBrief()});
+$('btn-end-archive').addEventListener('click',()=>showScreen('archive'));
+$('btn-end-journal').addEventListener('click',()=>{renderJournal();showScreen('journal')});
+$('btn-resume').addEventListener('click',togglePause);
+$('btn-quit').addEventListener('click',()=>{Atmos.stop();writeSave();showScreen('menu')});
+$('btn-pack').addEventListener('click',()=>{
+  const pack=$('hud-pack');
+  const open=pack.classList.toggle('open');
+  $('btn-pack').setAttribute('aria-expanded',open?'true':'false');
+});
+$('btn-tutor').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();Tutor.next()});
+$('radio-yes').addEventListener('click',()=>closeRadio(true));
+$('radio-no').addEventListener('click',()=>closeRadio(false));
+
+$('btn-settings').addEventListener('click',()=>{
+  const c=AIBridge.cfg;
+  document.querySelectorAll('input[name="aimode"]').forEach(r=>{r.checked=(r.value===c.mode)});
+  $('ai-url').value=c.url||'';
+  $('ai-key').value=c.key||'';
+  $('ai-tts').checked=!!c.tts;
+  $('ai-test-result').textContent='';
+  showScreen('settings');
+});
+$('btn-ai-back').addEventListener('click',()=>showScreen('menu'));
+$('btn-ai-save').addEventListener('click',()=>{
+  const mode=(document.querySelector('input[name="aimode"]:checked')||{}).value||'off';
+  AIBridge.cfg.mode=mode;
+  AIBridge.cfg.url=$('ai-url').value.trim();
+  AIBridge.cfg.key=$('ai-key').value.trim();
+  AIBridge.cfg.tts=$('ai-tts').checked;
+  AIBridge.save();
+  AIBridge.cache.clear();
+  $('ai-test-result').textContent='ذخیره شد. حالت: '+mode;
+});
+$('btn-ai-test').addEventListener('click',async()=>{
+  const mode=(document.querySelector('input[name="aimode"]:checked')||{}).value||'off';
+  AIBridge.cfg.mode=mode;
+  AIBridge.cfg.url=$('ai-url').value.trim();
+  AIBridge.cfg.key=$('ai-key').value.trim();
+  $('ai-test-result').textContent='در حال آزمایش...';
+  const r=await AIBridge.test();
+  $('ai-test-result').textContent=r;
+});
+
+/* ============================================================
+   راه‌اندازی
+   ============================================================ */
+AIBridge.load();
+refreshContinue();
+window.__siraj={AIBridge,LocalDlg,Director,ChildBrain,PHASES,ENDINGS,CHOICES,PRINCIPLE,HOPE_FLOOR,clampHope,Tutor,PHASE_LOOK,WITNESS_EV,LOCK_KEY,LOCK_EV,Atmos,MUSTAZAF_AYAH};
+
+window.__sirajTest={
+  goPhase(n){phaseIndex=clamp(n,0,PHASES.length-1);writeSave();openBrief();console.log('پرش به فاز',phaseIndex)},
+  end(kind){
+    if(!campaign)newCampaign();
+    campaign.rescueChoices  =kind==='return'?4:0;
+    campaign.witnessChoices =kind==='witness'?3:0;
+    campaign.resistChoices  =kind==='resist'||kind==='both'||kind==='empty'?3:0;
+    campaign.survivalChoices=kind==='wound'?4:0;
+    campaign.evidence=kind==='witness'?8:2;
+    campaign.keysFound=kind==='witness'?3:1;
+    campaign.faith=kind==='return'?70:50;
+    campaign.resistance=kind==='resist'||kind==='both'?80:(kind==='empty'?75:(kind==='emptyHands'?12:40));
+    campaign.rescued=kind==='emptyHands'?1:(kind==='empty'?2:8);
+    campaign.lost=kind==='emptyHands'?8:(kind==='empty'?6:1);
+    campaign.fightersHistory=[
+      {phase:0,name:'ابو سیف',sheltered:true,abandoned:false},
+      {phase:1,name:'ابو خالد',sheltered:kind==='resist'||kind==='both',abandoned:kind!=='resist'&&kind!=='both'}
+    ];
+    campaign.doomedHistory=[
+      {phase:0,name:'سلمی',relation:'خواهر کوچک',rescued:true,diedInPhase:1},
+      {phase:1,name:'میسان',relation:'دختر همسایه',rescued:false,diedInPhase:1}
+    ];
+    openEnd();
+  },
+  reset(){localStorage.removeItem(SAVE);localStorage.removeItem(AISAVE);location.reload()},
+  state(){
+    console.log({
+      phaseIndex,
+      principle:PRINCIPLE.full,
+      campaign:campaign?{
+        rescued:campaign.rescued,
+        lost:campaign.lost,
+        keys:campaign.keysFound,
+        resistance:campaign.resistance,
+        hope:campaign.hope,
+        faith:campaign.faith,
+        fighters:campaign.fightersHistory,
+        doomeds:campaign.doomedHistory,
+        choices:{rescue:campaign.rescueChoices,witness:campaign.witnessChoices,resist:campaign.resistChoices,survival:campaign.survivalChoices}
+      }:'none'
+    });
+  }
+};
+
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#play-wrap'))e.preventDefault()});
+
+})();
+</script>
+</body>
+</html>
