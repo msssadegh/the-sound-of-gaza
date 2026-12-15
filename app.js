@@ -6,6 +6,50 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
+    gameNames: {
+    game1: {
+      fa: "جستجو در آوار",
+      en: "Searching the Rubble",
+      ar: "البحث في الأنقاض",
+      he: "חיפוש בהריסות"
+    },
+    "game2-1": {
+      fa: "کمپ‌دیوید (بخش ۱)",
+      en: "Camp David (Part 1)",
+      ar: "كامب ديفيد (الجزء 1)",
+      he: "קמפ דייוויד (חלק 1)"
+    },
+    "game2-2": {
+      fa: "کمپ‌دیوید (بخش ۲)",
+      en: "Camp David (Part 2)",
+      ar: "كامب ديفيد (الجزء 2)",
+      he: "קמפ דייוויד (חלק 2)"
+    },
+    game3: {
+      fa: "شب‌های بی‌خوابی",
+      en: "Sleepless Nights",
+      ar: "ليالٍ بلا نوم",
+      he: "לילות בלי שינה"
+    },
+    game4: {
+      fa: "زمستان غزه",
+      en: "Winter of Gaza",
+      ar: "شتاء غزة",
+      he: "חורף בעזה"
+    },
+    game5: {
+      fa: "نجات کودکان غزه — مقاومت",
+      en: "Rescuing Gaza's Children — Resistance",
+      ar: "إنقاذ أطفال غزة — المقاومة",
+      he: "הצלת ילדי עזה — התנגדות"
+    },
+    game6: {
+      fa: "سپیده — ام یاسین و یاسین",
+      en: "Dawn — Umm Yaseen and Yaseen",
+      ar: "الفجر — أم ياسين وياسين",
+      he: "שחר — אם יאסין ויאסין"
+    }
+  }
   newsTitles: {
     fa: "آخرین اخبار غزه",
     en: "Latest News from Gaza",
@@ -80,7 +124,13 @@ function render(lang) {
   // عناوین بخش‌ها
   document.getElementById('news-title').textContent = translations.newsTitles[lang] || translations.newsTitles.en;
   document.getElementById('games-title').textContent = translations.gameTitles[lang] || translations.gameTitles.en;
-
+    // ترجمه نام بازی‌ها
+  document.querySelectorAll('[data-game-name]').forEach(el => {
+    const key = el.dataset.gameName;
+    if (translations.gameNames && translations.gameNames[key]) {
+      el.textContent = translations.gameNames[key][lang] || translations.gameNames[key].en;
+    }
+  });
   // شمارنده زنده
   updateLiveCounter(lang);
 }
