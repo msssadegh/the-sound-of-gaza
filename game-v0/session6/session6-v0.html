@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>سپیده — داستان ام یاسین و یاسین</title>
+<title>Sapideh — سپیده</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,12 @@
 html,body{height:100%;height:100dvh;background:var(--bg);color:var(--text);
   font-family:'Vazirmatn',Tahoma,sans-serif;overflow:hidden;
   user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
-  overscroll-behavior:none;direction:rtl}
+  overscroll-behavior:none}
+html[dir="rtl"] body{direction:rtl}
+html[dir="ltr"] body{direction:ltr}
+html[dir="ltr"] .choice-btn{text-align:left}
+html[dir="ltr"] .quote{border-right:none;border-left:3px solid var(--gold);border-radius:8px 0 0 8px}
+html[dir="ltr"] .ending-quote{border-right:none;border-left:3px solid var(--red);border-radius:10px 0 0 10px}
 #app{height:100%;display:flex;flex-direction:column}
 .screen{display:none;flex:1;flex-direction:column;min-height:0}
 .screen.active{display:flex}
@@ -164,6 +169,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 ::-webkit-scrollbar-thumb{background:#3a2f1e;border-radius:3px}
 ::-webkit-scrollbar-track{background:transparent}
 
+/* ===== LANG SWITCHER ===== */
+.lang-switch{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.lang-switch button{padding:7px 14px;font-size:.82rem;border-radius:8px;
+  background:#1b1712;color:var(--muted);border:1px solid var(--line);font-weight:600}
+.lang-switch button.on{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+
 @media (max-width:520px){
   .hero h1{font-size:1.7rem}
   .hero{padding-top:28px}
@@ -178,34 +189,40 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <!-- ============ MENU ============ -->
 <section id="screen-menu" class="screen active">
   <div class="hero">
-    <h1>سپیده</h1>
-    <p class="sub">داستان ام یاسین و یاسین</p>
-    <p class="tag">پنج روز. پنج شب. یک قول.</p>
+    <h1 data-i18n="title">سپیده</h1>
+    <p class="sub" data-i18n="subtitle">داستان ام یاسین و یاسین</p>
+    <p class="tag" data-i18n="tagline">پنج روز. پنج شب. یک قول.</p>
   </div>
   <div class="panel">
+    <div class="lang-switch" id="lang-switch">
+      <button data-lang="fa">فارسی</button>
+      <button data-lang="en">English</button>
+      <button data-lang="ar">العربية</button>
+      <button data-lang="he">עברית</button>
+    </div>
     <div class="hero-card">
       <div class="portrait mom"></div>
       <div>
-        <h3>ام یاسین — سی‌وچهار ساله</h3>
-        <p>مادر تنها. دست‌هایش هنوز یاد دارند نان بپزند و موهای پسرش را شانه کنند.</p>
+        <h3 data-i18n="momName">ام یاسین — سی‌وچهار ساله</h3>
+        <p data-i18n="momDesc">مادر تنها. دست‌هایش هنوز یاد دارند نان بپزند و موهای پسرش را شانه کنند.</p>
       </div>
     </div>
     <div class="hero-card">
       <div class="portrait kid"></div>
       <div>
-        <h3>یاسین — هفت ساله</h3>
-        <p>از تاریکی می‌ترسد. عاشق نقاشی است. اسم پدرش را زیاد می‌پرسد.</p>
+        <h3 data-i18n="kidName">یاسین — هفت ساله</h3>
+        <p data-i18n="kidDesc">از تاریکی می‌ترسد. عاشق نقاشی است. اسم پدرش را زیاد می‌پرسد.</p>
       </div>
     </div>
-    <p class="muted" style="margin-top:18px">
+    <p class="muted" style="margin-top:18px" data-i18n="menuIntro">
       تو فقط پنج روز فرصت داری. پنج روز برای اینکه یاسین بفهمد هنوز بچه است.
       اگر شب بروی، ممکن است چیزی پیدا کنی. اگر بمانی، ممکن است چیزی را از دست بدهی.
     </p>
-    <div class="quote">«هرچه دارم، یاسین است. پس همه‌چیز دارم.»</div>
+    <div class="quote" data-i18n="menuQuote">«هرچه دارم، یاسین است. پس همه‌چیز دارم.»</div>
     <div class="actions">
-      <button class="btn-gold" id="btn-start">کارزار تازه</button>
-      <button class="btn-green" id="btn-continue" style="display:none">ادامه ذخیره</button>
-      <button class="btn-ghost" id="btn-howto">راهنما</button>
+      <button class="btn-gold" id="btn-start" data-i18n="btnNew">کارزار تازه</button>
+      <button class="btn-green" id="btn-continue" style="display:none" data-i18n="btnContinue">ادامه ذخیره</button>
+      <button class="btn-ghost" id="btn-howto" data-i18n="btnHowto">راهنما</button>
     </div>
   </div>
 </section>
@@ -213,16 +230,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <!-- ============ HOWTO ============ -->
 <section id="screen-howto" class="screen">
   <div class="panel">
-    <h2>راهنما</h2>
-    <p>هر روز سه اقدام داری. هر اقدام یک منبع می‌گیرد یا یک اثر روی یاسین می‌گذارد.
-      <b>اعتماد</b> یاسین مهم‌ترین چیز است — بالای ۶۰ یعنی «سپیده»، پایین ۴۰ یعنی «سکوت».</p>
-    <p><b>شب:</b> یا پیش یاسین می‌مانی (اعتماد بیشتر، منابع کمتر) یا برای جستجو بیرون می‌روی
-      (منابع بیشتر، اعتماد کمتر). در روزهای ۲ و ۴، یک معضل اخلاقی جلوی راهت می‌آید.</p>
-    <p><b>سپیده:</b> هر روز صبح، نقاشی دیشب یاسین را می‌بینی. این نقاشی حال او را نشان می‌دهد.</p>
-    <p class="muted">هیچ پایانی «برد» یا «باخت» نیست. هر پایان، آینه‌ای از پنج روز توست.</p>
+    <h2 data-i18n="howtoTitle">راهنما</h2>
+    <p data-i18n="howto1">هر روز سه اقدام داری. هر اقدام یک منبع می‌گیرد یا یک اثر روی یاسین می‌گذارد. اعتماد یاسین مهم‌ترین چیز است — بالای ۶۰ یعنی «سپیده»، پایین ۴۰ یعنی «سکوت».</p>
+    <p data-i18n="howto2">شب: یا پیش یاسین می‌مانی (اعتماد بیشتر، منابع کمتر) یا برای جستجو بیرون می‌روی (منابع بیشتر، اعتماد کمتر). در روزهای ۲ و ۴، یک معضل اخلاقی جلوی راهت می‌آید.</p>
+    <p data-i18n="howto3">سپیده: هر روز صبح، نقاشی دیشب یاسین را می‌بینی. این نقاشی حال او را نشان می‌دهد.</p>
+    <p class="muted" data-i18n="howto4">هیچ پایانی «برد» یا «باخت» نیست. هر پایان، آینه‌ای از پنج روز توست.</p>
     <div class="actions">
-      <button class="btn-gold" id="btn-howto-start">شروع</button>
-      <button class="btn-ghost" id="btn-howto-back">بازگشت</button>
+      <button class="btn-gold" id="btn-howto-start" data-i18n="btnStart">شروع</button>
+      <button class="btn-ghost" id="btn-howto-back" data-i18n="btnBack">بازگشت</button>
     </div>
   </div>
 </section>
@@ -235,8 +250,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="chip">🍲 <b id="c-food">3</b></div>
       <div class="chip">💧 <b id="c-water">3</b></div>
       <div class="chip">💊 <b id="c-med">1</b></div>
-      <div class="chip">اقدام <b id="c-acts">3</b></div>
-      <div class="chip">اعتماد یاسین <span class="trust-bar"><i id="trust-i"></i></span></div>
+      <div class="chip"><span data-i18n="chipActs">اقدام</span> <b id="c-acts">3</b></div>
+      <div class="chip"><span data-i18n="chipTrust">اعتماد یاسین</span> <span class="trust-bar"><i id="trust-i"></i></span></div>
     </div>
   </div>
   <div id="shelter-box">
@@ -258,19 +273,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <!-- ============ EVENING CHOICE ============ -->
 <section id="screen-evening" class="screen">
   <div class="dilemma-wrap">
-    <h2>شب</h2>
-    <p class="scene" id="ev-text">
-      یاسین لبهٔ پتو را گرفته. بیرون، صدای دوری هست.
-      امشب یا می‌مانی، یا برای جستجو بیرون می‌روی.
-    </p>
+    <h2 data-i18n="eveningTitle">شب</h2>
+    <p class="scene" id="ev-text"></p>
     <div class="choice-list">
       <button class="choice-btn" data-ev="stay">
-        🤍 پیش یاسین می‌مانم
-        <small>اعتماد +۸ · هیچ منبعی پیدا نمی‌شود</small>
+        <span data-i18n="evStay">🤍 پیش یاسین می‌مانم</span>
+        <small data-i18n="evStaySub">اعتماد +۸ · هیچ منبعی پیدا نمی‌شود</small>
       </button>
       <button class="choice-btn" data-ev="go">
-        🔦 برای جستجو می‌روم
-        <small>منابع احتمالی · اعتماد -۱۲ · خطر</small>
+        <span data-i18n="evGo">🔦 برای جستجو می‌روم</span>
+        <small data-i18n="evGoSub">منابع احتمالی · اعتماد -۱۲ · خطر</small>
       </button>
     </div>
   </div>
@@ -309,8 +321,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <div class="stat-row" id="end-stats"></div>
     <div id="end-text"></div>
     <div class="actions">
-      <button class="btn-gold" id="btn-again">کارزار دوباره</button>
-      <button class="btn-ghost" id="btn-end-menu">منو</button>
+      <button class="btn-gold" id="btn-again" data-i18n="btnAgain">کارزار دوباره</button>
+      <button class="btn-ghost" id="btn-end-menu" data-i18n="btnMenu">منو</button>
     </div>
   </div>
 </section>
@@ -318,8 +330,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <!-- ============ DRAW MODAL (mini-game) ============ -->
 <div class="modal" id="modal-draw">
   <div class="modal-inner" style="max-width:640px">
-    <h3>با هم نقاشی می‌کشیم</h3>
-    <p>یاسین مداد رنگی‌ها را آورد. با انگشت یا موس روی کاغذ بکش. وقتی تمام شد، «کافی است» را بزن.</p>
+    <h3 data-i18n="drawTitle">با هم نقاشی می‌کشیم</h3>
+    <p data-i18n="drawDesc">یاسین مداد رنگی‌ها را آورد. با انگشت یا موس روی کاغذ بکش. وقتی تمام شد، «کافی است» را بزن.</p>
     <div style="display:flex;justify-content:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
       <button class="color-swatch" data-c="#8b2020" style="width:28px;height:28px;border-radius:50%;background:#8b2020;border:2px solid #fff3"></button>
       <button class="color-swatch" data-c="#c9a227" style="width:28px;height:28px;border-radius:50%;background:#c9a227;border:2px solid #fff3"></button>
@@ -332,7 +344,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
         style="background:#f0e4c4;border-radius:8px;touch-action:none;cursor:crosshair;max-width:100%"></canvas>
     </div>
     <div class="actions" style="justify-content:center">
-      <button class="btn-green" id="btn-draw-done">کافی است</button>
+      <button class="btn-green" id="btn-draw-done" data-i18n="btnDrawDone">کافی است</button>
     </div>
   </div>
 </div>
@@ -344,38 +356,502 @@ button:disabled{opacity:.4;cursor:not-allowed}
 'use strict';
 
 /* ============================================================
+   I18N
+============================================================ */
+const I18N = {
+  fa: {
+    dir:'rtl', langName:'فارسی',
+    title:'سپیده', subtitle:'داستان ام یاسین و یاسین', tagline:'پنج روز. پنج شب. یک قول.',
+    momName:'ام یاسین — سی‌وچهار ساله',
+    momDesc:'مادر تنها. دست‌هایش هنوز یاد دارند نان بپزند و موهای پسرش را شانه کنند.',
+    kidName:'یاسین — هفت ساله',
+    kidDesc:'از تاریکی می‌ترسد. عاشق نقاشی است. اسم پدرش را زیاد می‌پرسد.',
+    menuIntro:'تو فقط پنج روز فرصت داری. پنج روز برای اینکه یاسین بفهمد هنوز بچه است. اگر شب بروی، ممکن است چیزی پیدا کنی. اگر بمانی، ممکن است چیزی را از دست بدهی.',
+    menuQuote:'«هرچه دارم، یاسین است. پس همه‌چیز دارم.»',
+    btnNew:'کارزار تازه', btnContinue:'ادامه ذخیره', btnHowto:'راهنما',
+    howtoTitle:'راهنما',
+    howto1:'هر روز سه اقدام داری. هر اقدام یک منبع می‌گیرد یا یک اثر روی یاسین می‌گذارد. اعتماد یاسین مهم‌ترین چیز است — بالای ۶۰ یعنی «سپیده»، پایین ۴۰ یعنی «سکوت».',
+    howto2:'شب: یا پیش یاسین می‌مانی (اعتماد بیشتر، منابع کمتر) یا برای جستجو بیرون می‌روی (منابع بیشتر، اعتماد کمتر). در روزهای ۲ و ۴، یک معضل اخلاقی جلوی راهت می‌آید.',
+    howto3:'سپیده: هر روز صبح، نقاشی دیشب یاسین را می‌بینی. این نقاشی حال او را نشان می‌دهد.',
+    howto4:'هیچ پایانی «برد» یا «باخت» نیست. هر پایان، آینه‌ای از پنج روز توست.',
+    btnStart:'شروع', btnBack:'بازگشت', btnAgain:'کارزار دوباره', btnMenu:'منو',
+    chipActs:'اقدام', chipTrust:'اعتماد یاسین',
+    dayBadge:'روز {d} از {m}',
+    eveningTitle:'شب',
+    eveningText:'یاسین لبهٔ پتو را گرفته. بیرون، صدای دوری هست. امشب یا می‌مانی، یا برای جستجو بیرون می‌روی.',
+    evStay:'🤍 پیش یاسین می‌مانم', evStaySub:'اعتماد +۸ · هیچ منبعی پیدا نمی‌شود',
+    evGo:'🔦 برای جستجو می‌روم', evGoSub:'منابع احتمالی · اعتماد -۱۲ · خطر',
+    drawTitle:'با هم نقاشی می‌کشیم',
+    drawDesc:'یاسین مداد رنگی‌ها را آورد. با انگشت یا موس روی کاغذ بکش. وقتی تمام شد، «کافی است» را بزن.',
+    btnDrawDone:'کافی است',
+    actFeed:'🍲 غذا دادن', actFeedSub:'یک غذا',
+    actWater:'💧 آب دادن', actWaterSub:'یک آب',
+    actMedicine:'💊 دارو', actMedicineSub:'اگر بیمار',
+    actPlay:'🎨 بازی کردن', actPlaySub:'نقاشی',
+    actHug:'🤲 در آغوش', actHugSub:'آرام‌کردن',
+    actStory:'📖 قصه گفتن', actStorySub:'آرام‌کردن',
+    actPromise:'✋ قول دادن', actPromiseSub:'ثبت یک قول',
+    dawnTitle:'سپیده — روز {d}',
+    dawnNext:'روز بعد', dawnLast:'آخرین سپیده',
+    dawnCapHigh:'یاسین نقاشی‌اش را طرف تو گرفت.',
+    dawnCapMid:'یاسین نقاشی را روی زمین گذاشت و از کنارت گذشت.',
+    dawnCapLow:'یاسین نقاشی را زیر پتو قایم کرد.',
+    dl1Title:'معضل — قرص آخر',
+    dl1Text:'یاسین تب دارد. در کابینت یک قرص آخر مانده. از پشت در، همسایه‌ای التماس می‌کند که زنش هم تب دارد.',
+    dl1A:'قرص را به یاسین می‌دهم',
+    dl1ASub:'اعتماد +۵ · یاسین خوب می‌شود · همسایه شاید بمیرد',
+    dl1B:'قرص را به همسایه می‌دهم',
+    dl1BSub:'یاسین شب سختی می‌گذراند · اعتماد -۱۵ · دارو -۱',
+    dl2Title:'معضل — قول شکسته',
+    dl2Text:'به یاسین قول داده‌ای امشب پیشش بمانی. اما همین حالا خبر رسیده که یک محموله دارو در کوچۀ پشتی مانده — فقط امشب.',
+    dl2A:'می‌مانم — قولم را نگه می‌دارم',
+    dl2ASub:'اعتماد +۱۰ · یاسین می‌خوابد · منابع بحرانی می‌مانند',
+    dl2B:'می‌روم — دارو را می‌آورم',
+    dl2BSub:'دارو +۱ · اعتماد -۲۰ · یاسین تمام شب بیدار می‌ماند',
+    nightTitle:'خیابان — گام {n}',
+    night1Text:'از پناهگاه بیرون می‌زنی. خیابان خالی است. دو کوچۀ تاریک جلوی توست.',
+    night1A:'کوچۀ سمت راست را می‌روم', night1B:'کوچۀ سمت چپ را می‌روم',
+    night2Text:'در کوچۀ راست، یک کیف پاره روی زمین است. صدایی از دور می‌آید.',
+    night2A:'کیف را برمی‌دارم', night2B:'عجله می‌کنم و می‌روم',
+    night3Text:'در کوچۀ چپ، پنجره‌ای نیمه‌باز است. داخل خانه، نور کم‌سویی می‌سوزد.',
+    night3A:'داخل را نگاه می‌کنم', night3B:'دور می‌زنم',
+    night4Text:'در راه برگشت، صدای قدمی از پشت سر می‌آید. دستت به دیوار می‌چسبد.',
+    night4A:'فرار می‌کنم', night4B:'می‌ایستم و نگاه می‌کنم',
+    endHighTitle:'سپیده',
+    endHighSub:'خورشید از پشت دیوار بیرون زد.',
+    endHighQuote:'«یاسین با خنده از خواب بیدار شد. روی دیوار نقاشی کشیده بود: یک خانه، یک مادر، یک پسر، و یک خورشید.»',
+    endHighBody1:'یاسین بلند شد و به سمت پنجره رفت. دستش را روی شیشه گذاشت. گفت: «مامان، بیرون روشنه.»',
+    endHighBody2:'تو می‌دانستی فردا معلوم نیست. اما امشب، یاسین بچه بود. و این، تنها چیزی بود که می‌توانستی به او بدهی.',
+    endLowTitle:'سکوت',
+    endLowSub:'هیچ صدایی از اتاق نمی‌آمد.',
+    endLowQuote:'«یاسین صبح بیدار نشد. فقط نگاهت کرد. هیچ حرفی نزد.»',
+    endLowBody1:'نقاشی‌اش روی زمین بود: یک خانه خالی، بدون پنجره، بدون آدم.',
+    endLowBody2:'زانو زدی. دستت را روی شانه‌اش گذاشتی. یاسین تکان نخورد. فقط چشم‌هایش، یک لحظه، به تو نگاه کرد و برگشت.',
+    endMidTitle:'گرگ‌ومیش',
+    endMidSub:'نه روشن، نه تاریک.',
+    endMidQuote:'«یاسین صبح نگاهت کرد و پرسید: امشب می‌مونی؟»',
+    endMidBody1:'تو جوابی نداشتی که بدهی. فقط سرش را بوسیدی.',
+    endMidBody2:'میان راه، میان روز و شب، میان قول و سکوت.',
+    statTrust:'اعتماد یاسین', statKept:'قول نگه‌داشته', statBroken:'قول شکسته',
+    statFood:'غذا', statWater:'آب', statMed:'دارو',
+    keptBroken:'قول‌های نگه‌داشته‌شده: {k} · شکسته: {b}',
+    dialogStart1:'یاسین چشم‌هایش را باز کرد. «مامان، بیرون چرا این‌قدر تاریکه؟»',
+    dialogStart2:'یاسین سرش را از پتو بیرون آورد. صدایش خش داشت.',
+    dialogStart3:'یاسین پرسید: «بابا کجاست؟» و بعد به دیوار نگاه کرد.',
+    dialogStart4:'یاسین گفت: «امشب می‌مونی؟ قول دادی.»',
+    dialogStart5:'یاسین آرام نشسته بود. کیف نقاشی‌اش را بغل کرده بود.',
+    dlgFeed1:'لقمه را در دهانش گذاشتی. «ممنون مامان.»',
+    dlgFeed2:'نگاهت کرد و آرام جوید. «تو هم بخور.»',
+    dlgFeed3:'لقمه را گرفت و نصفش را به تو داد.',
+    dlgWater1:'لیوان را گرفت و آرام نوشید.',
+    dlgWater2:'«سردِ... ولی خوبه.»',
+    dlgWater3:'قطره‌ای از گوشه لبش چکید. پاکش کردی.',
+    dlgMed1:'قرص را قورت داد و چشم‌هایش را بست.',
+    dlgMed2:'«تلخ بود... ولی حالا بهترم.»',
+    dlgPlay1:'مداد رنگی را برداشت. کاغذ را گذاشت وسط. «با هم بکشیم؟»',
+    dlgPlay2:'با هم روی کاغذ خط کشیدید. یاسین خندید.',
+    dlgPlay3:'«این خونه‌ست. این تو. این من.»',
+    dlgHug1:'سرش را روی سینه‌ات گذاشت. نفسش آرام شد.',
+    dlgHug2:'دست‌های کوچکش دور گردنت حلقه شد.',
+    dlgHug3:'«مامان... ولم نکن.»',
+    dlgStory1:'از زیتون گفتی. از باغ پدربزرگ. یاسین گوش داد.',
+    dlgStory2:'قصه که تمام شد، گفت: «باز بگو.»',
+    dlgStory3:'به سقف نگاه کرد و لبخند زد.',
+    dlgPromise1:'قول دادی. یاسین سرش را تکان داد و آرام شد.',
+    dlgPromise2:'قول که دادی، انگار چیزی در او جا گرفت.',
+    dlgHungry:'یاسین گفت: «مامان، شکمم...» و به زمین نگاه کرد.',
+    dlgThirsty:'لب‌هایش خشک شده بود. «آب...»',
+    dlgSick:'یاسین می‌لرزید. پیشانی‌اش داغ بود.',
+    dlgScared:'با هر صدای دوری، خودش را جمع می‌کرد.',
+    journalPillYaseen:'قرص آخر را به یاسین دادم.',
+    journalPillNeighbor:'قرص را به همسایه دادم. یاسین شب سختی گذراند.',
+    journalKeepPromise:'قولم را نگه داشتم. یاسین خوابید.',
+    journalBreakPromise:'قولم را شکستم. دارو آوردم.',
+    journalStay:'پیش یاسین ماندم.',
+    journalGo:'رفتم بیرون.'
+  },
+
+  en: {
+    dir:'ltr', langName:'English',
+    title:'Sapideh', subtitle:'The Story of Umm Yaseen and Yaseen', tagline:'Five days. Five nights. One promise.',
+    momName:'Umm Yaseen — 34 years old',
+    momDesc:'A mother alone. Her hands still remember how to bake bread and comb her son\'s hair.',
+    kidName:'Yaseen — 7 years old',
+    kidDesc:'Afraid of the dark. Loves to draw. Asks about his father a lot.',
+    menuIntro:'You have only five days. Five days for Yaseen to remember he is still a child. If you go out at night, you may find something. If you stay, you may lose something.',
+    menuQuote:'"Everything I have is Yaseen. So I have everything."',
+    btnNew:'New Campaign', btnContinue:'Continue', btnHowto:'How to Play',
+    howtoTitle:'How to Play',
+    howto1:'Each day you have three actions. Each action costs a resource or affects Yaseen. Yaseen\'s trust is the most important thing — above 60 means "Sapideh", below 40 means "Silence".',
+    howto2:'Night: either stay with Yaseen (more trust, fewer resources) or go out to scavenge (more resources, less trust). On days 2 and 4, a moral dilemma appears.',
+    howto3:'Dawn: every morning you see Yaseen\'s drawing from last night. It shows how he feels.',
+    howto4:'No ending is "win" or "lose". Every ending is a mirror of your five days.',
+    btnStart:'Start', btnBack:'Back', btnAgain:'Play Again', btnMenu:'Menu',
+    chipActs:'Actions', chipTrust:'Yaseen\'s Trust',
+    dayBadge:'Day {d} of {m}',
+    eveningTitle:'Night',
+    eveningText:'Yaseen holds the edge of the blanket. Outside, a distant sound. Tonight you either stay, or go out to scavenge.',
+    evStay:'🤍 I stay with Yaseen', evStaySub:'Trust +8 · No resources found',
+    evGo:'🔦 I go out to scavenge', evGoSub:'Possible resources · Trust -12 · Danger',
+    drawTitle:'Let\'s draw together',
+    drawDesc:'Yaseen brought the colored pencils. Draw on the paper with your finger or mouse. When done, press "Enough".',
+    btnDrawDone:'Enough',
+    actFeed:'🍲 Feed', actFeedSub:'One food',
+    actWater:'💧 Give water', actWaterSub:'One water',
+    actMedicine:'💊 Medicine', actMedicineSub:'If sick',
+    actPlay:'🎨 Play', actPlaySub:'Drawing',
+    actHug:'🤲 Hug', actHugSub:'Calm him',
+    actStory:'📖 Tell a story', actStorySub:'Calm him',
+    actPromise:'✋ Make a promise', actPromiseSub:'Record a promise',
+    dawnTitle:'Dawn — Day {d}',
+    dawnNext:'Next Day', dawnLast:'Final Dawn',
+    dawnCapHigh:'Yaseen held his drawing out to you.',
+    dawnCapMid:'Yaseen put the drawing on the floor and walked past you.',
+    dawnCapLow:'Yaseen hid the drawing under the blanket.',
+    dl1Title:'Dilemma — The Last Pill',
+    dl1Text:'Yaseen has a fever. One last pill remains in the cabinet. From behind the door, a neighbor begs — his wife has a fever too.',
+    dl1A:'I give the pill to Yaseen',
+    dl1ASub:'Trust +5 · Yaseen recovers · The neighbor may die',
+    dl1B:'I give the pill to the neighbor',
+    dl1BSub:'Yaseen suffers through the night · Trust -15 · Medicine -1',
+    dl2Title:'Dilemma — The Broken Promise',
+    dl2Text:'You promised Yaseen you would stay with him tonight. But news just came: a medicine shipment was left in the back alley — tonight only.',
+    dl2A:'I stay — I keep my promise',
+    dl2ASub:'Trust +10 · Yaseen sleeps · Critical resources remain low',
+    dl2B:'I go — I bring the medicine',
+    dl2BSub:'Medicine +1 · Trust -20 · Yaseen stays awake all night',
+    nightTitle:'Street — Step {n}',
+    night1Text:'You step out of the shelter. The street is empty. Two dark alleys face you.',
+    night1A:'I take the right alley', night1B:'I take the left alley',
+    night2Text:'In the right alley, a torn bag lies on the ground. A sound comes from afar.',
+    night2A:'I pick up the bag', night2B:'I hurry away',
+    night3Text:'In the left alley, a window is half-open. A dim light burns inside.',
+    night3A:'I look inside', night3B:'I turn away',
+    night4Text:'On the way back, footsteps come from behind. Your hand clings to the wall.',
+    night4A:'I run', night4B:'I stop and look',
+    endHighTitle:'Sapideh',
+    endHighSub:'The sun rose from behind the wall.',
+    endHighQuote:'"Yaseen woke up laughing. On the wall he had drawn: a house, a mother, a son, and a sun."',
+    endHighBody1:'Yaseen got up and went to the window. He put his hand on the glass. He said: "Mama, it\'s bright outside."',
+    endHighBody2:'You knew tomorrow was uncertain. But tonight, Yaseen was a child. And that was the only thing you could give him.',
+    endLowTitle:'Silence',
+    endLowSub:'No sound came from the room.',
+    endLowQuote:'"Yaseen didn\'t get up in the morning. He only looked at you. He said nothing."',
+    endLowBody1:'His drawing lay on the floor: an empty house, no windows, no people.',
+    endLowBody2:'You knelt. You put your hand on his shoulder. Yaseen didn\'t move. Only his eyes, for a moment, looked at you and turned away.',
+    endMidTitle:'Twilight',
+    endMidSub:'Neither bright nor dark.',
+    endMidQuote:'"Yaseen looked at you in the morning and asked: will you stay tonight?"',
+    endMidBody1:'You had no answer to give. You only kissed his head.',
+    endMidBody2:'In between, between day and night, between promise and silence.',
+    statTrust:'Yaseen\'s Trust', statKept:'Promises Kept', statBroken:'Promises Broken',
+    statFood:'Food', statWater:'Water', statMed:'Medicine',
+    keptBroken:'Promises kept: {k} · broken: {b}',
+    dialogStart1:'Yaseen opened his eyes. "Mama, why is it so dark outside?"',
+    dialogStart2:'Yaseen pulled his head out from under the blanket. His voice was hoarse.',
+    dialogStart3:'Yaseen asked: "Where is Baba?" and then looked at the wall.',
+    dialogStart4:'Yaseen said: "You\'ll stay tonight? You promised."',
+    dialogStart5:'Yaseen sat quietly. He was hugging his drawing bag.',
+    dlgFeed1:'You put the bite in his mouth. "Thank you, Mama."',
+    dlgFeed2:'He looked at you and chewed slowly. "You eat too."',
+    dlgFeed3:'He took the bite and gave you half.',
+    dlgWater1:'He took the cup and drank slowly.',
+    dlgWater2:'"It\'s cold... but good."',
+    dlgWater3:'A drop ran from the corner of his lip. You wiped it.',
+    dlgMed1:'He swallowed the pill and closed his eyes.',
+    dlgMed2:'"It was bitter... but I feel better now."',
+    dlgPlay1:'He picked up a colored pencil. Put the paper in the middle. "Let\'s draw together?"',
+    dlgPlay2:'You drew lines on the paper together. Yaseen laughed.',
+    dlgPlay3:'"This is the house. This is you. This is me."',
+    dlgHug1:'He put his head on your chest. His breathing slowed.',
+    dlgHug2:'His small hands wrapped around your neck.',
+    dlgHug3:'"Mama... don\'t let me go."',
+    dlgStory1:'You told him about the olive tree. About Grandfather\'s garden. Yaseen listened.',
+    dlgStory2:'When the story ended, he said: "Tell it again."',
+    dlgStory3:'He looked at the ceiling and smiled.',
+    dlgPromise1:'You promised. Yaseen nodded and calmed down.',
+    dlgPromise2:'When you promised, something in him seemed to settle.',
+    dlgHungry:'Yaseen said: "Mama, my tummy..." and looked at the floor.',
+    dlgThirsty:'His lips were dry. "Water..."',
+    dlgSick:'Yaseen was shivering. His forehead was hot.',
+    dlgScared:'At every distant sound, he curled up.',
+    journalPillYaseen:'I gave the last pill to Yaseen.',
+    journalPillNeighbor:'I gave the pill to the neighbor. Yaseen had a hard night.',
+    journalKeepPromise:'I kept my promise. Yaseen slept.',
+    journalBreakPromise:'I broke my promise. I brought medicine.',
+    journalStay:'I stayed with Yaseen.',
+    journalGo:'I went out.'
+  },
+
+  ar: {
+    dir:'rtl', langName:'العربية',
+    title:'سَبيدة', subtitle:'حكاية أم ياسين وياسين', tagline:'خمسة أيام. خمس ليالٍ. وعدٌ واحد.',
+    momName:'أم ياسين — ٣٤ عامًا',
+    momDesc:'أمٌ وحيدة. يداها ما زالتا تذكران خبز الخبز وتمشيط شعر ابنها.',
+    kidName:'ياسين — ٧ سنوات',
+    kidDesc:'يخاف الظلام. يحب الرسم. يسأل عن والده كثيرًا.',
+    menuIntro:'أمامك خمسة أيام فقط. خمسة أيام ليتذكّر ياسين أنه ما زال طفلًا. إن خرجت ليلًا، قد تجد شيئًا. وإن بقيت، قد تخسر شيئًا.',
+    menuQuote:'«كل ما أملك هو ياسين. إذًا أملك كل شيء.»',
+    btnNew:'حملة جديدة', btnContinue:'متابعة', btnHowto:'طريقة اللعب',
+    howtoTitle:'طريقة اللعب',
+    howto1:'كل يوم لديك ثلاثة أفعال. كل فعل يستهلك موردًا أو يؤثر على ياسين. ثقة ياسين هي الأهم — فوق ٦٠ تعني «سَبيدة»، وتحت ٤٠ تعني «الصمت».',
+    howto2:'الليل: إما تبقى مع ياسين (ثقة أكثر، موارد أقل) أو تخرج للبحث (موارد أكثر، ثقة أقل). في اليومين ٢ و٤ تظهر معضلة أخلاقية.',
+    howto3:'الفجر: كل صباح ترى رسمة ياسين من الليلة الماضية. هذه الرسمة تُظهر حالته.',
+    howto4:'لا توجد نهاية «فوز» أو «خسارة». كل نهاية مرآة لأيامك الخمسة.',
+    btnStart:'ابدأ', btnBack:'رجوع', btnAgain:'العب مجددًا', btnMenu:'القائمة',
+    chipActs:'أفعال', chipTrust:'ثقة ياسين',
+    dayBadge:'اليوم {d} من {m}',
+    eveningTitle:'الليل',
+    eveningText:'ياسين يمسك طرف البطانية. في الخارج صوت بعيد. الليلة إما تبقى، أو تخرج للبحث.',
+    evStay:'🤍 أبقى مع ياسين', evStaySub:'ثقة +٨ · لا تُوجد موارد',
+    evGo:'🔦 أخرج للبحث', evGoSub:'موارد محتملة · ثقة -١٢ · خطر',
+    drawTitle:'لنرسم معًا',
+    drawDesc:'أحضر ياسين أقلام التلوين. ارسم على الورق بإصبعك أو بالفأرة. عندما تنتهي اضغط «كفى».',
+    btnDrawDone:'كفى',
+    actFeed:'🍲 إطعام', actFeedSub:'طعام واحد',
+    actWater:'💧 إعطاء ماء', actWaterSub:'ماء واحد',
+    actMedicine:'💊 دواء', actMedicineSub:'إذا كان مريضًا',
+    actPlay:'🎨 اللعب', actPlaySub:'رسم',
+    actHug:'🤲 عناق', actHugSub:'تهدئة',
+    actStory:'📖 حكاية', actStorySub:'تهدئة',
+    actPromise:'✋ وعد', actPromiseSub:'تسجيل وعد',
+    dawnTitle:'الفجر — اليوم {d}',
+    dawnNext:'اليوم التالي', dawnLast:'الفجر الأخير',
+    dawnCapHigh:'مدّ ياسين رسمته نحوك.',
+    dawnCapMid:'وضع ياسين الرسمة على الأرض ومرّ من جانبك.',
+    dawnCapLow:'أخفى ياسين الرسمة تحت البطانية.',
+    dl1Title:'معضلة — الحبة الأخيرة',
+    dl1Text:'ياسين مصاب بالحمّى. بقيت حبة أخيرة في الخزانة. من خلف الباب، جارٌ يتوسّل — زوجته مصابة بالحمّى أيضًا.',
+    dl1A:'أعطي الحبة لياسين',
+    dl1ASub:'ثقة +٥ · ياسين يتحسّن · قد يموت الجار',
+    dl1B:'أعطي الحبة للجار',
+    dl1BSub:'ياسين يقضي ليلة صعبة · ثقة -١٥ · دواء -١',
+    dl2Title:'معضلة — الوعد المكسور',
+    dl2Text:'وعدت ياسين أن تبقى معه الليلة. لكن وصل خبر الآن: شحنة دواء تُركت في الزقاق الخلفي — الليلة فقط.',
+    dl2A:'أبقى — أحفظ وعدي',
+    dl2ASub:'ثقة +١٠ · ينام ياسين · الموارد الحرجة تبقى',
+    dl2B:'أذهب — آتي بالدواء',
+    dl2BSub:'دواء +١ · ثقة -٢٠ · ياسين يبقى مستيقظًا طوال الليل',
+    nightTitle:'الشارع — الخطوة {n}',
+    night1Text:'تخرج من الملجأ. الشارع فارغ. زقاقان مظلمان أمامك.',
+    night1A:'آخذ الزقاق الأيمن', night1B:'آخذ الزقاق الأيسر',
+    night2Text:'في الزقاق الأيمن، حقيبة ممزّقة على الأرض. صوت يأتي من بعيد.',
+    night2A:'آخذ الحقيبة', night2B:'أُسرع وأمضي',
+    night3Text:'في الزقاق الأيسر، نافذة نصف مفتوحة. ضوء خافت يشتعل في الداخل.',
+    night3A:'أنظر إلى الداخل', night3B:'أنصرف',
+    night4Text:'في طريق العودة، خطوات تأتي من الخلف. يدك تلتصق بالحائط.',
+    night4A:'أهرب', night4B:'أتوقّف وأنظر',
+    endHighTitle:'سَبيدة',
+    endHighSub:'أشرقت الشمس من خلف الحائط.',
+    endHighQuote:'«استيقظ ياسين ضاحكًا. على الحائط رسم: بيتًا، أمًّا، ابنًا، وشمسًا.»',
+    endHighBody1:'نهض ياسين واتّجه إلى النافذة. وضع يده على الزجاج. قال: «ماما، الخارج مضيء.»',
+    endHighBody2:'كنت تعلم أن الغد غير مضمون. لكن الليلة، كان ياسين طفلًا. وهذا كل ما استطعت منحه.',
+    endLowTitle:'الصمت',
+    endLowSub:'لم يأتِ أي صوت من الغرفة.',
+    endLowQuote:'«لم يستيقظ ياسين صباحًا. نظر إليك فقط. لم يقل شيئًا.»',
+    endLowBody1:'رسمته كانت على الأرض: بيت فارغ، بلا نوافذ، بلا بشر.',
+    endLowBody2:'ركعتَ. وضعت يدك على كتفه. لم يتحرّك ياسين. فقط عيناه، للحظة، نظرتا إليك ثم أعرضتا.',
+    endMidTitle:'الشفق',
+    endMidSub:'لا مضيء ولا مظلم.',
+    endMidQuote:'«نظر إليك ياسين صباحًا وسأل: هل ستبقى الليلة؟»',
+    endMidBody1:'لم يكن لديك جواب. قبّلت رأسه فقط.',
+    endMidBody2:'في المنتصف، بين النهار والليل، بين الوعد والصمت.',
+    statTrust:'ثقة ياسين', statKept:'وعود محفوظة', statBroken:'وعود مكسورة',
+    statFood:'طعام', statWater:'ماء', statMed:'دواء',
+    keptBroken:'وعود محفوظة: {k} · مكسورة: {b}',
+    dialogStart1:'فتح ياسين عينيه. «ماما، لماذا الظلام في الخارج؟»',
+    dialogStart2:'أخرج ياسين رأسه من تحت البطانية. كان صوته أجشّ.',
+    dialogStart3:'سأل ياسين: «أين بابا؟» ثم نظر إلى الحائط.',
+    dialogStart4:'قال ياسين: «ستبقى الليلة؟ لقد وعدت.»',
+    dialogStart5:'جلس ياسين بهدوء. كان يحتضن حقيبة الرسم.',
+    dlgFeed1:'وضعت اللقمة في فمه. «شكرًا ماما.»',
+    dlgFeed2:'نظر إليك ومضغ ببطء. «كُلي أنتِ أيضًا.»',
+    dlgFeed3:'أخذ اللقمة وأعطاك نصفها.',
+    dlgWater1:'أخذ الكوب وشرب بهدوء.',
+    dlgWater2:'«بارد... لكنه جيد.»',
+    dlgWater3:'سقطت قطرة من طرف شفته. مسحتها.',
+    dlgMed1:'بلع الحبة وأغمض عينيه.',
+    dlgMed2:'«كان مرًّا... لكنني أفضل الآن.»',
+    dlgPlay1:'أخذ قلم تلوين. وضع الورقة في الوسط. «نرسم معًا؟»',
+    dlgPlay2:'رسمتما خطوطًا على الورق معًا. ضحك ياسين.',
+    dlgPlay3:'«هذا البيت. هذه أنتِ. هذا أنا.»',
+    dlgHug1:'وضع رأسه على صدرك. هدأ نَفَسه.',
+    dlgHug2:'يداه الصغيرتان التفّتا حول رقبتك.',
+    dlgHug3:'«ماما... لا تتركيني.»',
+    dlgStory1:'حكيت له عن الزيتونة. عن حديقة الجدّ. أنصت ياسين.',
+    dlgStory2:'عندما انتهت الحكاية قال: «أعدها.»',
+    dlgStory3:'نظر إلى السقف وابتسم.',
+    dlgPromise1:'وعدتَ. أومأ ياسين برأسه وهدأ.',
+    dlgPromise2:'حين وعدتَ، كأنّ شيئًا استقرّ فيه.',
+    dlgHungry:'قال ياسين: «ماما، بطني...» ونظر إلى الأرض.',
+    dlgThirsty:'كانت شفتاه يابستين. «ماء...»',
+    dlgSick:'كان ياسين يرتجف. جبهته ساخنة.',
+    dlgScared:'مع كل صوت بعيد، كان يتقوقع على نفسه.',
+    journalPillYaseen:'أعطيت الحبة الأخيرة لياسين.',
+    journalPillNeighbor:'أعطيت الحبة للجار. قضى ياسين ليلة صعبة.',
+    journalKeepPromise:'حفظت وعدي. نام ياسين.',
+    journalBreakPromise:'كسرت وعدي. أحضرت الدواء.',
+    journalStay:'بقيت مع ياسين.',
+    journalGo:'خرجت.'
+  },
+
+  he: {
+    dir:'rtl', langName:'עברית',
+    title:'ספידֶה', subtitle:'סיפורם של אם יאסין ויאסין', tagline:'חמישה ימים. חמישה לילות. הבטחה אחת.',
+    momName:'אם יאסין — בת ٣٤',
+    momDesc:'אם לבדה. ידיה עוד זוכרות ללוש לחם ולסרק את שיער בנה.',
+    kidName:'יאסין — בן 7',
+    kidDesc:'מפחד מהחושך. אוהב לצייר. שואל הרבה על אבא שלו.',
+    menuIntro:'יש לך חמישה ימים בלבד. חמישה ימים שיאסין יזכור שהוא עדיין ילד. אם תצאי בלילה, אולי תמצאי משהו. אם תישארי, אולי תאבדי משהו.',
+    menuQuote:'"כל מה שיש לי זה יאסין. אז יש לי הכול."',
+    btnNew:'משחק חדש', btnContinue:'המשך', btnHowto:'איך לשחק',
+    howtoTitle:'איך לשחק',
+    howto1:'בכל יום יש לך שלוש פעולות. כל פעולה עולה במשאב או משפיעה על יאסין. האמון של יאסין הוא הדבר החשוב ביותר — מעל 60 פירושו "ספידֶה", מתחת ל-40 פירושו "דממה".',
+    howto2:'לילה: או להישאר עם יאסין (יותר אמון, פחות משאבים) או לצאת לחפש (יותר משאבים, פחות אמון). בימים 2 ו-4 מופיעה דילמה מוסרית.',
+    howto3:'שחר: בכל בוקר את רואה את הציור של יאסין מהלילה שעבר. הציור מראה את מצב רוחו.',
+    howto4:'אין סוף "ניצחון" או "הפסד". כל סוף הוא מראה של חמשת הימים שלך.',
+    btnStart:'התחל', btnBack:'חזרה', btnAgain:'שחק שוב', btnMenu:'תפריט',
+    chipActs:'פעולות', chipTrust:'אמון יאסין',
+    dayBadge:'יום {d} מתוך {m}',
+    eveningTitle:'לילה',
+    eveningText:'יאסין מחזיק בקצה השמיכה. בחוץ, קול רחוק. הלילה או שתישארי, או שתצאי לחפש.',
+    evStay:'🤍 אני נשארת עם יאסין', evStaySub:'אמון +8 · לא נמצאים משאבים',
+    evGo:'🔦 אני יוצאת לחפש', evGoSub:'משאבים אפשריים · אמון -12 · סכנה',
+    drawTitle:'בוא נצייר יחד',
+    drawDesc:'יאסין הביא את הצבעים. ציירי על הנייר עם האצבע או העכבר. כשתסיימי, לחצי "מספיק".',
+    btnDrawDone:'מספיק',
+    actFeed:'🍲 האכלה', actFeedSub:'אוכל אחד',
+    actWater:'💧 מים', actWaterSub:'מים אחד',
+    actMedicine:'💊 תרופה', actMedicineSub:'אם חולה',
+    actPlay:'🎨 משחק', actPlaySub:'ציור',
+    actHug:'🤲 חיבוק', actHugSub:'הרגעה',
+    actStory:'📖 סיפור', actStorySub:'הרגעה',
+    actPromise:'✋ הבטחה', actPromiseSub:'רישום הבטחה',
+    dawnTitle:'שחר — יום {d}',
+    dawnNext:'יום הבא', dawnLast:'השחר האחרון',
+    dawnCapHigh:'יאסין הושיט את הציור שלו אלייך.',
+    dawnCapMid:'יאסין הניח את הציור על הרצפה וחלף על פניך.',
+    dawnCapLow:'יאסין החביא את הציור מתחת לשמיכה.',
+    dl1Title:'דילמה — הכדור האחרון',
+    dl1Text:'ליאסין יש חום. נשאר כדור אחרון בארון. מאחורי הדלת, שכן מתחנן — גם לאשתו יש חום.',
+    dl1A:'אני נותנת את הכדור ליאסין',
+    dl1ASub:'אמון +5 · יאסין מחלים · השכן עלול למות',
+    dl1B:'אני נותנת את הכדור לשכן',
+    dl1BSub:'יאסין עובר לילה קשה · אמון -15 · תרופה -1',
+    dl2Title:'דילמה — ההבטחה השבורה',
+    dl2Text:'הבטחת ליאסין שתישארי איתו הלילה. אבל עכשיו הגיעו חדשות: משלוח תרופות נשאר בסמטה האחורית — הלילה בלבד.',
+    dl2A:'אני נשארת — אני שומרת על ההבטחה',
+    dl2ASub:'אמון +10 · יאסין נרדם · משאבים קריטיים נשארים',
+    dl2B:'אני הולכת — אני מביאה את התרופה',
+    dl2BSub:'תרופה +1 · אמון -20 · יאסין נשאר ער כל הלילה',
+    nightTitle:'רחוב — צעד {n}',
+    night1Text:'את יוצאת מהמחסה. הרחוב ריק. שתי סמטאות חשוכות מול עיניך.',
+    night1A:'אני פונה לסמטה הימנית', night1B:'אני פונה לסמטה השמאלית',
+    night2Text:'בסמטה הימנית, תיק קרוע על האדמה. קול מגיע מרחוק.',
+    night2A:'אני מרימה את התיק', night2B:'אני ממהרת וממשיכה',
+    night3Text:'בסמטה השמאלית, חלון חצי פתוח. אור קלוש בוער בפנים.',
+    night3A:'אני מסתכלת פנימה', night3B:'אני מסתובבת והולכת',
+    night4Text:'בדרך חזרה, צעדים מגיעים מאחור. ידך נצמדת לקיר.',
+    night4A:'אני בורחת', night4B:'אני עוצרת ומסתכלת',
+    endHighTitle:'ספידֶה',
+    endHighSub:'השמש זרחה מאחורי הקיר.',
+    endHighQuote:'"יאסין התעורר בצחוק. על הקיר הוא צייר: בית, אם, בן, ושמש."',
+    endHighBody1:'יאסין קם והלך אל החלון. הוא הניח את ידו על הזכוכית. הוא אמר: "אמא, בחוץ אור."',
+    endHighBody2:'ידעת שמחר לא certainty. אבל הלילה, יאסין היה ילד. וזה היה הדבר היחיד שיכלת לתת לו.',
+    endLowTitle:'דממה',
+    endLowSub:'שום קול לא בא מהחדר.',
+    endLowQuote:'"יאסין לא קם בבוקר. הוא רק הסתכל עלייך. הוא לא אמר כלום."',
+    endLowBody1:'הציור שלו היה על הרצפה: בית ריק, בלי חלונות, בלי אנשים.',
+    endLowBody2:'כרעת. הנחת את ידך על כתפו. יאסין לא זז. רק העיניים שלו, לרגע, הסתכלו עלייך וחזרו.',
+    endMidTitle:'דמדומים',
+    endMidSub:'לא מואר, לא חשוך.',
+    endMidQuote:'"יאסין הסתכל עלייך בבוקר ושאל: תישארי הלילה?"',
+    endMidBody1:'לא היה לך מה לענות. רק נישקת את ראשו.',
+    endMidBody2:'באמצע הדרך, בין יום ללילה, בין הבטחה לדממה.',
+    statTrust:'אמון יאסין', statKept:'הבטחות שנשמרו', statBroken:'הבטחות שנשברו',
+    statFood:'אוכל', statWater:'מים', statMed:'תרופה',
+    keptBroken:'הבטחות שנשמרו: {k} · שנשברו: {b}',
+    dialogStart1:'יאסין פקח עיניים. "אמא, למה כל כך חשוך בחוץ?"',
+    dialogStart2:'יאסין הוציא את ראשו מתחת לשמיכה. קולו היה צרוד.',
+    dialogStart3:'יאסין שאל: "איפה אבא?" ואז הסתכל על הקיר.',
+    dialogStart4:'יאסין אמר: "תישארי הלילה? הבטחת."',
+    dialogStart5:'יאסין ישב בשקט. הוא חיבק את תיק הציור שלו.',
+    dlgFeed1:'הכנסת את הביס לפה שלו. "תודה אמא."',
+    dlgFeed2:'הוא הסתכל עלייך ולעס לאט. "גם את תאכלי."',
+    dlgFeed3:'הוא לקח את הביס ונתן לך חצי.',
+    dlgWater1:'הוא לקח את הכוס ושתה לאט.',
+    dlgWater2:'"קר... אבל טוב."',
+    dlgWater3:'טיפה זלגה מקצה שפתו. ניגבת אותה.',
+    dlgMed1:'הוא בלע את הכדור ועצם עיניים.',
+    dlgMed2:'"היה מר... אבל עכשיו יותר טוב."',
+    dlgPlay1:'הוא הרים צבע. שם את הנייר באמצע. "נצייר יחד?"',
+    dlgPlay2:'ציירתם קווים על הנייר יחד. יאסין צחק.',
+    dlgPlay3:'"זה הבית. זאת את. זה אני."',
+    dlgHug1:'הוא הניח את ראשו על החזה שלך. נשימתו נרגעה.',
+    dlgHug2:'ידיו הקטנות נכרכו סביב צווארך.',
+    dlgHug3:'"אמא... אל תעזבי אותי."',
+    dlgStory1:'סיפרת לו על עץ הזית. על הגן של סבא. יאסין הקשיב.',
+    dlgStory2:'כשהסיפור נגמר, הוא אמר: "שוב."',
+    dlgStory3:'הוא הסתכל על התקרה וחייך.',
+    dlgPromise1:'הבטחת. יאסין הנהן ונרגע.',
+    dlgPromise2:'כשהבטחת, משהו בו התיישב.',
+    dlgHungry:'יאסין אמר: "אמא, הבטן שלי..." והסתכל על הרצפה.',
+    dlgThirsty:'שפתיו היו יבשות. "מים..."',
+    dlgSick:'יאסין רעד. מצחו היה חם.',
+    dlgScared:'בכל קול רחוק, הוא התכווץ.',
+    journalPillYaseen:'נתתי את הכדור האחרון ליאסין.',
+    journalPillNeighbor:'נתתי את הכדור לשכן. יאסין עבר לילה קשה.',
+    journalKeepPromise:'שמרתי על ההבטחה. יאסין נרדם.',
+    journalBreakPromise:'שברתי את ההבטחה. הבאתי תרופה.',
+    journalStay:'נשארתי עם יאסין.',
+    journalGo:'יצאתי החוצה.'
+  }
+};
+
+let LANG = 'fa';
+function T(key, vars){
+  let s = (I18N[LANG] && I18N[LANG][key]) || (I18N.fa[key]) || key;
+  if(vars) for(const k in vars) s = s.replace(new RegExp('\\{'+k+'\\}','g'), vars[k]);
+  return s;
+}
+function applyLang(lang){
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = I18N[lang].dir;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.textContent = T(el.dataset.i18n);
+  });
+  document.querySelectorAll('#lang-switch button').forEach(b=>{
+    b.classList.toggle('on', b.dataset.lang===lang);
+  });
+  try{ localStorage.setItem('sapideh-lang', lang); }catch(e){}
+  refreshContinue();
+  if(S){ refreshHUD(); renderActions();
+    if($('screen-evening').classList.contains('active')) $('ev-text').textContent = T('eveningText');
+  }
+}
+
+/* ============================================================
    STATE
 ============================================================ */
-const SAVE_KEY='sapideh-mvp-v1';
+const SAVE_KEY='sapideh-mvp-v2';
 const MAX_DAY=5;
 
 const defaultState = () => ({
-  day: 1,
-  trust: 70,
-  food: 3,
-  water: 3,
-  medicine: 1,
+  day: 1, trust: 70, food: 3, water: 3, medicine: 1,
   yaseen: { hungry: 40, thirsty: 40, sick: false, scared: 25 },
-  promises: [],       // [{text,dueDay,kept}]
+  promises: [],
   journal: [],
   actionsLeft: 3,
-  dilemmaDone: {},    // {'2':true,'4':true}
+  dilemmaDone: {},
   flags: {},
-  lastNight: null,    // 'stay' | 'go'
+  lastNight: null,
   trustHistory: [70]
 });
-
 let S = null;
 
-/* ============================================================
-   SAVE / LOAD
-============================================================ */
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
-function load(){
-  try{ const raw = localStorage.getItem(SAVE_KEY); if(!raw) return null;
-    const d = JSON.parse(raw); return d;
-  }catch(e){ return null; }
-}
+function load(){ try{ const raw = localStorage.getItem(SAVE_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 
 /* ============================================================
@@ -396,51 +872,36 @@ const SW = shelter.width, SH = shelter.height;
 
 function drawShelter(){
   const t = performance.now()/1000;
-  const night = S.flags.eveningMode === true;
+  const night = S && S.flags.eveningMode === true;
 
-  // === BACKGROUND WALL ===
   const wallGrad = sctx.createLinearGradient(0,0,0,SH*0.65);
   wallGrad.addColorStop(0, night?'#1c1610':'#2c2318');
   wallGrad.addColorStop(1, night?'#221a12':'#3a2e20');
   sctx.fillStyle = wallGrad;
   sctx.fillRect(0,0,SW,SH*0.65);
 
-  // Wall plaster cracks
   sctx.strokeStyle = 'rgba(0,0,0,0.28)';
   sctx.lineWidth = 1.5;
   for(let i=0;i<7;i++){
     const x = 120+i*120 + Math.sin(t*0.2+i)*2;
     sctx.beginPath();
-    sctx.moveTo(x, 40);
-    sctx.lineTo(x+18, 100);
-    sctx.lineTo(x-6, 160);
-    sctx.lineTo(x+10, 220);
+    sctx.moveTo(x, 40); sctx.lineTo(x+18, 100);
+    sctx.lineTo(x-6, 160); sctx.lineTo(x+10, 220);
     sctx.stroke();
   }
 
-  // === FLOOR ===
   const floorGrad = sctx.createLinearGradient(0,SH*0.65,0,SH);
-  floorGrad.addColorStop(0,'#1e140c');
-  floorGrad.addColorStop(1,'#0d0906');
+  floorGrad.addColorStop(0,'#1e140c'); floorGrad.addColorStop(1,'#0d0906');
   sctx.fillStyle = floorGrad;
   sctx.fillRect(0,SH*0.65,SW,SH*0.35);
+  sctx.strokeStyle = '#0a0604'; sctx.lineWidth = 2;
+  sctx.beginPath(); sctx.moveTo(0,SH*0.65); sctx.lineTo(SW,SH*0.65); sctx.stroke();
 
-  // Floor seam
-  sctx.strokeStyle = '#0a0604';
-  sctx.lineWidth = 2;
-  sctx.beginPath();
-  sctx.moveTo(0,SH*0.65);sctx.lineTo(SW,SH*0.65);
-  sctx.stroke();
-
-  // === WINDOW (left) ===
-  const wx = 60, wy = 90, ww = 130, wh = 140;
-  // outside view — dark night sky
+  // WINDOW
+  const wx=60, wy=90, ww=130, wh=140;
   const skyGrad = sctx.createLinearGradient(wx,wy,wx,wy+wh);
-  skyGrad.addColorStop(0,'#0a1420');
-  skyGrad.addColorStop(1,'#1a2430');
-  sctx.fillStyle = skyGrad;
-  sctx.fillRect(wx,wy,ww,wh);
-  // stars
+  skyGrad.addColorStop(0,'#0a1420'); skyGrad.addColorStop(1,'#1a2430');
+  sctx.fillStyle = skyGrad; sctx.fillRect(wx,wy,ww,wh);
   for(let i=0;i<20;i++){
     const sx = wx + ((i*37)%ww);
     const sy = wy + ((i*53)%wh);
@@ -448,138 +909,91 @@ function drawShelter(){
     sctx.fillStyle = `rgba(220,220,255,${0.2+tw*0.5})`;
     sctx.fillRect(sx,sy,1.5,1.5);
   }
-  // crossbars
-  sctx.strokeStyle = '#4a3520';
-  sctx.lineWidth = 6;
+  sctx.strokeStyle = '#4a3520'; sctx.lineWidth = 6;
   sctx.strokeRect(wx,wy,ww,wh);
   sctx.beginPath();
-  sctx.moveTo(wx+ww/2,wy);sctx.lineTo(wx+ww/2,wy+wh);
-  sctx.moveTo(wx,wy+wh/2);sctx.lineTo(wx+ww,wy+wh/2);
+  sctx.moveTo(wx+ww/2,wy); sctx.lineTo(wx+ww/2,wy+wh);
+  sctx.moveTo(wx,wy+wh/2); sctx.lineTo(wx+ww,wy+wh/2);
   sctx.stroke();
 
-  // === BED (right) ===
-  const bx = 560, by = 380, bw = 300, bh = 90;
-  // mattress
-  sctx.fillStyle = '#3a2820';
-  sctx.fillRect(bx, by, bw, bh*0.5);
-  // blanket folds
+  // BED
+  const bx=560, by=380, bw=300, bh=90;
+  sctx.fillStyle = '#3a2820'; sctx.fillRect(bx, by, bw, bh*0.5);
   sctx.fillStyle = '#4a3020';
-  for(let i=0;i<5;i++){
-    sctx.fillRect(bx+10+i*55, by+6, 40, 24);
-  }
-  // pillow
+  for(let i=0;i<5;i++) sctx.fillRect(bx+10+i*55, by+6, 40, 24);
   sctx.fillStyle = '#5a4838';
-  sctx.beginPath();
-  sctx.ellipse(bx+bw-40, by-4, 40, 14, 0, 0, Math.PI*2);
-  sctx.fill();
-  // bed frame
+  sctx.beginPath(); sctx.ellipse(bx+bw-40, by-4, 40, 14, 0, 0, Math.PI*2); sctx.fill();
   sctx.fillStyle = '#2a1e14';
   sctx.fillRect(bx-6, by+bh*0.5, 6, 50);
   sctx.fillRect(bx+bw, by+bh*0.5, 6, 50);
   sctx.fillRect(bx-6, by+bh*0.5+44, bw+12, 6);
 
-  // === KITCHEN (center) ===
-  const kx = 380, ky = 400, kw = 160, kh = 70;
-  sctx.fillStyle = '#2a1c14';
-  sctx.fillRect(kx, ky, kw, kh);
-  // counter top
-  sctx.fillStyle = '#5a4838';
-  sctx.fillRect(kx-4, ky-4, kw+8, 8);
-  // pot on counter
+  // KITCHEN
+  const kx=380, ky=400, kw=160, kh=70;
+  sctx.fillStyle = '#2a1c14'; sctx.fillRect(kx, ky, kw, kh);
+  sctx.fillStyle = '#5a4838'; sctx.fillRect(kx-4, ky-4, kw+8, 8);
   sctx.fillStyle = '#1a1410';
-  sctx.beginPath();
-  sctx.ellipse(kx+60, ky-8, 22, 10, 0, Math.PI, 0);
-  sctx.fill();
+  sctx.beginPath(); sctx.ellipse(kx+60, ky-8, 22, 10, 0, Math.PI, 0); sctx.fill();
   sctx.fillRect(kx+38, ky-16, 44, 10);
-  sctx.fillStyle = '#0a0604';
-  sctx.fillRect(kx+56, ky-26, 8, 12);
+  sctx.fillStyle = '#0a0604'; sctx.fillRect(kx+56, ky-26, 8, 12);
 
-  // === CABINET (far right) ===
-  const cx = 880, cy = 300, cw = 60, ch = 170;
-  sctx.fillStyle = '#2a1e14';
-  sctx.fillRect(cx, cy, cw, ch);
-  sctx.strokeStyle = '#0a0604';
-  sctx.lineWidth = 2;
+  // CABINET
+  const cx=880, cy=300, cw=60, ch=170;
+  sctx.fillStyle = '#2a1e14'; sctx.fillRect(cx, cy, cw, ch);
+  sctx.strokeStyle = '#0a0604'; sctx.lineWidth = 2;
   sctx.strokeRect(cx+6, cy+6, cw-12, 50);
   sctx.strokeRect(cx+6, cy+66, cw-12, 50);
   sctx.strokeRect(cx+6, cy+126, cw-12, 38);
 
-  // === DOOR (mid-left) ===
-  const dx = 260, dy = 260, dw = 90, dh = 210;
-  sctx.fillStyle = '#1a1008';
-  sctx.fillRect(dx, dy, dw, dh);
-  sctx.strokeStyle = '#4a3520';
-  sctx.lineWidth = 4;
-  sctx.strokeRect(dx, dy, dw, dh);
+  // DOOR
+  const dx=260, dy=260, dw=90, dh=210;
+  sctx.fillStyle = '#1a1008'; sctx.fillRect(dx, dy, dw, dh);
+  sctx.strokeStyle = '#4a3520'; sctx.lineWidth = 4; sctx.strokeRect(dx, dy, dw, dh);
   sctx.fillStyle = '#c9a227';
-  sctx.beginPath();
-  sctx.arc(dx+dw-14, dy+dh/2, 3, 0, Math.PI*2);
-  sctx.fill();
+  sctx.beginPath(); sctx.arc(dx+dw-14, dy+dh/2, 3, 0, Math.PI*2); sctx.fill();
 
-  // === CANDLE flicker ===
-  const candleX = 700, candleY = 380;
-  sctx.fillStyle = '#3a2a1a';
-  sctx.fillRect(candleX-4, candleY-30, 8, 30);
+  // CANDLE
+  const candleX=700, candleY=380;
+  sctx.fillStyle = '#3a2a1a'; sctx.fillRect(candleX-4, candleY-30, 8, 30);
   const fl = 0.7 + Math.sin(t*8)*0.3;
   const flameGrad = sctx.createRadialGradient(candleX, candleY-38, 1, candleX, candleY-38, 30);
   flameGrad.addColorStop(0,`rgba(255,220,120,${0.9*fl})`);
   flameGrad.addColorStop(0.3,`rgba(255,160,60,${0.4*fl})`);
   flameGrad.addColorStop(1,'rgba(255,160,60,0)');
   sctx.fillStyle = flameGrad;
-  sctx.beginPath();
-  sctx.arc(candleX, candleY-38, 30, 0, Math.PI*2);
-  sctx.fill();
+  sctx.beginPath(); sctx.arc(candleX, candleY-38, 30, 0, Math.PI*2); sctx.fill();
   sctx.fillStyle = '#fff2c8';
-  sctx.beginPath();
-  sctx.ellipse(candleX, candleY-36, 3, 7, 0, 0, Math.PI*2);
-  sctx.fill();
+  sctx.beginPath(); sctx.ellipse(candleX, candleY-36, 3, 7, 0, 0, Math.PI*2); sctx.fill();
 
-  // === UMM YASEEN (player) ===
-  drawUmm(180, 430, t);
-
-  // === YASEEN ===
-  // where is he?
-  let yx = bx + 100, yy = by - 10;
-  if(S.yaseen.sick) yy += 4;
-  if(S.yaseen.scared > 60) yx += 10;
-  drawYaseen(yx, yy, t);
+  // PEOPLE
+  if(S){
+    drawUmm(180, 430, t);
+    let yx = bx + 100, yy = by - 10;
+    if(S.yaseen.sick) yy += 4;
+    if(S.yaseen.scared > 60) yx += 10;
+    drawYaseen(yx, yy, t);
+  }
 }
 
 function drawUmm(x, y, t){
   const breathe = Math.sin(t*1.4)*0.8;
-  // shadow
   sctx.fillStyle = 'rgba(0,0,0,0.5)';
-  sctx.beginPath();
-  sctx.ellipse(x, y+6, 26, 6, 0, 0, Math.PI*2);
-  sctx.fill();
-  // dress (long, dark)
+  sctx.beginPath(); sctx.ellipse(x, y+6, 26, 6, 0, 0, Math.PI*2); sctx.fill();
   sctx.fillStyle = '#2c1a18';
   sctx.beginPath();
-  sctx.moveTo(x-18, y+2);
-  sctx.lineTo(x-14, y-78);
+  sctx.moveTo(x-18, y+2); sctx.lineTo(x-14, y-78);
   sctx.quadraticCurveTo(x, y-86+breathe, x+14, y-78);
-  sctx.lineTo(x+18, y+2);
-  sctx.closePath();
-  sctx.fill();
-  // scarf (hijab) — deep red
+  sctx.lineTo(x+18, y+2); sctx.closePath(); sctx.fill();
   sctx.fillStyle = '#5a1818';
-  sctx.beginPath();
-  sctx.arc(x, y-88, 17, 0, Math.PI*2);
-  sctx.fill();
+  sctx.beginPath(); sctx.arc(x, y-88, 17, 0, Math.PI*2); sctx.fill();
   sctx.fillRect(x-17, y-88, 34, 18);
-  // face
   sctx.fillStyle = '#c9a27a';
-  sctx.beginPath();
-  sctx.arc(x, y-92, 11, 0, Math.PI*2);
-  sctx.fill();
-  // eyes (closed — tired)
-  sctx.strokeStyle = '#1a1410';
-  sctx.lineWidth = 1.4;
+  sctx.beginPath(); sctx.arc(x, y-92, 11, 0, Math.PI*2); sctx.fill();
+  sctx.strokeStyle = '#1a1410'; sctx.lineWidth = 1.4;
   sctx.beginPath();
   sctx.moveTo(x-5, y-94); sctx.lineTo(x-2, y-94);
   sctx.moveTo(x+2, y-94); sctx.lineTo(x+5, y-94);
   sctx.stroke();
-  // hands (held together)
   sctx.fillStyle = '#c9a27a';
   sctx.beginPath();
   sctx.arc(x-8, y-38, 4, 0, Math.PI*2);
@@ -589,96 +1003,28 @@ function drawUmm(x, y, t){
 
 function drawYaseen(x, y, t){
   const breathe = Math.sin(t*2.2)*1.1;
-  const shiver = S.yaseen.scared > 60 ? Math.sin(t*22)*0.8 : 0;
-  // shadow
+  const shiver = S && S.yaseen.scared > 60 ? Math.sin(t*22)*0.8 : 0;
   sctx.fillStyle = 'rgba(0,0,0,0.45)';
-  sctx.beginPath();
-  sctx.ellipse(x, y+4, 18, 4, 0, 0, Math.PI*2);
-  sctx.fill();
-  // body (small, sitting)
+  sctx.beginPath(); sctx.ellipse(x, y+4, 18, 4, 0, 0, Math.PI*2); sctx.fill();
   sctx.fillStyle = '#4a3a2a';
   sctx.beginPath();
-  sctx.moveTo(x-12, y+2);
-  sctx.lineTo(x-10, y-32);
-  sctx.lineTo(x+10, y-32);
-  sctx.lineTo(x+12, y+2);
-  sctx.closePath();
-  sctx.fill();
-  // head
+  sctx.moveTo(x-12, y+2); sctx.lineTo(x-10, y-32);
+  sctx.lineTo(x+10, y-32); sctx.lineTo(x+12, y+2);
+  sctx.closePath(); sctx.fill();
   sctx.fillStyle = '#e6b98c';
-  sctx.beginPath();
-  sctx.arc(x, y-42+breathe, 9+shiver, 0, Math.PI*2);
-  sctx.fill();
-  // hair
+  sctx.beginPath(); sctx.arc(x, y-42+breathe, 9+shiver, 0, Math.PI*2); sctx.fill();
   sctx.fillStyle = '#2a1a10';
-  sctx.beginPath();
-  sctx.arc(x, y-46+breathe, 10+shiver, Math.PI, 0);
-  sctx.fill();
-  // eyes
+  sctx.beginPath(); sctx.arc(x, y-46+breathe, 10+shiver, Math.PI, 0); sctx.fill();
   sctx.fillStyle = '#1a1410';
   sctx.beginPath();
   sctx.arc(x-3, y-42+breathe, 1.3, 0, Math.PI*2);
   sctx.arc(x+3, y-42+breathe, 1.3, 0, Math.PI*2);
   sctx.fill();
-
-  // mood indicator (subtle)
-  if(S.yaseen.sick){
+  if(S && S.yaseen.sick){
     sctx.fillStyle = 'rgba(200,80,80,0.6)';
-    sctx.beginPath();
-    sctx.arc(x, y-52, 3, 0, Math.PI*2);
-    sctx.fill();
+    sctx.beginPath(); sctx.arc(x, y-52, 3, 0, Math.PI*2); sctx.fill();
   }
 }
-
-/* ============================================================
-   DIALOGUE (persian, restrained)
-============================================================ */
-const DLG = {
-  dayStart: {
-    1: 'یاسین چشم‌هایش را باز کرد. «مامان، بیرون چرا این‌قدر تاریکه؟»',
-    2: 'یاسین سرش را از پتو بیرون آورد. صدایش خش داشت.',
-    3: 'یاسین پرسید: «بابا کجاست؟» و بعد به دیوار نگاه کرد.',
-    4: 'یاسین گفت: «امشب می‌مونی؟ قول دادی.»',
-    5: 'یاسین آرام نشسته بود. کیف نقاشی‌اش را بغل کرده بود.'
-  },
-  feed: [
-    'لقمه را در دهانش گذاشتی. «ممنون مامان.»',
-    'نگاهت کرد و آرام جوید. «تو هم بخور.»',
-    'لقمه را گرفت و نصفش را به تو داد.'
-  ],
-  water: [
-    'لیوان را گرفت و آرام نوشید.',
-    '«سردِ... ولی خوبه.»',
-    'قطره‌ای از گوشه لبش چکید. پاکش کردی.'
-  ],
-  medicine: [
-    'قرص را قورت داد و چشم‌هایش را بست.',
-    '«تلخ بود... ولی حالا بهترم.»'
-  ],
-  play: [
-    'مداد رنگی را برداشت. کاغذ را گذاشت وسط. «با هم بکشیم؟»',
-    'با هم روی کاغذ خط کشیدید. یاسین خندید.',
-    '«این خونه‌ست. این تو. این من.»'
-  ],
-  hug: [
-    'سرش را روی سینه‌ات گذاشت. نفسش آرام شد.',
-    'دست‌های کوچکش دور گردنت حلقه شد.',
-    '«مامان... ولم نکن.»'
-  ],
-  story: [
-    'از زیتون گفتی. از باغ پدربزرگ. یاسین گوش داد.',
-    'قصه که تمام شد، گفت: «باز بگو.»',
-    'به سقف نگاه کرد و لبخند زد.'
-  ],
-  promise: [
-    'قول دادی. یاسین سرش را تکان داد و آرام شد.',
-    'قول که دادی، انگار چیزی در او جا گرفت.'
-  ],
-  hungry: 'یاسین گفت: «مامان، شکمم...» و به زمین نگاه کرد.',
-  thirsty: 'لب‌هایش خشک شده بود. «آب...»',
-  sick: 'یاسین می‌لرزید. پیشانی‌اش داغ بود.',
-  scared: 'با هر صدای دوری، خودش را جمع می‌کرد.'
-};
 
 /* ============================================================
    TRUST & ENDINGS helpers
@@ -697,7 +1043,7 @@ function trustBand(){
    UI REFRESH
 ============================================================ */
 function refreshHUD(){
-  $('day-badge').textContent = 'روز ' + S.day + ' از ' + MAX_DAY;
+  $('day-badge').textContent = T('dayBadge', {d:S.day, m:MAX_DAY});
   $('c-food').textContent = S.food;
   $('c-water').textContent = S.water;
   $('c-med').textContent = S.medicine;
@@ -707,7 +1053,7 @@ function refreshHUD(){
 
 function showDialog(text, ms){
   const el = $('day-dialog');
-  el.innerHTML = text;
+  el.textContent = text;
   el.classList.add('show');
   clearTimeout(showDialog._t);
   showDialog._t = setTimeout(()=>el.classList.remove('show'), ms||3600);
@@ -717,45 +1063,45 @@ function showDialog(text, ms){
    ACTIONS
 ============================================================ */
 const ACTIONS = [
-  { id:'feed', label:'🍲 غذا دادن', sub:'یک غذا',
+  { id:'feed', labelKey:'actFeed', subKey:'actFeedSub',
     can:()=> S.food>0 && S.actionsLeft>0,
-    run:()=>{ S.food--; S.yaseen.hungry=Math.max(0,S.yaseen.hungry-45); adjustTrust(4); say(pick(DLG.feed)); } },
-  { id:'water', label:'💧 آب دادن', sub:'یک آب',
+    run:()=>{ S.food--; S.yaseen.hungry=Math.max(0,S.yaseen.hungry-45); adjustTrust(4); say(pick(['dlgFeed1','dlgFeed2','dlgFeed3'])); } },
+  { id:'water', labelKey:'actWater', subKey:'actWaterSub',
     can:()=> S.water>0 && S.actionsLeft>0,
-    run:()=>{ S.water--; S.yaseen.thirsty=Math.max(0,S.yaseen.thirsty-55); adjustTrust(3); say(pick(DLG.water)); } },
-  { id:'medicine', label:'💊 دارو', sub:'اگر بیمار',
+    run:()=>{ S.water--; S.yaseen.thirsty=Math.max(0,S.yaseen.thirsty-55); adjustTrust(3); say(pick(['dlgWater1','dlgWater2','dlgWater3'])); } },
+  { id:'medicine', labelKey:'actMedicine', subKey:'actMedicineSub',
     can:()=> S.medicine>0 && S.yaseen.sick && S.actionsLeft>0,
-    run:()=>{ S.medicine--; S.yaseen.sick=false; S.yaseen.hungry=Math.max(0,S.yaseen.hungry-10); adjustTrust(8); say(pick(DLG.medicine)); } },
-  { id:'play', label:'🎨 بازی کردن', sub:'نقاشی',
+    run:()=>{ S.medicine--; S.yaseen.sick=false; S.yaseen.hungry=Math.max(0,S.yaseen.hungry-10); adjustTrust(8); say(pick(['dlgMed1','dlgMed2'])); } },
+  { id:'play', labelKey:'actPlay', subKey:'actPlaySub',
     can:()=> S.actionsLeft>0,
     run:()=>{ openDrawModal(); } },
-  { id:'hug', label:'🤲 در آغوش', sub:'آرام‌کردن',
+  { id:'hug', labelKey:'actHug', subKey:'actHugSub',
     can:()=> S.actionsLeft>0,
-    run:()=>{ S.yaseen.scared=Math.max(0,S.yaseen.scared-30); adjustTrust(5); say(pick(DLG.hug)); } },
-  { id:'story', label:'📖 قصه گفتن', sub:'آرام‌کردن',
+    run:()=>{ S.yaseen.scared=Math.max(0,S.yaseen.scared-30); adjustTrust(5); say(pick(['dlgHug1','dlgHug2','dlgHug3'])); } },
+  { id:'story', labelKey:'actStory', subKey:'actStorySub',
     can:()=> S.actionsLeft>0,
-    run:()=>{ S.yaseen.scared=Math.max(0,S.yaseen.scared-18); adjustTrust(4); say(pick(DLG.story)); } },
-  { id:'promise', label:'✋ قول دادن', sub:'ثبت یک قول',
+    run:()=>{ S.yaseen.scared=Math.max(0,S.yaseen.scared-18); adjustTrust(4); say(pick(['dlgStory1','dlgStory2','dlgStory3'])); } },
+  { id:'promise', labelKey:'actPromise', subKey:'actPromiseSub',
     can:()=> S.actionsLeft>0,
     run:()=>{ makePromise(); } }
 ];
 
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
-function say(text){ showDialog(text, 3800); }
+function say(key){ showDialog(T(key), 3800); }
 
 function renderActions(){
   const wrap = $('day-actions');
   wrap.innerHTML = ACTIONS.map(a=>{
     const ok = a.can();
     return `<button class="act" data-act="${a.id}" ${ok?'':'disabled'}>
-      ${a.label}<small>${a.sub}</small></button>`;
+      ${T(a.labelKey)}<small>${T(a.subKey)}</small></button>`;
   }).join('');
 }
 function onAction(id){
   const a = ACTIONS.find(x=>x.id===id);
   if(!a || !a.can()) return;
   a.run();
-  if(id==='play') return; // handled by modal
+  if(id==='play') return;
   finishAction();
 }
 function finishAction(){
@@ -763,13 +1109,11 @@ function finishAction(){
   refreshHUD();
   renderActions();
   if(S.actionsLeft<=0){
-    // day ends, go to evening
     setTimeout(()=>{
       if(!S.dilemmaDone[S.day] && (S.day===2 || S.day===4)) triggerDilemma();
       else toEvening();
     }, 900);
   } else {
-    // check if a dilemma should trigger after 2nd action
     if((S.day===2 || S.day===4) && S.actionsLeft===1 && !S.dilemmaDone[S.day]){
       setTimeout(triggerDilemma, 1200);
     }
@@ -779,18 +1123,10 @@ function finishAction(){
 /* ============================================================
    PROMISE
 ============================================================ */
-const PROMISE_OPTIONS = [
-  { id:'stayTonight', text:'امشب پیشت می‌مانم', dueDayOffset:0 },
-  { id:'bringBack', text:'برایم یک چیز خوشحال‌کننده می‌آورم', dueDayOffset:1 },
-  { id:'tellStory', text:'هر شب برایت قصه می‌گویم', dueDayOffset:2 },
-  { id:'stayTillEnd', text:'تا آخر پیشت هستم', dueDayOffset:4 }
-];
 function makePromise(){
-  // simple: always make "stay tonight" — the most painful one
-  const opt = PROMISE_OPTIONS[0];
-  S.promises.push({ id:opt.id, text:opt.text, madeDay:S.day, dueDay:S.day, kept:null });
+  S.promises.push({ id:'stayTonight', madeDay:S.day, dueDay:S.day, kept:null });
   adjustTrust(3);
-  say(pick(DLG.promise));
+  say(pick(['dlgPromise1','dlgPromise2']));
   renderActions();
 }
 
@@ -806,17 +1142,11 @@ function triggerDilemma(){
 
 function dilemmaLastPill(){
   show('dilemma');
-  $('dl-title').textContent = 'معضل — قرص آخر';
-  $('dl-text').innerHTML = 'یاسین تب دارد. در کابینت یک قرص آخر مانده. از پشت در، همسایه‌ای التماس می‌کند که زنش هم تب دارد.';
+  $('dl-title').textContent = T('dl1Title');
+  $('dl-text').textContent = T('dl1Text');
   $('dl-choices').innerHTML = `
-    <button class="choice-btn" data-dl="pill-yaseen">
-      قرص را به یاسین می‌دهم
-      <small>اعتماد +۵ · یاسین خوب می‌شود · همسایه شاید بمیرد</small>
-    </button>
-    <button class="choice-btn" data-dl="pill-neighbor">
-      قرص را به همسایه می‌دهم
-      <small>یاسین شب سختی می‌گذراند · اعتماد -۱۵ · دارو -۱</small>
-    </button>
+    <button class="choice-btn" data-dl="pill-yaseen">${T('dl1A')}<small>${T('dl1ASub')}</small></button>
+    <button class="choice-btn" data-dl="pill-neighbor">${T('dl1B')}<small>${T('dl1BSub')}</small></button>
   `;
 }
 function resolveLastPill(c){
@@ -824,30 +1154,24 @@ function resolveLastPill(c){
     S.medicine = Math.max(0, S.medicine-1);
     S.yaseen.sick = false;
     adjustTrust(5);
-    S.journal.push({day:S.day, text:'قرص آخر را به یاسین دادم.'});
+    S.journal.push({day:S.day, text:'journalPillYaseen'});
   } else {
     S.medicine = Math.max(0, S.medicine-1);
     S.yaseen.sick = true;
     S.yaseen.scared += 15;
     adjustTrust(-15);
-    S.journal.push({day:S.day, text:'قرص را به همسایه دادم. یاسین شب سختی گذراند.'});
+    S.journal.push({day:S.day, text:'journalPillNeighbor'});
   }
   toEvening();
 }
 
 function dilemmaBrokenPromise(){
   show('dilemma');
-  $('dl-title').textContent = 'معضل — قول شکسته';
-  $('dl-text').innerHTML = 'به یاسین قول داده‌ای امشب پیشش بمانی. اما همین حالا خبر رسیده که یک محموله دارو در کوچۀ پشتی مانده — فقط امشب.';
+  $('dl-title').textContent = T('dl2Title');
+  $('dl-text').textContent = T('dl2Text');
   $('dl-choices').innerHTML = `
-    <button class="choice-btn" data-dl="stay-promise">
-      می‌مانم — قولم را نگه می‌دارم
-      <small>اعتماد +۱۰ · یاسین می‌خوابد · منابع بحرانی می‌مانند</small>
-    </button>
-    <button class="choice-btn" data-dl="break-promise">
-      می‌روم — دارو را می‌آورم
-      <small>دارو +۱ · اعتماد -۲۰ · یاسین تمام شب بیدار می‌ماند</small>
-    </button>
+    <button class="choice-btn" data-dl="stay-promise">${T('dl2A')}<small>${T('dl2ASub')}</small></button>
+    <button class="choice-btn" data-dl="break-promise">${T('dl2B')}<small>${T('dl2BSub')}</small></button>
   `;
 }
 function resolveBrokenPromise(c){
@@ -855,15 +1179,14 @@ function resolveBrokenPromise(c){
   if(c==='stay-promise'){
     if(p) p.kept = true;
     adjustTrust(10);
-    S.journal.push({day:S.day, text:'قولم را نگه داشتم. یاسین خوابید.'});
-    // go to dawn directly
+    S.journal.push({day:S.day, text:'journalKeepPromise'});
     setTimeout(()=>showDawn(), 500);
   } else {
     if(p) p.kept = false;
     S.medicine++;
     adjustTrust(-20);
     S.yaseen.scared += 20;
-    S.journal.push({day:S.day, text:'قولم را شکستم. دارو آوردم.'});
+    S.journal.push({day:S.day, text:'journalBreakPromise'});
     setTimeout(()=>showDawn(), 500);
   }
 }
@@ -874,7 +1197,10 @@ function resolveBrokenPromise(c){
 function toEvening(){
   S.flags.eveningMode = true;
   show('evening');
-  $('ev-text').innerHTML = 'یاسین لبۀ پتو را گرفته. بیرون، صدای دوری هست. امشب یا می‌مانی، یا برای جستجو بیرون می‌روی.';
+  $('ev-text').textContent = T('eveningText');
+  document.querySelectorAll('#screen-evening [data-i18n]').forEach(el=>{
+    if(el.dataset.i18n.startsWith('ev')) el.textContent = T(el.dataset.i18n);
+  });
 }
 
 function chooseEvening(choice){
@@ -883,12 +1209,10 @@ function chooseEvening(choice){
   if(choice==='stay'){
     S.yaseen.scared = Math.max(0, S.yaseen.scared-15);
     adjustTrust(8);
-    // promises kept?
     S.promises.forEach(p=>{ if(p.kept===null && p.id==='stayTonight') p.kept=true; });
-    S.journal.push({day:S.day, kind:'night', text:'پیش یاسین ماندم.'});
+    S.journal.push({day:S.day, kind:'night', text:'journalStay'});
     showDawn();
   } else {
-    // promises broken?
     S.promises.forEach(p=>{ if(p.kept===null && p.id==='stayTonight') p.kept=false; });
     adjustTrust(-12);
     startNightScavenge();
@@ -896,37 +1220,29 @@ function chooseEvening(choice){
 }
 
 /* ============================================================
-   NIGHT SCAVENGE (choice-chain)
+   NIGHT SCAVENGE
 ============================================================ */
 const NIGHT_EVENTS = [
-  {
-    text:'از پناهگاه بیرون می‌زنی. خیابان خالی است. دو کوچۀ تاریک جلوی توست.',
+  { textKey:'night1Text',
     choices:[
-      { label:'کوچۀ سمت راست را می‌روم', tag:'alley-r', gain:null },
-      { label:'کوچۀ سمت چپ را می‌روم', tag:'alley-l', gain:null }
-    ]
-  },
-  {
-    text:'در کوچۀ راست، یک کیف پاره روی زمین است. صدایی از دور می‌آید.',
+      { labelKey:'night1A', gain:null },
+      { labelKey:'night1B', gain:null }
+    ] },
+  { textKey:'night2Text',
     choices:[
-      { label:'کیف را برمی‌دارم', gain:{food:1,water:1} },
-      { label:'عجله می‌کنم و می‌روم', gain:null, risk:true }
-    ]
-  },
-  {
-    text:'در کوچۀ چپ، پنجره‌ای نیمه‌باز است. داخل خانه، نور کم‌سویی می‌سوزد.',
+      { labelKey:'night2A', gain:{food:1,water:1} },
+      { labelKey:'night2B', gain:null, risk:true }
+    ] },
+  { textKey:'night3Text',
     choices:[
-      { label:'داخل را نگاه می‌کنم', gain:{medicine:1}, risk:true },
-      { label:'دور می‌زنم', gain:{water:1} }
-    ]
-  },
-  {
-    text:'در راه برگشت، صدای قدمی از پشت سر می‌آید. دستت به دیوار می‌چسبد.',
+      { labelKey:'night3A', gain:{medicine:1}, risk:true },
+      { labelKey:'night3B', gain:{water:1} }
+    ] },
+  { textKey:'night4Text',
     choices:[
-      { label:'فرار می‌کنم', gain:null },
-      { label:'می‌ایستم و نگاه می‌کنم', gain:{food:1}, risk:true }
-    ]
-  }
+      { labelKey:'night4A', gain:null },
+      { labelKey:'night4B', gain:{food:1}, risk:true }
+    ] }
 ];
 
 let nightIdx = 0;
@@ -940,10 +1256,10 @@ function startNightScavenge(){
 }
 function renderNightEvent(i){
   const ev = NIGHT_EVENTS[i] || NIGHT_EVENTS[NIGHT_EVENTS.length-1];
-  $('nt-title').textContent = 'خیابان — گام ' + (i+1);
-  $('nt-text').textContent = ev.text;
+  $('nt-title').textContent = T('nightTitle', {n:i+1});
+  $('nt-text').textContent = T(ev.textKey);
   $('nt-choices').innerHTML = ev.choices.map((c,idx)=>
-    `<button class="choice-btn" data-nt="${idx}">${c.label}</button>`
+    `<button class="choice-btn" data-nt="${idx}">${T(c.labelKey)}</button>`
   ).join('');
 }
 function onNightChoice(idx){
@@ -972,8 +1288,7 @@ function resolveNightReturn(){
   S.food += nightGains.food;
   S.water += nightGains.water;
   S.medicine += nightGains.medicine;
-  S.journal.push({day:S.day, kind:'night',
-    text:'رفتم بیرون. '+Object.entries(nightGains).filter(([k,v])=>v>0).map(([k,v])=>k+' +'+v).join(', ') });
+  S.journal.push({day:S.day, kind:'night', text:'journalGo'});
   showDawn();
 }
 
@@ -981,236 +1296,145 @@ function resolveNightReturn(){
    DAWN + YASEEN'S DRAWING
 ============================================================ */
 function showDawn(){
-  // process overnight need changes
   S.yaseen.hungry = Math.min(100, S.yaseen.hungry + 20);
   S.yaseen.thirsty = Math.min(100, S.yaseen.thirsty + 20);
   if(S.yaseen.hungry > 85 && Math.random()<0.4) S.yaseen.sick = true;
-
-  // effect of starving/thirsty on trust
   if(S.yaseen.hungry > 90) adjustTrust(-4);
   if(S.yaseen.thirsty > 90) adjustTrust(-4);
   if(S.yaseen.scared > 70) adjustTrust(-3);
-
   save();
 
-  // dawn text
-  const dtext = {
-    1:'یاسین با اولین نور بیدار شد. زیر بالش چیزی پنهان کرده بود.',
-    2:'یاسین صبح آرام بود. دستش را روی کاغذ گذاشته بود.',
-    3:'یاسین به دیوار نگاه می‌کرد. یک چیزی زیر پتو پنهان کرده بود.',
-    4:'یاسین صبح نگاهت نکرد. کاغذی روی زمین بود.',
-    5:'آخرین سپیده. یاسین کنار پنجره ایستاده بود.'
-  }[S.day];
-
-  $('dawn-title').textContent = 'سپیده — روز ' + S.day;
-  $('dawn-text').textContent = dtext;
-
-  const caption = trustBand()==='high'
-    ? 'یاسین نقاشی‌اش را طرف تو گرفت.'
-    : trustBand()==='mid'
-      ? 'یاسین نقاشی را روی زمین گذاشت و از کنارت گذشت.'
-      : 'یاسین نقاشی را زیر پتو قایم کرد.';
-
+  $('dawn-title').textContent = T('dawnTitle', {d:S.day});
+  $('dawn-text').textContent = T('dialogStart'+S.day) || '';
+  const caption = trustBand()==='high' ? T('dawnCapHigh')
+                : trustBand()==='mid'  ? T('dawnCapMid')
+                : T('dawnCapLow');
   $('dawn-caption').textContent = caption;
-
   drawYaseenDrawing($('drawing'));
-
-  $('btn-dawn-next').textContent = S.day >= MAX_DAY ? 'آخرین سپیده' : 'روز بعد';
-
+  $('btn-dawn-next').textContent = S.day >= MAX_DAY ? T('dawnLast') : T('dawnNext');
   show('dawn');
 }
 
-/* ---- Yaseen's Drawing (procedural) ---- */
 function drawYaseenDrawing(cv){
   const ctx = cv.getContext('2d');
   const w = cv.width, h = cv.height;
-  // paper
-  ctx.fillStyle = '#f0e4c4';
-  ctx.fillRect(0,0,w,h);
-  // subtle paper texture
+  ctx.fillStyle = '#f0e4c4'; ctx.fillRect(0,0,w,h);
   for(let i=0;i<400;i++){
     ctx.fillStyle = `rgba(150,120,80,${0.02+Math.random()*0.03})`;
     ctx.fillRect(Math.random()*w, Math.random()*h, 1, 1);
   }
-  // wobbly border (child style)
-  ctx.strokeStyle = '#8b2020';
-  ctx.lineWidth = 3;
-  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#8b2020'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
   const seed = (S.day*97 + 13) % 1000;
   const rr = (i)=>{ const x=Math.sin(seed+i*3.7)*1000; return x - Math.floor(x); };
+  const margin = 22, step = 24;
   ctx.beginPath();
-  const margin = 22;
-  const step = 24;
-  // top
-  let px = margin, py = margin;
-  ctx.moveTo(px,py);
-  for(let x=margin; x<=w-margin; x+=step){
-    ctx.lineTo(x, margin + (rr(x)-0.5)*6);
-  }
-  for(let y=margin; y<=h-margin; y+=step){
-    ctx.lineTo(w-margin + (rr(y)-0.5)*6, y);
-  }
-  for(let x=w-margin; x>=margin; x-=step){
-    ctx.lineTo(x, h-margin + (rr(x+3)-0.5)*6);
-  }
-  for(let y=h-margin; y>=margin; y-=step){
-    ctx.lineTo(margin + (rr(y+7)-0.5)*6, y);
-  }
-  ctx.closePath();
-  ctx.stroke();
+  ctx.moveTo(margin,margin);
+  for(let x=margin; x<=w-margin; x+=step) ctx.lineTo(x, margin+(rr(x)-0.5)*6);
+  for(let y=margin; y<=h-margin; y+=step) ctx.lineTo(w-margin+(rr(y)-0.5)*6, y);
+  for(let x=w-margin; x>=margin; x-=step) ctx.lineTo(x, h-margin+(rr(x+3)-0.5)*6);
+  for(let y=h-margin; y>=margin; y-=step) ctx.lineTo(margin+(rr(y+7)-0.5)*6, y);
+  ctx.closePath(); ctx.stroke();
 
   const trust = S.trust;
-  const band = trustBand();
-
-  // ===== SUN / SKY (if trust > 55) =====
   if(trust > 55){
-    // sky
     ctx.fillStyle = 'rgba(160,200,230,0.6)';
     ctx.fillRect(margin, margin, w-2*margin, h*0.5);
-    // sun
     const sunA = (trust-55)/45;
     ctx.fillStyle = `rgba(240,190,60,${0.5+sunA*0.5})`;
-    ctx.beginPath();
-    ctx.arc(w*0.72, h*0.28, 38+sunA*10, 0, Math.PI*2);
-    ctx.fill();
-    // sun rays (hand-drawn)
+    ctx.beginPath(); ctx.arc(w*0.72, h*0.28, 38+sunA*10, 0, Math.PI*2); ctx.fill();
     ctx.strokeStyle = `rgba(230,160,50,${0.5+sunA*0.5})`;
     ctx.lineWidth = 2.5;
     for(let i=0;i<10;i++){
       const a = i/10*Math.PI*2;
       const r1 = 44+sunA*12, r2 = 58+sunA*16;
       ctx.beginPath();
-      ctx.moveTo(w*0.72 + Math.cos(a)*r1, h*0.28 + Math.sin(a)*r1);
-      ctx.lineTo(w*0.72 + Math.cos(a)*r2, h*0.28 + Math.sin(a)*r2);
+      ctx.moveTo(w*0.72+Math.cos(a)*r1, h*0.28+Math.sin(a)*r1);
+      ctx.lineTo(w*0.72+Math.cos(a)*r2, h*0.28+Math.sin(a)*r2);
       ctx.stroke();
     }
   } else {
-    // dull sky
     ctx.fillStyle = trust>40 ? 'rgba(180,180,180,0.5)' : 'rgba(90,80,80,0.55)';
     ctx.fillRect(margin, margin, w-2*margin, h*0.5);
   }
 
-  // ===== GROUND =====
   const groundY = margin + h*0.5;
   ctx.fillStyle = trust>55 ? '#6a9a4a' : '#5a4a3a';
   ctx.fillRect(margin, groundY, w-2*margin, h-margin-groundY);
 
-  // ===== HOUSE =====
   const hx = w*0.32, hy = groundY-h*0.28, hw = w*0.28, hh = h*0.28;
-  // walls
   ctx.fillStyle = trust>55 ? '#c9b48a' : '#8a7a6a';
   ctx.fillRect(hx, hy, hw, hh);
-  // roof (triangle)
   ctx.fillStyle = '#8b2020';
   ctx.beginPath();
-  ctx.moveTo(hx-10, hy);
-  ctx.lineTo(hx+hw/2, hy-h*0.1);
-  ctx.lineTo(hx+hw+10, hy);
-  ctx.closePath();
-  ctx.fill();
-  // door
+  ctx.moveTo(hx-10, hy); ctx.lineTo(hx+hw/2, hy-h*0.1); ctx.lineTo(hx+hw+10, hy);
+  ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#4a3020';
   ctx.fillRect(hx+hw*0.4, hy+hh*0.55, hw*0.2, hh*0.45);
-  // windows — only if trust > 55
+
   if(trust > 55){
     ctx.fillStyle = '#a8d8e8';
     ctx.fillRect(hx+hw*0.12, hy+hh*0.2, hw*0.2, hh*0.25);
     ctx.fillRect(hx+hw*0.68, hy+hh*0.2, hw*0.2, hh*0.25);
-    ctx.strokeStyle = '#4a3020';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#4a3020'; ctx.lineWidth = 2;
     ctx.strokeRect(hx+hw*0.12, hy+hh*0.2, hw*0.2, hh*0.25);
     ctx.strokeRect(hx+hw*0.68, hy+hh*0.2, hw*0.2, hh*0.25);
-    // crossbars
     ctx.beginPath();
     ctx.moveTo(hx+hw*0.22, hy+hh*0.2); ctx.lineTo(hx+hw*0.22, hy+hh*0.45);
     ctx.moveTo(hx+hw*0.12, hy+hh*0.325); ctx.lineTo(hx+hw*0.32, hy+hh*0.325);
     ctx.stroke();
-  } else if (trust > 40){
-    // one dark window
+  } else if(trust > 40){
     ctx.fillStyle = '#3a3020';
     ctx.fillRect(hx+hw*0.2, hy+hh*0.25, hw*0.24, hh*0.25);
   }
 
-  // ===== PEOPLE (only if trust > 55) =====
   if(trust > 55){
-    // mom and child holding hands
-    const c1 = { x: w*0.62, y: groundY-6 };
-    const c2 = { x: w*0.72, y: groundY-6 };
+    const c1 = { x:w*0.62, y:groundY-6 };
+    const c2 = { x:w*0.72, y:groundY-6 };
     drawStickPerson(ctx, c1.x, c1.y, 34, '#3a2a20', true);
     drawStickPerson(ctx, c2.x, c2.y, 22, '#4a3a2a', false);
-    // hands
-    ctx.strokeStyle = '#3a2a20';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(c1.x+6, c1.y-18);
-    ctx.lineTo(c2.x-5, c2.y-12);
+    ctx.moveTo(c1.x+6, c1.y-18); ctx.lineTo(c2.x-5, c2.y-12);
     ctx.stroke();
-  } else if (trust > 30){
-    // single figure (mom only)
+  } else if(trust > 30){
     drawStickPerson(ctx, w*0.68, groundY-6, 34, '#3a2a20', true);
-  } else {
-    // nothing — empty yard
   }
 
-  // ===== BIRDS (high trust) =====
   if(trust > 75){
-    ctx.strokeStyle = '#1a1410';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#1a1410'; ctx.lineWidth = 2;
     for(let i=0;i<3;i++){
-      const bx = w*0.15 + i*30;
-      const by = h*0.22 + Math.sin(i)*6;
+      const bx = w*0.15 + i*30, by = h*0.22 + Math.sin(i)*6;
       ctx.beginPath();
-      ctx.moveTo(bx-6, by);
-      ctx.quadraticCurveTo(bx-3, by-4, bx, by);
+      ctx.moveTo(bx-6, by); ctx.quadraticCurveTo(bx-3, by-4, bx, by);
       ctx.quadraticCurveTo(bx+3, by-4, bx+6, by);
       ctx.stroke();
     }
   }
 
-  // ===== RAIN (very low trust) =====
   if(trust < 30){
-    ctx.strokeStyle = 'rgba(60,60,90,0.6)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(60,60,90,0.6)'; ctx.lineWidth = 1.5;
     for(let i=0;i<18;i++){
       const rx = margin + Math.random()*(w-2*margin);
       const ry = margin + Math.random()*(h*0.5);
       ctx.beginPath();
-      ctx.moveTo(rx, ry);
-      ctx.lineTo(rx-3, ry+10);
+      ctx.moveTo(rx, ry); ctx.lineTo(rx-3, ry+10);
       ctx.stroke();
     }
   }
 }
 
 function drawStickPerson(ctx, x, y, hgt, color, isMom){
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = 'round';
-  // head
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x, y-hgt, hgt*0.18, 0, Math.PI*2); ctx.stroke();
   ctx.beginPath();
-  ctx.arc(x, y-hgt, hgt*0.18, 0, Math.PI*2);
-  ctx.stroke();
-  // body
+  ctx.moveTo(x, y-hgt+hgt*0.18); ctx.lineTo(x, y-hgt*0.4); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(x, y-hgt+hgt*0.18);
-  ctx.lineTo(x, y-hgt*0.4);
-  ctx.stroke();
-  // arms
+  ctx.moveTo(x, y-hgt*0.75); ctx.lineTo(x-hgt*0.3, y-hgt*0.5);
+  ctx.moveTo(x, y-hgt*0.75); ctx.lineTo(x+hgt*0.3, y-hgt*0.5); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(x, y-hgt*0.75);
-  ctx.lineTo(x-hgt*0.3, y-hgt*0.5);
-  ctx.moveTo(x, y-hgt*0.75);
-  ctx.lineTo(x+hgt*0.3, y-hgt*0.5);
-  ctx.stroke();
-  // legs
-  ctx.beginPath();
-  ctx.moveTo(x, y-hgt*0.4);
-  ctx.lineTo(x-hgt*0.22, y);
-  ctx.moveTo(x, y-hgt*0.4);
-  ctx.lineTo(x+hgt*0.22, y);
-  ctx.stroke();
-  // mom gets a little scarf (red)
+  ctx.moveTo(x, y-hgt*0.4); ctx.lineTo(x-hgt*0.22, y);
+  ctx.moveTo(x, y-hgt*0.4); ctx.lineTo(x+hgt*0.22, y); ctx.stroke();
   if(isMom){
     ctx.fillStyle = '#8b2020';
     ctx.beginPath();
@@ -1231,45 +1455,28 @@ let lastPt = null;
 function initDrawCanvas(){
   dctx.fillStyle = '#f0e4c4';
   dctx.fillRect(0,0,drawCv.width,drawCv.height);
-  dctx.lineJoin = 'round';
-  dctx.lineCap = 'round';
+  dctx.lineJoin = 'round'; dctx.lineCap = 'round';
 }
 function openDrawModal(){
   initDrawCanvas();
   $('modal-draw').classList.add('show');
 }
-function closeDrawModal(){
-  $('modal-draw').classList.remove('show');
-}
+function closeDrawModal(){ $('modal-draw').classList.remove('show'); }
 function drawLine(x1,y1,x2,y2){
-  dctx.strokeStyle = drawingColor;
-  dctx.lineWidth = 3.5;
-  dctx.beginPath();
-  dctx.moveTo(x1,y1);
-  dctx.lineTo(x2,y2);
-  dctx.stroke();
-  // soft pencil shadow
-  dctx.strokeStyle = 'rgba(0,0,0,0.12)';
-  dctx.lineWidth = 1.2;
-  dctx.beginPath();
-  dctx.moveTo(x1+0.7,y1+0.7);
-  dctx.lineTo(x2+0.7,y2+0.7);
-  dctx.stroke();
+  dctx.strokeStyle = drawingColor; dctx.lineWidth = 3.5;
+  dctx.beginPath(); dctx.moveTo(x1,y1); dctx.lineTo(x2,y2); dctx.stroke();
+  dctx.strokeStyle = 'rgba(0,0,0,0.12)'; dctx.lineWidth = 1.2;
+  dctx.beginPath(); dctx.moveTo(x1+0.7,y1+0.7); dctx.lineTo(x2+0.7,y2+0.7); dctx.stroke();
 }
 function canvasPt(ev){
   const r = drawCv.getBoundingClientRect();
   const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX);
   const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY);
-  return {
-    x: (cx - r.left) * (drawCv.width / r.width),
-    y: (cy - r.top) * (drawCv.height / r.height)
-  };
+  return { x:(cx-r.left)*(drawCv.width/r.width), y:(cy-r.top)*(drawCv.height/r.height) };
 }
 drawCv.addEventListener('pointerdown', e=>{
-  e.preventDefault();
-  isDrawing = true;
-  const p = canvasPt(e);
-  lastPt = p;
+  e.preventDefault(); isDrawing = true;
+  const p = canvasPt(e); lastPt = p;
   drawLine(p.x-0.5, p.y, p.x+0.5, p.y);
   try{ drawCv.setPointerCapture(e.pointerId); }catch(_){}
 });
@@ -1283,7 +1490,6 @@ drawCv.addEventListener('pointermove', e=>{
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>{
   drawCv.addEventListener(ev, ()=>{ isDrawing = false; lastPt = null; });
 });
-
 document.querySelectorAll('.color-swatch').forEach(sw=>{
   sw.addEventListener('click', ()=>{
     drawingColor = sw.dataset.c;
@@ -1291,13 +1497,11 @@ document.querySelectorAll('.color-swatch').forEach(sw=>{
     sw.style.outline = '2px solid #fff';
   });
 });
-
 $('btn-draw-done').addEventListener('click', ()=>{
   closeDrawModal();
-  // reward play
   S.yaseen.scared = Math.max(0, S.yaseen.scared-15);
   adjustTrust(8);
-  say(pick(DLG.play));
+  say(pick(['dlgPlay1','dlgPlay2','dlgPlay3']));
   finishAction();
 });
 
@@ -1310,51 +1514,34 @@ function finishCampaign(){
   const kept = S.promises.filter(p=>p.kept===true).length;
   const broken = S.promises.filter(p=>p.kept===false).length;
 
-  let title, sub, quote, body;
+  let titleKey, subKey, quoteKey, b1Key, b2Key;
   if(band==='high'){
-    title = 'سپیده';
-    sub = 'خورشید از پشت دیوار بیرون زد.';
-    quote = '«یاسین با خنده از خواب بیدار شد. روی دیوار نقاشی کشیده بود: یک خانه، یک مادر، یک پسر، و یک خورشید.»';
-    body = `
-      <p>یاسین بلند شد و به سمت پنجره رفت. دستش را روی شیشه گذاشت.
-      گفت: «مامان، بیرون روشنه.»</p>
-      <p>تو می‌دانستی فردا معلوم نیست. اما امشب، یاسین بچه بود.
-      و این، تنها چیزی بود که می‌توانستی به او بدهی.</p>
-      <p class="muted">قول‌های نگه‌داشته‌شده: ${kept} · شکسته: ${broken}</p>
-    `;
+    titleKey='endHighTitle'; subKey='endHighSub'; quoteKey='endHighQuote';
+    b1Key='endHighBody1'; b2Key='endHighBody2';
   } else if(band==='low'){
-    title = 'سکوت';
-    sub = 'هیچ صدایی از اتاق نمی‌آمد.';
-    quote = '«یاسین صبح بیدار نشد. فقط نگاهت کرد. هیچ حرفی نزد.»';
-    body = `
-      <p>نقاشی‌اش روی زمین بود: یک خانه خالی، بدون پنجره، بدون آدم.</p>
-      <p>زانو زدی. دستت را روی شانه‌اش گذاشتی. یاسین تکان نخورد.
-      فقط چشم‌هایش، یک لحظه، به تو نگاه کرد و برگشت.</p>
-      <p class="muted">قول‌های نگه‌داشته‌شده: ${kept} · شکسته: ${broken}</p>
-    `;
+    titleKey='endLowTitle'; subKey='endLowSub'; quoteKey='endLowQuote';
+    b1Key='endLowBody1'; b2Key='endLowBody2';
   } else {
-    title = 'گرگ‌ومیش';
-    sub = 'نه روشن، نه تاریک.';
-    quote = '«یاسین صبح نگاهت کرد و پرسید: امشب می‌مونی؟»';
-    body = `
-      <p>تو جوابی نداشتی که بدهی. فقط سرش را بوسیدی.</p>
-      <p>میان راه، میان روز و شب، میان قول و سکوت.</p>
-      <p class="muted">قول‌های نگه‌داشته‌شده: ${kept} · شکسته: ${broken}</p>
-    `;
+    titleKey='endMidTitle'; subKey='endMidSub'; quoteKey='endMidQuote';
+    b1Key='endMidBody1'; b2Key='endMidBody2';
   }
 
-  $('end-title').textContent = title;
-  $('end-sub').textContent = sub;
-  $('end-quote').textContent = quote;
+  $('end-title').textContent = T(titleKey);
+  $('end-sub').textContent = T(subKey);
+  $('end-quote').textContent = T(quoteKey);
   $('end-stats').innerHTML = `
-    <div class="stat"><b>${S.trust}</b><span>اعتماد یاسین</span></div>
-    <div class="stat"><b>${kept}</b><span>قول نگه‌داشته</span></div>
-    <div class="stat"><b>${broken}</b><span>قول شکسته</span></div>
-    <div class="stat"><b>${S.food}</b><span>غذا</span></div>
-    <div class="stat"><b>${S.water}</b><span>آب</span></div>
-    <div class="stat"><b>${S.medicine}</b><span>دارو</span></div>
+    <div class="stat"><b>${S.trust}</b><span>${T('statTrust')}</span></div>
+    <div class="stat"><b>${kept}</b><span>${T('statKept')}</span></div>
+    <div class="stat"><b>${broken}</b><span>${T('statBroken')}</span></div>
+    <div class="stat"><b>${S.food}</b><span>${T('statFood')}</span></div>
+    <div class="stat"><b>${S.water}</b><span>${T('statWater')}</span></div>
+    <div class="stat"><b>${S.medicine}</b><span>${T('statMed')}</span></div>
   `;
-  $('end-text').innerHTML = body;
+  $('end-text').innerHTML = `
+    <p>${T(b1Key)}</p>
+    <p>${T(b2Key)}</p>
+    <p class="muted">${T('keptBroken', {k:kept, b:broken})}</p>
+  `;
   show('ending');
 }
 
@@ -1363,12 +1550,11 @@ function finishCampaign(){
 ============================================================ */
 function startDay(){
   S.actionsLeft = 3;
-  // Yaseen's morning state
-  if(S.yaseen.hungry > 70) setTimeout(()=>say(DLG.hungry), 800);
-  else if(S.yaseen.thirsty > 70) setTimeout(()=>say(DLG.thirsty), 800);
-  else if(S.yaseen.sick) setTimeout(()=>say(DLG.sick), 800);
-  else if(S.yaseen.scared > 60) setTimeout(()=>say(DLG.scared), 800);
-  else setTimeout(()=>say(DLG.dayStart[S.day] || ''), 800);
+  if(S.yaseen.hungry > 70) setTimeout(()=>say('dlgHungry'), 800);
+  else if(S.yaseen.thirsty > 70) setTimeout(()=>say('dlgThirsty'), 800);
+  else if(S.yaseen.sick) setTimeout(()=>say('dlgSick'), 800);
+  else if(S.yaseen.scared > 60) setTimeout(()=>say('dlgScared'), 800);
+  else setTimeout(()=>say('dialogStart'+S.day), 800);
 
   refreshHUD();
   renderActions();
@@ -1378,33 +1564,17 @@ function startDay(){
 /* ============================================================
    INPUT BINDINGS
 ============================================================ */
-$('btn-start').addEventListener('click', ()=>{
-  S = defaultState();
-  save();
-  show('day');
-  startDay();
-});
-$('btn-continue').addEventListener('click', ()=>{
-  const d = load();
-  if(!d) return;
-  S = d;
-  startDay();
-});
+$('btn-start').addEventListener('click', ()=>{ S = defaultState(); save(); show('day'); startDay(); });
+$('btn-continue').addEventListener('click', ()=>{ const d = load(); if(!d) return; S = d; startDay(); });
 $('btn-howto').addEventListener('click', ()=> show('howto'));
 $('btn-howto-back').addEventListener('click', ()=> show('menu'));
-$('btn-howto-start').addEventListener('click', ()=>{
-  S = defaultState();
-  save();
-  show('day');
-  startDay();
-});
+$('btn-howto-start').addEventListener('click', ()=>{ S = defaultState(); save(); show('day'); startDay(); });
 
 $('day-actions').addEventListener('click', e=>{
   const b = e.target.closest('.act');
   if(!b || b.disabled) return;
   onAction(b.dataset.act);
 });
-
 $('dl-choices').addEventListener('click', e=>{
   const b = e.target.closest('.choice-btn');
   if(!b) return;
@@ -1412,39 +1582,27 @@ $('dl-choices').addEventListener('click', e=>{
   if(S.day===2) resolveLastPill(v);
   else if(S.day===4) resolveBrokenPromise(v);
 });
-
 document.querySelector('#screen-evening .choice-list').addEventListener('click', e=>{
   const b = e.target.closest('.choice-btn');
   if(!b) return;
   chooseEvening(b.dataset.ev);
 });
-
 $('nt-choices').addEventListener('click', e=>{
   const b = e.target.closest('.choice-btn');
   if(!b) return;
   onNightChoice(Number(b.dataset.nt));
 });
-
 $('btn-dawn-next').addEventListener('click', ()=>{
-  if(S.day >= MAX_DAY){
-    finishCampaign();
-    return;
-  }
-  S.day++;
-  save();
-  startDay();
+  if(S.day >= MAX_DAY){ finishCampaign(); return; }
+  S.day++; save(); startDay();
 });
+$('btn-again').addEventListener('click', ()=>{ S = defaultState(); save(); show('day'); startDay(); });
+$('btn-end-menu').addEventListener('click', ()=>{ clearSave(); refreshContinue(); show('menu'); });
 
-$('btn-again').addEventListener('click', ()=>{
-  S = defaultState();
-  save();
-  show('day');
-  startDay();
-});
-$('btn-end-menu').addEventListener('click', ()=>{
-  clearSave();
-  refreshContinue();
-  show('menu');
+$('lang-switch').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-lang]');
+  if(!b) return;
+  applyLang(b.dataset.lang);
 });
 
 /* ============================================================
@@ -1459,17 +1617,25 @@ function refreshContinue(){
    ANIMATION LOOP
 ============================================================ */
 function loop(){
-  if($('screen-day').classList.contains('active')){
-    drawShelter();
-  }
+  if($('screen-day').classList.contains('active')) drawShelter();
   requestAnimationFrame(loop);
 }
 
 /* ============================================================
    INIT
 ============================================================ */
+let savedLang = null;
+try{ savedLang = localStorage.getItem('sapideh-lang'); }catch(e){}
+if(!savedLang){
+  const bl = (navigator.language || 'fa').toLowerCase();
+  if(bl.startsWith('en')) savedLang='en';
+  else if(bl.startsWith('ar')) savedLang='ar';
+  else if(bl.startsWith('he') || bl.startsWith('iw')) savedLang='he';
+  else savedLang='fa';
+}
+applyLang(savedLang);
 refreshContinue();
-drawShelter(); // pre-draw
+drawShelter();
 requestAnimationFrame(loop);
 initDrawCanvas();
 
