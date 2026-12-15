@@ -60,7 +60,7 @@ function updateLiveCounter(lang) {
 function render(lang) {
   const t = data.i18n[lang];
   document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr';
+  document.documentElement.dir = (lang === 'fa' || lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
   document.title = t.title + ' | Gaza Monitor';
   document.getElementById('title').textContent = t.title;
 
