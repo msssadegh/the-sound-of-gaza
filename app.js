@@ -6,7 +6,25 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
-    gameNames: {
+  newsTitles: {
+    fa: "آخرین اخبار غزه",
+    en: "Latest News from Gaza",
+    ar: "آخر الأخبار من غزة",
+    he: "חדשות אחרונות מעזה"
+  },
+  gameTitles: {
+    fa: "مأموریت‌های میدانی",
+    en: "Field Missions",
+    ar: "مهام میدانیة",
+    he: "משימות שטח"
+  },
+  counterLabels: {
+    fa: { days: "روزهای جنگ", time: "مدت زمان جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟", d: "روز", h: "ساعت" },
+    en: { days: "Days of War", time: "War Duration", update: "Last Update", help: "How to Help?", d: "days", h: "hours" },
+    ar: { days: "أيام الحرب", time: "مدة الحرب", update: "آخر تحديث", help: "كيف نساعد؟", d: "يوم", h: "ساعة" },
+    he: { days: "ימי המלחמה", time: "משך המלחמה", update: "עדכון אחרון", help: "איך לעזור?", d: "ימים", h: "שעות" }
+  },
+  gameNames: {
     game1: {
       fa: "جستجو در آوار",
       en: "Searching the Rubble",
@@ -50,24 +68,6 @@ const translations = {
       he: "שחר — אם יאסין ויאסין"
     }
   }
-  newsTitles: {
-    fa: "آخرین اخبار غزه",
-    en: "Latest News from Gaza",
-    ar: "آخر الأخبار من غزة",
-    he: "חדשות אחרונות מעזה"
-  },
-  gameTitles: {
-    fa: "مأموریت‌های میدانی",
-    en: "Field Missions",
-    ar: "مهام میدانیة",
-    he: "משימות שטח"
-  },
-  counterLabels: {
-    fa: { days: "روزهای جنگ", time: "مدت زمان جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟", d: "روز", h: "ساعت" },
-    en: { days: "Days of War", time: "War Duration", update: "Last Update", help: "How to Help?", d: "days", h: "hours" },
-    ar: { days: "أيام الحرب", time: "مدة الحرب", update: "آخر تحديث", help: "كيف نساعد؟", d: "يوم", h: "ساعة" },
-    he: { days: "ימי המלחמה", time: "משך המלחמה", update: "עדכון אחרון", help: "איך לעזור?", d: "ימים", h: "שעות" }
-  }
 };
 
 async function load() {
@@ -93,7 +93,7 @@ function updateLiveCounter(lang) {
   document.getElementById('war-days').textContent = days.toLocaleString(lang);
 
   document.getElementById('war-time-label').textContent = labels.time;
-  document.getElementById('war-time').textContent = `${days} ${labels.d} و ${hours} ${labels.h}`;
+  document.getElementById('war-time').textContent = `${days} ${labels.d} ${hours} ${labels.h}`;
 
   document.getElementById('last-update-label').textContent = labels.update;
   document.getElementById('last-update').textContent = data.updated || '—';
@@ -124,13 +124,15 @@ function render(lang) {
   // عناوین بخش‌ها
   document.getElementById('news-title').textContent = translations.newsTitles[lang] || translations.newsTitles.en;
   document.getElementById('games-title').textContent = translations.gameTitles[lang] || translations.gameTitles.en;
-    // ترجمه نام بازی‌ها
+
+  // ترجمه نام بازی‌ها
   document.querySelectorAll('[data-game-name]').forEach(el => {
     const key = el.dataset.gameName;
     if (translations.gameNames && translations.gameNames[key]) {
       el.textContent = translations.gameNames[key][lang] || translations.gameNames[key].en;
     }
   });
+
   // شمارنده زنده
   updateLiveCounter(lang);
 }
@@ -155,7 +157,10 @@ async function loadNews() {
     console.log("خطا در لود اخبار", e);
   }
 }
-langEl.value = 'en';  // زبان پیش‌فرض انگلیسی
+
+// زبان پیش‌فرض انگلیسی
+langEl.value = 'en';
+
 langEl.addEventListener('change', () => render(langEl.value));
 load();
 loadNews();
