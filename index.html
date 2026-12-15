@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gaza Monitor | آمار غزه</title>
+  <title>Gaza Monitor</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1 id="title">آمار غزه</h1>
+    <h1 id="title">Gaza Monitor</h1>
     <select id="lang" aria-label="Language">
       <option value="fa">فارسی</option>
       <option value="en" selected>English</option>
@@ -20,71 +20,71 @@
   <!-- شمارنده زنده -->
   <section class="live-counter">
     <div class="counter-box">
-      <span class="counter-label" id="war-days-label">روزهای جنگ</span>
+      <span class="counter-label" id="war-days-label">Days of War</span>
       <strong class="counter-value" id="war-days">—</strong>
     </div>
     <div class="counter-box">
-      <span class="counter-label" id="war-time-label">از شروع جنگ</span>
+      <span class="counter-label" id="war-time-label">War Duration</span>
       <strong class="counter-value small" id="war-time">—</strong>
     </div>
     <div class="counter-box">
-      <span class="counter-label" id="last-update-label">آخرین به‌روزرسانی</span>
+      <span class="counter-label" id="last-update-label">Last Update</span>
       <strong class="counter-value small" id="last-update">—</strong>
     </div>
   </section>
 
+  <!-- کارت‌های آمار -->
   <main class="cards">
-    <div class="card"><span id="killed-label">شهدا</span><strong id="killed">—</strong></div>
-    <div class="card"><span id="injured-label">مجروحان</span><strong id="injured">—</strong></div>
-    <div class="card"><span id="children-label">کودکان</span><strong id="children">—</strong></div>
-    <div class="card"><span id="women-label">زنان</span><strong id="women">—</strong></div>
+    <div class="card"><span id="killed-label">Killed</span><strong id="killed">—</strong></div>
+    <div class="card"><span id="injured-label">Injured</span><strong id="injured">—</strong></div>
+    <div class="card"><span id="children-label">Children</span><strong id="children">—</strong></div>
+    <div class="card"><span id="women-label">Women</span><strong id="women">—</strong></div>
   </main>
 
+  <!-- بخش اخبار -->
   <section class="news-section">
-    <h2 id="news-title">آخرین اخبار غزه</h2>
-    <ul id="news-list">
-      <!-- اخبار اینجا لود می‌شوند -->
-    </ul>
+    <h2 id="news-title">Latest News from Gaza</h2>
+    <ul id="news-list"></ul>
   </section>
 
   <!-- بخش بازی‌ها -->
   <section class="games-section">
-    <h2 id="games-title">مأموریت‌های میدانی</h2>
+    <h2 id="games-title">Field Missions</h2>
     <div class="games-grid">
-      
+
       <a href="game-v0/session1/session1-v0.html" target="_blank" class="game-card" data-game="game1">
         <div class="game-icon">🔦</div>
-        <div class="game-name" data-game-name="game1">جستجو در آوار</div>
+        <div class="game-name" data-game-name="game1">Searching the Rubble</div>
       </a>
-      
+
       <a href="game-v0/session2/episod1/episod1-v0.html" target="_blank" class="game-card" data-game="game2-1">
         <div class="game-icon">🧩</div>
-        <div class="game-name" data-game-name="game2-1">کمپ‌دیوید (بخش ۱)</div>
+        <div class="game-name" data-game-name="game2-1">Camp David (Part 1)</div>
       </a>
 
       <a href="game-v0/session2/episod2/episod2-v0.html" target="_blank" class="game-card" data-game="game2-2">
         <div class="game-icon">🗺️</div>
-        <div class="game-name" data-game-name="game2-2">کمپ‌دیوید (بخش ۲)</div>
+        <div class="game-name" data-game-name="game2-2">Camp David (Part 2)</div>
       </a>
-      
+
       <a href="game-v0/session3/session3-v0.html" target="_blank" class="game-card" data-game="game3">
         <div class="game-icon">🎮</div>
-        <div class="game-name" data-game-name="game3">شب‌های بی‌خوابی</div>
+        <div class="game-name" data-game-name="game3">Sleepless Nights</div>
       </a>
 
       <a href="game-v0/session4/session4-v0.html" target="_blank" class="game-card" data-game="game4">
         <div class="game-icon">❄️</div>
-        <div class="game-name" data-game-name="game4">زمستان غزه</div>
+        <div class="game-name" data-game-name="game4">Winter of Gaza</div>
       </a>
 
       <a href="game-v0/session5/gaza-resistance.html" target="_blank" class="game-card" data-game="game5">
         <div class="game-icon">🛡️</div>
-        <div class="game-name" data-game-name="game5">نجات کودکان غزه — مقاومت</div>
+        <div class="game-name" data-game-name="game5">Rescuing Gaza's Children — Resistance</div>
       </a>
 
       <a href="game-v0/session6/session6-v0.html" target="_blank" class="game-card" data-game="game6">
         <div class="game-icon">🌅</div>
-        <div class="game-name" data-game-name="game6">سپیده — ام یاسین و یاسین</div>
+        <div class="game-name" data-game-name="game6">Dawn — Umm Yaseen and Yaseen</div>
       </a>
 
     </div>
@@ -92,7 +92,7 @@
 
   <!-- بخش چطور کمک کنیم -->
   <section class="help-section">
-    <h2 id="help-title">چطور کمک کنیم؟</h2>
+    <h2 id="help-title">How to Help?</h2>
     <div class="help-grid">
       <a href="https://www.unrwa.org/donate" target="_blank" class="help-card">
         <div class="help-icon">🏥</div>
@@ -114,8 +114,8 @@
   </section>
 
   <footer>
-    <span id="source">منبع: —</span>
-    <span id="updated">به‌روزرسانی: —</span>
+    <span id="source">Source: —</span>
+    <span id="updated">Updated: —</span>
   </footer>
 
   <script src="app.js"></script>
