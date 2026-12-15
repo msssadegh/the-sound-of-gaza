@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Winter of Gaza | زمستان غزه</title>
+<title>Winter of Gaza</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Inter:wght@400;600;800&display=swap');
 
@@ -15,7 +15,7 @@
   }
 
   body {
-    font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
+    font-family: 'Inter', 'Vazirmatn', Tahoma, sans-serif;
     background: linear-gradient(160deg, #0a0e1a 0%, #1a2333 50%, #0d1220 100%);
     color: #e8eef7;
     min-height: 100vh;
@@ -27,7 +27,7 @@
     position: relative;
     transition: direction 0.3s;
   }
-  body[dir="ltr"] { font-family: 'Inter', 'Vazirmatn', Tahoma, sans-serif; }
+  body[dir="rtl"] { font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif; }
 
   /* باران */
   .rain { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
@@ -134,7 +134,7 @@
   /* سناریو */
   .scenario {
     background: rgba(20, 30, 50, 0.6);
-    border-right: 3px solid #4a8fbf;
+    border-left: 3px solid #4a8fbf;
     border-radius: 12px;
     padding: 16px 18px;
     margin-bottom: 20px;
@@ -142,7 +142,7 @@
     font-size: 15px;
     min-height: 90px;
   }
-  body[dir="ltr"] .scenario { border-right: none; border-left: 3px solid #4a8fbf; }
+  body[dir="rtl"] .scenario { border-left: none; border-right: 3px solid #4a8fbf; }
   .scenario .title {
     font-weight: 700;
     color: #7ec8e3;
@@ -161,20 +161,20 @@
     cursor: pointer;
     font-family: inherit;
     font-size: 14px;
-    text-align: right;
+    text-align: left;
     line-height: 1.7;
     transition: all 0.2s;
     display: flex;
     gap: 12px;
     align-items: flex-start;
   }
-  body[dir="ltr"] .choice { text-align: left; }
+  body[dir="rtl"] .choice { text-align: right; }
   .choice:hover {
     background: rgba(45, 62, 92, 0.9);
     border-color: #4a8fbf;
-    transform: translateX(-4px);
+    transform: translateX(4px);
   }
-  body[dir="ltr"] .choice:hover { transform: translateX(4px); }
+  body[dir="rtl"] .choice:hover { transform: translateX(-4px); }
   .choice .key { font-weight: 700; color: #7ec8e3; flex-shrink: 0; }
   .choice .effect {
     display: block;
@@ -191,9 +191,9 @@
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.8;
-    border-right: 3px solid #6bd98a;
+    border-left: 3px solid #6bd98a;
   }
-  body[dir="ltr"] .message { border-right: none; border-left: 3px solid #6bd98a; }
+  body[dir="rtl"] .message { border-left: none; border-right: 3px solid #6bd98a; }
   .message.bad { border-color: #ff5c5c; }
   .message.neutral { border-color: #ffb84a; }
 
@@ -272,15 +272,15 @@
 <div class="game">
   <!-- انتخابگر زبان -->
   <div class="lang-selector">
-    <button class="lang-btn active" data-lang="fa">فارسی</button>
-    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="fa">فارسی</button>
+    <button class="lang-btn active" data-lang="en">English</button>
     <button class="lang-btn" data-lang="ar">العربية</button>
     <button class="lang-btn" data-lang="he">עברית</button>
   </div>
 
   <div class="header">
-    <h1 id="game-title">❄️ زمستان غزه</h1>
-    <p id="game-subtitle">یک شب سرد، بارانی و بی‌پایان...</p>
+    <h1 id="game-title">❄️ Winter of Gaza</h1>
+    <p id="game-subtitle">A cold, rainy, endless night...</p>
   </div>
 
   <div id="game-content">
@@ -305,8 +305,8 @@ for (let i = 0; i < 60; i++) {
   rainEl.appendChild(d);
 }
 
-// ===== حالت فعلی زبان =====
-let currentLang = 'fa';
+// ===== حالت فعلی زبان (پیش‌فرض انگلیسی) =====
+let currentLang = 'en';
 
 // ===== وضعیت بازی =====
 const state = {
@@ -753,6 +753,19 @@ const RESULTS = {
   }
 };
 
+// ===== تابع کمکی: اسکرول به بالا =====
+function scrollToTop() {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const game = document.querySelector('.game');
+      if (game) game.scrollTop = 0;
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    });
+  });
+}
+
 // ===== تابع کمکی: اسکرول به پایین =====
 function scrollToBottom() {
   requestAnimationFrame(() => {
@@ -779,7 +792,6 @@ function updateStats() {
 function renderScenario() {
   if (state.step >= scenarios.length) { showEnding(); return; }
 
-  // ✅ حذف دکمهٔ «ادامه» قبلی (اگر وجود دارد)
   document.querySelectorAll('#game-content > .btn').forEach(el => el.remove());
 
   const s = scenarios[state.step];
@@ -799,8 +811,11 @@ function renderScenario() {
     choicesEl.appendChild(btn);
   });
 
-  // ✅ همیشه به پایین برو (حتی وقتی فقط گزینه‌ها هستند)
-  scrollToBottom();
+  if (state.step === 0) {
+    scrollToTop();
+  } else {
+    scrollToBottom();
+  }
 }
 
 function handleChoice(choice, key) {
@@ -817,14 +832,12 @@ function handleChoice(choice, key) {
 
   document.querySelectorAll('.choice').forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
 
-  // ✅ دکمه را بعد از پیام (در انتهای game-content) اضافه کن
   const next = document.createElement('button');
   next.className = 'btn next-btn';
   next.textContent = state.step === scenarios.length - 1 ? T.dawnBtn[currentLang] : T.continueBtn[currentLang];
   next.onclick = () => { state.step++; renderScenario(); };
   document.getElementById('game-content').appendChild(next);
 
-  // ✅ به پایین برو تا پیام و دکمهٔ ادامه دیده شوند
   scrollToBottom();
 }
 
@@ -866,7 +879,6 @@ function showEnding() {
 
   document.getElementById('game-content').appendChild(end);
 
-  // ✅ صفحهٔ پایان هم به پایین برو تا دکمه‌ها دیده شوند
   scrollToBottom();
 }
 
@@ -885,7 +897,7 @@ function restartGame() {
   document.getElementById('choices').classList.remove('hidden');
 
   updateStats();
-  renderScenario(); // renderScenario خودش scrollToBottom را صدا می‌زند
+  renderScenario();
 }
 
 // ===== تغییر زبان =====
@@ -905,9 +917,9 @@ function setLang(lang) {
 
   if (state.step < scenarios.length) {
     updateStats();
-    renderScenario(); // خودش scrollToBottom را صدا می‌زند
+    renderScenario();
   } else {
-    showEnding(); // خودش scrollToBottom را صدا می‌زند
+    showEnding();
   }
 }
 
