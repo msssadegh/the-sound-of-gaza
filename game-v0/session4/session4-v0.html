@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>زمستان غزه | Winter of Gaza</title>
+<title>Winter of Gaza | زمستان غزه</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Inter:wght@400;600;800&display=swap');
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
     background: linear-gradient(160deg, #0a0e1a 0%, #1a2333 50%, #0d1220 100%);
     color: #e8eef7;
     min-height: 100vh;
@@ -20,32 +20,22 @@
     padding: 20px;
     overflow-x: hidden;
     position: relative;
+    transition: direction 0.3s;
   }
+  body[dir="ltr"] { font-family: 'Inter', 'Vazirmatn', Tahoma, sans-serif; }
 
   /* باران */
-  .rain {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-  }
+  .rain { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
   .drop {
-    position: absolute;
-    top: -20px;
-    width: 2px;
-    height: 18px;
+    position: absolute; top: -20px; width: 2px; height: 18px;
     background: linear-gradient(transparent, rgba(150, 190, 230, 0.5));
     animation: fall linear infinite;
   }
-  @keyframes fall {
-    to { transform: translateY(110vh); }
-  }
+  @keyframes fall { to { transform: translateY(110vh); } }
 
   /* کارت اصلی */
   .game {
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
     background: rgba(15, 22, 38, 0.92);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(120, 160, 210, 0.2);
@@ -54,6 +44,37 @@
     max-width: 720px;
     width: 100%;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  /* انتخابگر زبان */
+  .lang-selector {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    background: rgba(30, 42, 66, 0.7);
+    border: 1px solid rgba(120, 160, 210, 0.25);
+    color: #c8ddf7;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover {
+    background: rgba(45, 62, 92, 0.9);
+    border-color: #4a8fbf;
+  }
+  .lang-btn.active {
+    background: linear-gradient(135deg, #4a8fbf, #2d6a94);
+    color: #fff;
+    border-color: #7ec8e3;
+    box-shadow: 0 0 14px rgba(74, 143, 191, 0.5);
   }
 
   .header {
@@ -71,10 +92,7 @@
     -webkit-text-fill-color: transparent;
     margin-bottom: 6px;
   }
-  .header p {
-    font-size: 13px;
-    color: #8ba3c0;
-  }
+  .header p { font-size: 13px; color: #8ba3c0; }
 
   /* نوار وضعیت */
   .stats {
@@ -90,16 +108,8 @@
     padding: 10px 8px;
     text-align: center;
   }
-  .stat .label {
-    font-size: 11px;
-    color: #7d94b3;
-    margin-bottom: 4px;
-  }
-  .stat .value {
-    font-size: 17px;
-    font-weight: 700;
-    color: #c8ddf7;
-  }
+  .stat .label { font-size: 11px; color: #7d94b3; margin-bottom: 4px; }
+  .stat .value { font-size: 17px; font-weight: 700; color: #c8ddf7; }
   .stat.warn .value { color: #ff9c6b; }
   .stat.danger .value { color: #ff5c5c; }
   .stat.good .value { color: #6bd98a; }
@@ -115,6 +125,7 @@
     font-size: 15px;
     min-height: 90px;
   }
+  body[dir="ltr"] .scenario { border-right: none; border-left: 3px solid #4a8fbf; }
   .scenario .title {
     font-weight: 700;
     color: #7ec8e3;
@@ -140,16 +151,14 @@
     gap: 12px;
     align-items: flex-start;
   }
+  body[dir="ltr"] .choice { text-align: left; }
   .choice:hover {
     background: rgba(45, 62, 92, 0.9);
     border-color: #4a8fbf;
     transform: translateX(-4px);
   }
-  .choice .key {
-    font-weight: 700;
-    color: #7ec8e3;
-    flex-shrink: 0;
-  }
+  body[dir="ltr"] .choice:hover { transform: translateX(4px); }
+  .choice .key { font-weight: 700; color: #7ec8e3; flex-shrink: 0; }
   .choice .effect {
     display: block;
     font-size: 12px;
@@ -167,6 +176,7 @@
     line-height: 1.8;
     border-right: 3px solid #6bd98a;
   }
+  body[dir="ltr"] .message { border-right: none; border-left: 3px solid #6bd98a; }
   .message.bad { border-color: #ff5c5c; }
   .message.neutral { border-color: #ffb84a; }
 
@@ -208,10 +218,7 @@
 
   /* پایان */
   .end-screen { text-align: center; padding: 10px 0; }
-  .end-screen h2 {
-    font-size: 22px;
-    margin-bottom: 14px;
-  }
+  .end-screen h2 { font-size: 22px; margin-bottom: 14px; }
   .end-screen .icon { font-size: 56px; margin-bottom: 12px; }
   .end-screen p {
     line-height: 1.9;
@@ -236,6 +243,7 @@
     .stats { grid-template-columns: repeat(2, 1fr); }
     .game { padding: 18px; }
     .header h1 { font-size: 22px; }
+    .lang-btn { font-size: 0.75rem; padding: 5px 10px; }
   }
 </style>
 </head>
@@ -244,9 +252,17 @@
 <div class="rain" id="rain"></div>
 
 <div class="game">
+  <!-- انتخابگر زبان -->
+  <div class="lang-selector">
+    <button class="lang-btn active" data-lang="fa">فارسی</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="ar">العربية</button>
+    <button class="lang-btn" data-lang="he">עברית</button>
+  </div>
+
   <div class="header">
-    <h1>❄️ زمستان غزه</h1>
-    <p>یک شب سرد، بارانی و بی‌پایان...</p>
+    <h1 id="game-title">❄️ زمستان غزه</h1>
+    <p id="game-subtitle">یک شب سرد، بارانی و بی‌پایان...</p>
   </div>
 
   <div id="game-content">
@@ -271,6 +287,9 @@ for (let i = 0; i < 60; i++) {
   rainEl.appendChild(d);
 }
 
+// ===== حالت فعلی زبان =====
+let currentLang = 'fa';
+
 // ===== وضعیت بازی =====
 const state = {
   energy: 100,
@@ -279,110 +298,491 @@ const state = {
   flashlight: 1,
   people: 12,
   step: 0,
-  guilt: false,
-  log: []
+  guilt: false
 };
 
-// ===== سناریوها =====
+// ===== دیکشنری ترجمه‌ها =====
+const T = {
+  title: {
+    fa: '❄️ زمستان غزه',
+    en: '❄️ Winter of Gaza',
+    ar: '❄️ شتاء غزة',
+    he: '❄️ חורף בעזה'
+  },
+  subtitle: {
+    fa: 'یک شب سرد، بارانی و بی‌پایان...',
+    en: 'A cold, rainy, endless night...',
+    ar: 'ليلة باردة، ممطرة، لا تنتهي...',
+    he: 'לילה קר, גשום, שאין לו סוף...'
+  },
+  stats: {
+    fa: { energy: 'انرژی', blankets: 'پتو', food: 'جیره', people: 'افراد' },
+    en: { energy: 'Energy', blankets: 'Blankets', food: 'Rations', people: 'People' },
+    ar: { energy: 'الطاقة', blankets: 'البطانيات', food: 'الحصص', people: 'الأشخاص' },
+    he: { energy: 'אנרגיה', blankets: 'שמיכות', food: 'מנות', people: 'אנשים' }
+  },
+  keys: {
+    fa: ['الف', 'ب', 'ج'],
+    en: ['A', 'B', 'C'],
+    ar: ['أ', 'ب', 'ج'],
+    he: ['א', 'ב', 'ג']
+  },
+  continueBtn: {
+    fa: 'ادامه →',
+    en: 'Continue →',
+    ar: 'متابعة →',
+    he: 'המשך →'
+  },
+  dawnBtn: {
+    fa: '☀️ دیدن سپیده‌دم',
+    en: '☀️ See the Dawn',
+    ar: '☀️ رؤية الفجر',
+    he: '☀️ לראות את השחר'
+  },
+  restartBtn: {
+    fa: '🔄 بازی مجدد',
+    en: '🔄 Play Again',
+    ar: '🔄 العب مرة أخرى',
+    he: '🔄 שחק שוב'
+  },
+  helpBtn: {
+    fa: '💚 چطور کمک کنیم؟',
+    en: '💚 How to Help?',
+    ar: '💚 كيف نساعد؟',
+    he: '💚 איך לעזור?'
+  },
+  helpAlert: {
+    fa: 'برای کمک به مردم غزه می‌توانید از طریق سازمان‌های معتبر بین‌المللی کمک کنید.',
+    en: 'You can help the people of Gaza through reputable international organizations.',
+    ar: 'يمكنك مساعدة شعب غزة من خلال المنظمات الدولية الموثوقة.',
+    he: 'אתה יכול לעזור לתושבי עזה דרך ארגונים בינלאומיים מהימנים.'
+  },
+  endingFinal: {
+    fa: '💔 این بازی فقط یک شبیه‌سازی است. اما برای میلیون‌ها انسان در غزه، این یک <strong>واقعیت روزانه</strong> است.<br>آنها نه دکمه «شروع مجدد» دارند و نه «ذخیره بازی».<br><br><strong>زمستان امسال، اگر می‌توانید، کمک کنید. اگر نمی‌توانید، حداقل سکوت نکنید.</strong>',
+    en: '💔 This game is only a simulation. But for millions in Gaza, this is a <strong>daily reality</strong>.<br>They have neither a "Restart" button nor a "Save Game".<br><br><strong>This winter, if you can, help. If you cannot, at least do not stay silent.</strong>',
+    ar: '💔 هذه اللعبة مجرد محاكاة. لكن لملايين البشر في غزة، هذا <strong>واقع يومي</strong>.<br>ليس لديهم زر "إعادة البدء" ولا "حفظ اللعبة".<br><br><strong>هذا الشتاء، إذا كنت تستطيع، ساعد. وإذا لم تستطع، فلا تصمت على الأقل.</strong>',
+    he: '💔 המשחק הזה הוא רק סימולציה. אבל למיליונים בעזה, זו <strong>מציאות יומיומית</strong>.<br>אין להם כפתור "התחל מחדש" או "שמור משחק".<br><br><strong>החורף הזה, אם אתה יכול, עזור. אם אתה לא יכול, לפחות אל תשתוק.</strong>'
+  },
+  finalStatus: {
+    fa: 'وضعیت نهایی',
+    en: 'Final Status',
+    ar: 'الوضع النهائي',
+    he: 'מצב סופי'
+  },
+  endings: {
+    good: {
+      fa: 'شب را پشت سر گذاشتید. همه سالم هستند. اما این فقط یک شب بود...',
+      en: 'You survived the night. Everyone is safe. But this was only one night...',
+      ar: 'لقد نجوت من الليلة. الجميع بخير. لكن هذه كانت ليلة واحدة فقط...',
+      he: 'שרדת את הלילה. כולם בטוחים. אבל זה היה רק לילה אחד...'
+    },
+    okay: {
+      fa: 'بعضی‌ها بیمار شدند. اما زنده ماندید. صبح، باران بند آمده...',
+      en: 'Some got sick. But you survived. In the morning, the rain stopped...',
+      ar: 'بعضهم مرض. لكنك بقيت حياً. في الصباح، توقف المطر...',
+      he: 'חלק חלו. אבל שרדת. בבוקר, הגשם פסק...'
+    },
+    bad: {
+      fa: 'انرژی تمام شد. خسارت زیادی وارد شد. شب سختی بود...',
+      en: 'Energy ran out. Much was lost. It was a hard night...',
+      ar: 'نفدت الطاقة. كانت خسائر كبيرة. كانت ليلة صعبة...',
+      he: 'האנרגיה נגמרה. אבדות רבות. היה לילה קשה...'
+    }
+  }
+};
+
+// ===== سناریوها به ۴ زبان =====
 const scenarios = [
   {
-    title: 'مرحله ۱ — شروع باران',
-    text: 'باران شدید شروع شده و آب به داخل چادرها نفوذ می‌کند. صدای گریه کودکان بلند است. امشب طولانی‌ترین شب زندگی‌تان خواهد بود.',
+    title: {
+      fa: 'مرحله ۱ — شروع باران',
+      en: 'Stage 1 — The Rain Begins',
+      ar: 'المرحلة 1 — بدء المطر',
+      he: 'שלב 1 — הגשם מתחיל'
+    },
+    text: {
+      fa: 'باران شدید شروع شده و آب به داخل چادرها نفوذ می‌کند. صدای گریه کودکان بلند است. امشب طولانی‌ترین شب زندگی‌تان خواهد بود.',
+      en: 'Heavy rain has begun and water is seeping into the tents. The sound of children crying is loud. Tonight will be the longest night of your lives.',
+      ar: 'بدأ المطر الغزير ويتسرب الماء إلى الخيام. صوت بكاء الأطفال مرتفع. ستكون هذه الليلة الأطول في حياتكم.',
+      he: 'גשם כבד החל ומזליף למים לתוך האוהלים. קול בכי הילדים חזק. הלילה הזה יהיה הארוך בחייכם.'
+    },
     choices: [
-      { text: 'پتوها را زیر درها می‌گذارید تا آب کمتری وارد شود.', effect: 'منابع: -۲ پتو | انرژی: -۱۰', apply: () => { state.blankets -= 2; state.energy -= 10; return 'دو پتو خیس شد، اما آب کمتری وارد شد.'; } },
-      { text: 'همه را به یک چادر بزرگ‌تر منتقل می‌کنید.', effect: 'انرژی: -۲۵ | خطر ازدحام', apply: () => { state.energy -= 25; return 'همه در یک چادر جمع شدند. تنگ است اما خشک‌تر.'; } },
-      { text: 'چراغ‌قوه را روشن می‌کنید و کانال تخلیه حفر می‌کنید.', effect: 'انرژی: -۲۰ | شانس: ۵۰٪', apply: () => {
-        state.energy -= 20;
-        if (Math.random() < 0.5) return '✅ کانال کار کرد! آب تخلیه شد.';
-        return '❌ زمین سخت بود، کانال کند شد و آب بیشتر شد.';
-      }}
+      {
+        text: {
+          fa: 'پتوها را زیر درها می‌گذارید تا آب کمتری وارد شود.',
+          en: 'You place blankets under the doors to let in less water.',
+          ar: 'تضع البطانيات تحت الأبواب لتقليل دخول الماء.',
+          he: 'אתה שם שמיכות מתחת לדלתות כדי להפחית חדירת מים.'
+        },
+        effect: {
+          fa: 'منابع: -۲ پتو | انرژی: -۱۰',
+          en: 'Resources: -2 blankets | Energy: -10',
+          ar: 'الموارد: -2 بطانيات | الطاقة: -10',
+          he: 'משאבים: -2 שמיכות | אנרגיה: -10'
+        },
+        apply: () => { state.blankets -= 2; state.energy -= 10; return { key: 'result1' }; }
+      },
+      {
+        text: {
+          fa: 'همه را به یک چادر بزرگ‌تر منتقل می‌کنید.',
+          en: 'You move everyone to a larger tent.',
+          ar: 'تنقل الجميع إلى خيمة أكبر.',
+          he: 'אתה מעביר את כולם לאוהל גדול יותר.'
+        },
+        effect: {
+          fa: 'انرژی: -۲۵ | خطر ازدحام',
+          en: 'Energy: -25 | Crowding risk',
+          ar: 'الطاقة: -25 | خطر الازدحام',
+          he: 'אנרגיה: -25 | סכנת צפיפות'
+        },
+        apply: () => { state.energy -= 25; return { key: 'result2' }; }
+      },
+      {
+        text: {
+          fa: 'چراغ‌قوه را روشن می‌کنید و کانال تخلیه حفر می‌کنید.',
+          en: 'You turn on the flashlight and dig a drainage channel.',
+          ar: 'تشعل المصباح وتحفر قناة تصريف.',
+          he: 'אתה מדליק את הפנס וחופר תעלת ניקוז.'
+        },
+        effect: {
+          fa: 'انرژی: -۲۰ | شانس: ۵۰٪',
+          en: 'Energy: -20 | Chance: 50%',
+          ar: 'الطاقة: -20 | الحظ: 50%',
+          he: 'אנרגיה: -20 | סיכוי: 50%'
+        },
+        apply: () => {
+          state.energy -= 20;
+          if (Math.random() < 0.5) return { key: 'result3good' };
+          return { key: 'result3bad' };
+        }
+      }
     ]
   },
   {
-    title: 'مرحله ۲ — سرمای شدید',
-    text: 'دما به زیر صفر رسیده. یک کودک ۳ ساله می‌لرزد و لب‌هایش کبود شده. باید سریع تصمیم بگیرید.',
+    title: {
+      fa: 'مرحله ۲ — سرمای شدید',
+      en: 'Stage 2 — Bitter Cold',
+      ar: 'المرحلة 2 — البرد الشديد',
+      he: 'שלב 2 — קור עז'
+    },
+    text: {
+      fa: 'دما به زیر صفر رسیده. یک کودک ۳ ساله می‌لرزد و لب‌هایش کبود شده. باید سریع تصمیم بگیرید.',
+      en: 'The temperature has dropped below zero. A 3-year-old child is shivering and his lips have turned blue. You must decide quickly.',
+      ar: 'انخفضت الحرارة إلى ما دون الصفر. طفل في الثالثة يرتجف وشفتاه زرقاوان. عليك أن تقرر بسرعة.',
+      he: 'הטמפרטורה ירדה מתחת לאפס. ילד בן 3 רועד ושפתיו הכחילו. אתה חייב להחליט מהר.'
+    },
     choices: [
-      { text: 'آخرین پتوی خشک را به کودک می‌دهید.', effect: 'منابع: -۱ پتو | انرژی: -۵', apply: () => { state.blankets -= 1; state.energy -= 5; return 'کودک آرام‌تر شد. رنگ به صورتش برگشت.'; } },
-      { text: 'همه را دور هم جمع می‌کنید تا گرمای بدن حفظ شود.', effect: 'انرژی: -۱۰ | گرمای جمعی', apply: () => { state.energy -= 10; return 'گرمای بدن‌ها همدیگر را گرم کرد. کمی بهتر شد.'; } },
-      { text: 'جیره غذایی را تقسیم می‌کنید تا انرژی بدنشان بیشتر شود.', effect: 'منابع: -۱ جیره | انرژی: -۵', apply: () => { state.food -= 1; state.energy -= 5; return 'با کمی غذا، انرژی بدن‌ها کمی بالا رفت.'; } }
+      {
+        text: {
+          fa: 'آخرین پتوی خشک را به کودک می‌دهید.',
+          en: 'You give the last dry blanket to the child.',
+          ar: 'تعطي البطانية الجافة الأخيرة للطفل.',
+          he: 'אתה נותן את השמיכה היבשה האחרונה לילד.'
+        },
+        effect: {
+          fa: 'منابع: -۱ پتو | انرژی: -۵',
+          en: 'Resources: -1 blanket | Energy: -5',
+          ar: 'الموارد: -1 بطانية | الطاقة: -5',
+          he: 'משאבים: -1 שמיכה | אנרגיה: -5'
+        },
+        apply: () => { state.blankets -= 1; state.energy -= 5; return { key: 'result4' }; }
+      },
+      {
+        text: {
+          fa: 'همه را دور هم جمع می‌کنید تا گرمای بدن حفظ شود.',
+          en: 'You gather everyone together to preserve body heat.',
+          ar: 'تجمع الجميع معاً للحفاظ على حرارة الجسم.',
+          he: 'אתה מקבץ את כולם יחד כדי לשמור על חום הגוף.'
+        },
+        effect: {
+          fa: 'انرژی: -۱۰ | گرمای جمعی',
+          en: 'Energy: -10 | Collective warmth',
+          ar: 'الطاقة: -10 | دفء جماعي',
+          he: 'אנרגיה: -10 | חום קולקטיבי'
+        },
+        apply: () => { state.energy -= 10; return { key: 'result5' }; }
+      },
+      {
+        text: {
+          fa: 'جیره غذایی را تقسیم می‌کنید تا انرژی بدنشان بیشتر شود.',
+          en: 'You divide the food rations to boost their body energy.',
+          ar: 'تقسم حصص الطعام لزيادة طاقة أجسادهم.',
+          he: 'אתה מחלק את מנות המזון כדי להגביר את אנרגיית הגוף.'
+        },
+        effect: {
+          fa: 'منابع: -۱ جیره | انرژی: -۵',
+          en: 'Resources: -1 ration | Energy: -5',
+          ar: 'الموارد: -1 حصة | الطاقة: -5',
+          he: 'משאבים: -1 מנה | אנרגיה: -5'
+        },
+        apply: () => { state.food -= 1; state.energy -= 5; return { key: 'result6' }; }
+      }
     ]
   },
   {
-    title: 'مرحله ۳ — صدای کمک',
-    text: 'از چادر همسایه صدای کمک می‌شنوید. یک خانواده ۵ نفره بدون سرپناه مانده‌اند و بچه‌شان تب دارد.',
+    title: {
+      fa: 'مرحله ۳ — صدای کمک',
+      en: 'Stage 3 — A Cry for Help',
+      ar: 'المرحلة 3 — نداء استغاثة',
+      he: 'שלב 3 — קריאה לעזרה'
+    },
+    text: {
+      fa: 'از چادر همسایه صدای کمک می‌شنوید. یک خانواده ۵ نفره بدون سرپناه مانده‌اند و بچه‌شان تب دارد.',
+      en: 'You hear cries for help from the neighboring tent. A family of five is without shelter and their child has a fever.',
+      ar: 'تسمع نداءات استغاثة من الخيمة المجاورة. عائلة من خمسة أفراد بلا مأوى وطفلهم مصاب بالحمى.',
+      he: 'אתה שומע קריאות לעזרה מהאוהל השכן. משפחה בת חמש נפשות בלי מחסה וילדם חולה בחום.'
+    },
     choices: [
-      { text: 'به کمک می‌روید و آنها را به چادر خود دعوت می‌کنید.', effect: 'منابع: -۲ پتو | انرژی: -۱۵ | +۵ نفر', apply: () => { state.blankets -= 2; state.energy -= 15; state.people += 5; return 'خانواده را پذیرفتید. حالا ۱۷ نفر هستید. جا تنگ است اما وجدانتان آرام.'; } },
-      { text: 'فقط یک پتو و کمی غذا می‌فرستید.', effect: 'منابع: -۱ پتو -۱ جیره', apply: () => { state.blankets -= 1; state.food -= 1; return 'کمک کوچکی کردید. آنها تشکر کردند اما هنوز سردشان است.'; } },
-      { text: 'نمی‌توانید ریسک کنید؛ تعداد خودتان زیاد است.', effect: 'احساس گناه', apply: () => { state.guilt = true; return 'صدای گریه بچه‌شان تا صبح قطع نشد...'; } }
+      {
+        text: {
+          fa: 'به کمک می‌روید و آنها را به چادر خود دعوت می‌کنید.',
+          en: 'You go help and invite them to your tent.',
+          ar: 'تذهب للمساعدة وتدعوهم إلى خيمتك.',
+          he: 'אתה הולך לעזור ומזמין אותם לאוהל שלך.'
+        },
+        effect: {
+          fa: 'منابع: -۲ پتو | انرژی: -۱۵ | +۵ نفر',
+          en: 'Resources: -2 blankets | Energy: -15 | +5 people',
+          ar: 'الموارد: -2 بطانيات | الطاقة: -15 | +5 أشخاص',
+          he: 'משאבים: -2 שמיכות | אנרגיה: -15 | +5 אנשים'
+        },
+        apply: () => { state.blankets -= 2; state.energy -= 15; state.people += 5; return { key: 'result7' }; }
+      },
+      {
+        text: {
+          fa: 'فقط یک پتو و کمی غذا می‌فرستید.',
+          en: 'You send only one blanket and a little food.',
+          ar: 'ترسل بطانية واحدة وقليلاً من الطعام فقط.',
+          he: 'אתה שולח רק שמיכה אחת וקצת אוכל.'
+        },
+        effect: {
+          fa: 'منابع: -۱ پتو -۱ جیره',
+          en: 'Resources: -1 blanket -1 ration',
+          ar: 'الموارد: -1 بطانية -1 حصة',
+          he: 'משאבים: -1 שמיכה -1 מנה'
+        },
+        apply: () => { state.blankets -= 1; state.food -= 1; return { key: 'result8' }; }
+      },
+      {
+        text: {
+          fa: 'نمی‌توانید ریسک کنید؛ تعداد خودتان زیاد است.',
+          en: 'You cannot risk it; your own numbers are too many.',
+          ar: 'لا يمكنك المخاطرة؛ عددكم كبير جداً.',
+          he: 'אתה לא יכול לקחת סיכון; המספר שלכם גדול מדי.'
+        },
+        effect: {
+          fa: 'احساس گناه',
+          en: 'Guilt',
+          ar: 'الشعور بالذنب',
+          he: 'אשמה'
+        },
+        apply: () => { state.guilt = true; return { key: 'result9' }; }
+      }
     ]
   },
   {
-    title: 'مرحله ۴ — قطع برق',
-    text: 'برق قطع می‌شود. همه جا تاریک است. باد شدید چادر را تهدید می‌کند و طناب‌ها شل شده‌اند.',
+    title: {
+      fa: 'مرحله ۴ — قطع برق',
+      en: 'Stage 4 — Power Outage',
+      ar: 'المرحلة 4 — انقطاع الكهرباء',
+      he: 'שלב 4 — הפסקת חשמל'
+    },
+    text: {
+      fa: 'برق قطع می‌شود. همه جا تاریک است. باد شدید چادر را تهدید می‌کند و طناب‌ها شل شده‌اند.',
+      en: 'The power goes out. Everywhere is dark. Strong wind threatens the tent and the ropes have loosened.',
+      ar: 'تنقطع الكهرباء. كل شيء مظلم. الرياح القوية تهدد الخيمة والحبال ارتخت.',
+      he: 'החשמל נפסק. הכל חשוך. רוח חזקה מאיימת על האוהל והחבלים התרופפו.'
+    },
     choices: [
-      { text: 'با چراغ‌قوه نگهبانی می‌دهید تا چادر پرواز نکند.', effect: 'انرژی: -۳۰ | امنیت', apply: () => { state.energy -= 30; return 'تا صبح بیدار ماندید. چادر سالم ماند.'; } },
-      { text: 'همه را بیدار می‌کنید تا طناب‌ها را محکم کنند.', effect: 'انرژی: -۲۰ | همکاری', apply: () => { state.energy -= 20; return 'همه با هم طناب‌ها را محکم کردند. همکاری نتیجه داد.'; } },
-      { text: 'دعا می‌کنید و منتظر می‌مانید.', effect: 'خطر: ۴۰٪', apply: () => {
-        state.energy -= 5;
-        if (Math.random() < 0.4) { state.blankets = Math.max(0, state.blankets - 1); return '❌ باد گوشه چادر را پاره کرد و یک پتو از دست رفت.'; }
-        return '✅ باد گذشت. چادر سالم ماند.';
-      }}
+      {
+        text: {
+          fa: 'با چراغ‌قوه نگهبانی می‌دهید تا چادر پرواز نکند.',
+          en: 'You stand guard with the flashlight so the tent does not fly away.',
+          ar: 'تقف حارساً بالمصباح حتى لا تطير الخيمة.',
+          he: 'אתה עומד על המשמר עם הפנס כדי שהאוהל לא יעוף.'
+        },
+        effect: {
+          fa: 'انرژی: -۳۰ | امنیت',
+          en: 'Energy: -30 | Security',
+          ar: 'الطاقة: -30 | الأمان',
+          he: 'אנרגיה: -30 | ביטחון'
+        },
+        apply: () => { state.energy -= 30; return { key: 'result10' }; }
+      },
+      {
+        text: {
+          fa: 'همه را بیدار می‌کنید تا طناب‌ها را محکم کنند.',
+          en: 'You wake everyone to tighten the ropes.',
+          ar: 'توقظ الجميع لشد الحبال.',
+          he: 'אתה מעיר את כולם כדי להדק את החבלים.'
+        },
+        effect: {
+          fa: 'انرژی: -۲۰ | همکاری',
+          en: 'Energy: -20 | Cooperation',
+          ar: 'الطاقة: -20 | تعاون',
+          he: 'אנרגיה: -20 | שיתוף פעולה'
+        },
+        apply: () => { state.energy -= 20; return { key: 'result11' }; }
+      },
+      {
+        text: {
+          fa: 'دعا می‌کنید و منتظر می‌مانید.',
+          en: 'You pray and wait.',
+          ar: 'تدعو وتنتظر.',
+          he: 'אתה מתפלל ומחכה.'
+        },
+        effect: {
+          fa: 'خطر: ۴۰٪',
+          en: 'Risk: 40%',
+          ar: 'الخطر: 40%',
+          he: 'סיכון: 40%'
+        },
+        apply: () => {
+          state.energy -= 5;
+          if (Math.random() < 0.4) { state.blankets = Math.max(0, state.blankets - 1); return { key: 'result12bad' }; }
+          return { key: 'result12good' };
+        }
+      }
     ]
   }
 ];
 
+// ===== ترجمه پیام‌های نتیجه =====
+const RESULTS = {
+  result1: {
+    fa: 'دو پتو خیس شد، اما آب کمتری وارد شد.',
+    en: 'Two blankets got wet, but less water came in.',
+    ar: 'ابتلت بطانيتان، لكن الماء دخل أقل.',
+    he: 'שתי שמיכות נרטבו, אבל פחות מים נכנסו.'
+  },
+  result2: {
+    fa: 'همه در یک چادر جمع شدند. تنگ است اما خشک‌تر.',
+    en: 'Everyone gathered in one tent. It is cramped but drier.',
+    ar: 'تجمع الجميع في خيمة واحدة. ضيقة لكن أكثر جفافاً.',
+    he: 'כולם התכנסו באוהל אחד. צפוף אבל יבש יותר.'
+  },
+  result3good: {
+    fa: '✅ کانال کار کرد! آب تخلیه شد.',
+    en: '✅ The channel worked! Water was drained.',
+    ar: '✅ نجحت القناة! تم تصريف الماء.',
+    he: '✅ התעלה עבדה! המים התנקזו.'
+  },
+  result3bad: {
+    fa: '❌ زمین سخت بود، کانال کند شد و آب بیشتر شد.',
+    en: '❌ The ground was hard, the channel was slow, and water increased.',
+    ar: '❌ كانت الأرض صلبة، كانت القناة بطيئة وزاد الماء.',
+    he: '❌ האדמה הייתה קשה, התעלה איטית והמים גברו.'
+  },
+  result4: {
+    fa: 'کودک آرام‌تر شد. رنگ به صورتش برگشت.',
+    en: 'The child calmed down. Color returned to his face.',
+    ar: 'هدأ الطفل. عاد اللون إلى وجهه.',
+    he: 'הילד נרגע. הצבע חזר לפניו.'
+  },
+  result5: {
+    fa: 'گرمای بدن‌ها همدیگر را گرم کرد. کمی بهتر شد.',
+    en: 'Body warmth warmed each other. It got a little better.',
+    ar: 'دفء الأجساد دفأ بعضها. تحسن قليلاً.',
+    he: 'חום הגופות חימם זה את זה. השתפר קצת.'
+  },
+  result6: {
+    fa: 'با کمی غذا، انرژی بدن‌ها کمی بالا رفت.',
+    en: 'With a little food, body energy rose slightly.',
+    ar: 'بقليل من الطعام، ارتفعت طاقة الأجساد قليلاً.',
+    he: 'עם קצת אוכל, אנרגיית הגוף עלתה מעט.'
+  },
+  result7: {
+    fa: 'خانواده را پذیرفتید. حالا ۱۷ نفر هستید. جا تنگ است اما وجدانتان آرام.',
+    en: 'You accepted the family. Now you are 17. It is cramped but your conscience is at peace.',
+    ar: 'قبلت العائلة. الآن أنتم 17. المكان ضيق لكن ضميرك مرتاح.',
+    he: 'קיבלת את המשפחה. עכשיו אתם 17. צפוף אבל המצפון שקט.'
+  },
+  result8: {
+    fa: 'کمک کوچکی کردید. آنها تشکر کردند اما هنوز سردشان است.',
+    en: 'You gave a small help. They thanked you but they are still cold.',
+    ar: 'قدمت مساعدة صغيرة. شكروا لك لكن ما زالوا يشعرون بالبرد.',
+    he: 'עזרת קצת. הם הודו אבל עדיין קר להם.'
+  },
+  result9: {
+    fa: 'صدای گریه بچه‌شان تا صبح قطع نشد...',
+    en: 'The sound of their child crying did not stop until morning...',
+    ar: 'لم يتوقف صوت بكاء طفلهم حتى الصباح...',
+    he: 'קול בכי הילד שלהם לא פסק עד הבוקר...'
+  },
+  result10: {
+    fa: 'تا صبح بیدار ماندید. چادر سالم ماند.',
+    en: 'You stayed awake until morning. The tent remained intact.',
+    ar: 'بقيت مستيقظاً حتى الصباح. بقيت الخيمة سليمة.',
+    he: 'נשארת ער עד הבוקר. האוהל נשאר שלם.'
+  },
+  result11: {
+    fa: 'همه با هم طناب‌ها را محکم کردند. همکاری نتیجه داد.',
+    en: 'Everyone tightened the ropes together. Cooperation paid off.',
+    ar: 'شد الجميع الحبال معاً. أثمر التعاون.',
+    he: 'כולם הדקו את החבלים יחד. שיתוף הפעולה השתלם.'
+  },
+  result12good: {
+    fa: '✅ باد گذشت. چادر سالم ماند.',
+    en: '✅ The wind passed. The tent remained intact.',
+    ar: '✅ مرت الرياح. بقيت الخيمة سليمة.',
+    he: '✅ הרוח חלפה. האוהל נשאר שלם.'
+  },
+  result12bad: {
+    fa: '❌ باد گوشه چادر را پاره کرد و یک پتو از دست رفت.',
+    en: '❌ The wind tore a corner of the tent and one blanket was lost.',
+    ar: '❌ مزقت الرياح زاوية الخيمة وفقدت بطانية.',
+    he: '❌ הרוח קרעה פינה של האוהל ושמיכה אחת אבדה.'
+  }
+};
+
 // ===== توابع =====
 function updateStats() {
   const energyClass = state.energy < 25 ? 'danger' : state.energy < 50 ? 'warn' : 'good';
+  const labels = T.stats[currentLang];
   document.getElementById('stats').innerHTML = `
-    <div class="stat ${energyClass}"><div class="label">انرژی</div><div class="value">${Math.max(0, state.energy)}</div></div>
-    <div class="stat"><div class="label">پتو</div><div class="value">${Math.max(0, state.blankets)}</div></div>
-    <div class="stat"><div class="label">جیره</div><div class="value">${Math.max(0, state.food)}</div></div>
-    <div class="stat"><div class="label">افراد</div><div class="value">${state.people}</div></div>
+    <div class="stat ${energyClass}"><div class="label">${labels.energy}</div><div class="value">${Math.max(0, state.energy)}</div></div>
+    <div class="stat"><div class="label">${labels.blankets}</div><div class="value">${Math.max(0, state.blankets)}</div></div>
+    <div class="stat"><div class="label">${labels.food}</div><div class="value">${Math.max(0, state.food)}</div></div>
+    <div class="stat"><div class="label">${labels.people}</div><div class="value">${state.people}</div></div>
   `;
 }
 
 function renderScenario() {
-  if (state.step >= scenarios.length) {
-    showEnding();
-    return;
-  }
+  if (state.step >= scenarios.length) { showEnding(); return; }
 
   const s = scenarios[state.step];
+  const lang = currentLang;
   document.getElementById('progress').style.width = ((state.step / scenarios.length) * 100) + '%';
-  document.getElementById('scenario').innerHTML = `<div class="title">${s.title}</div>${s.text}`;
+  document.getElementById('scenario').innerHTML = `<div class="title">${s.title[lang]}</div>${s.text[lang]}`;
   document.getElementById('message').classList.add('hidden');
 
   const choicesEl = document.getElementById('choices');
   choicesEl.innerHTML = '';
-  const keys = ['الف', 'ب', 'ج'];
+  const keys = T.keys[lang];
   s.choices.forEach((c, i) => {
     const btn = document.createElement('button');
     btn.className = 'choice';
-    btn.innerHTML = `<span class="key">${keys[i]})</span><span>${c.text}<span class="effect">${c.effect}</span></span>`;
+    btn.innerHTML = `<span class="key">${keys[i]})</span><span>${c.text[lang]}<span class="effect">${c.effect[lang]}</span></span>`;
     btn.onclick = () => handleChoice(c, keys[i]);
     choicesEl.appendChild(btn);
   });
 }
 
 function handleChoice(choice, key) {
-  const result = choice.apply();
+  const res = choice.apply();
   updateStats();
 
-  // نمایش پیام
+  const resultText = RESULTS[res.key]?.[currentLang] || res.key;
   const msgEl = document.getElementById('message');
-  msgEl.textContent = `[${key}] ${result}`;
-  msgEl.className = 'message ' + (result.startsWith('❌') ? 'bad' : result.startsWith('✅') ? '' : 'neutral');
+  msgEl.textContent = `[${key}] ${resultText}`;
+  msgEl.className = 'message ' + (resultText.startsWith('❌') ? 'bad' : resultText.startsWith('✅') ? '' : 'neutral');
   msgEl.classList.remove('hidden');
 
-  // غیرفعال کردن گزینه‌ها
-  document.querySelectorAll('.choice').forEach(b => b.disabled = true);
-  document.querySelectorAll('.choice').forEach(b => b.style.opacity = '0.5');
+  document.querySelectorAll('.choice').forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
 
-  // دکمه ادامه
   const next = document.createElement('button');
   next.className = 'btn';
-  next.textContent = state.step === scenarios.length - 1 ? '☀️ دیدن سپیده‌دم' : 'ادامه →';
+  next.textContent = state.step === scenarios.length - 1 ? T.dawnBtn[currentLang] : T.continueBtn[currentLang];
   next.onclick = () => { state.step++; renderScenario(); };
   document.getElementById('choices').appendChild(next);
 }
@@ -390,20 +790,20 @@ function handleChoice(choice, key) {
 function showEnding() {
   document.getElementById('progress').style.width = '100%';
 
-  let ending, icon, color;
+  // ✅ حذف همهٔ صفحه‌های پایان قبلی (رفع مشکل تغییر زبان در صفحهٔ آخر)
+  document.querySelectorAll('.end-screen').forEach(el => el.remove());
+
+  let endingKey, icon, color;
   if (state.energy >= 30 && state.blankets >= 1 && !state.guilt) {
-    ending = 'شب را پشت سر گذاشتید. همه سالم هستند. اما این فقط یک شب بود...';
-    icon = '🌅';
-    color = '#6bd98a';
+    endingKey = 'good'; icon = '🌅'; color = '#6bd98a';
   } else if (state.energy >= 10) {
-    ending = 'بعضی‌ها بیمار شدند. اما زنده ماندید. صبح، باران بند آمده...';
-    icon = '⛅';
-    color = '#ffb84a';
+    endingKey = 'okay'; icon = '⛅'; color = '#ffb84a';
   } else {
-    ending = 'انرژی تمام شد. خسارت زیادی وارد شد. شب سختی بود...';
-    icon = '🌧️';
-    color = '#ff5c5c';
+    endingKey = 'bad'; icon = '🌧️'; color = '#ff5c5c';
   }
+
+  const lang = currentLang;
+  const endingText = T.endings[endingKey][lang];
 
   document.getElementById('scenario').innerHTML = '';
   document.getElementById('message').classList.add('hidden');
@@ -413,29 +813,27 @@ function showEnding() {
   end.className = 'end-screen';
   end.innerHTML = `
     <div class="icon">${icon}</div>
-    <h2 style="color:${color}">${ending}</h2>
-    <p><strong>وضعیت نهایی:</strong> انرژی ${Math.max(0, state.energy)} | پتو ${Math.max(0, state.blankets)} | جیره ${Math.max(0, state.food)} | افراد ${state.people}</p>
-    <div class="final-message">
-      💔 این بازی فقط یک شبیه‌سازی است. اما برای میلیون‌ها انسان در غزه، این یک <strong>واقعیت روزانه</strong> است.<br>
-      آنها نه دکمه «شروع مجدد» دارند و نه «ذخیره بازی».<br><br>
-      <strong>زمستان امسال، اگر می‌توانید، کمک کنید. اگر نمی‌توانید، حداقل سکوت نکنید.</strong>
-    </div>
-    <button class="btn" onclick="restartGame()">🔄 بازی مجدد</button>
-    <button class="btn secondary" onclick="alert('برای کمک به مردم غزه می‌توانید از طریق سازمان‌های معتبر بین‌المللی کمک کنید.')">💚 چطور کمک کنیم؟</button>
+    <h2 style="color:${color}">${endingText}</h2>
+    <p><strong>${T.finalStatus[lang]}:</strong> ${T.stats[lang].energy} ${Math.max(0, state.energy)} | ${T.stats[lang].blankets} ${Math.max(0, state.blankets)} | ${T.stats[lang].food} ${Math.max(0, state.food)} | ${T.stats[lang].people} ${state.people}</p>
+    <div class="final-message">${T.endingFinal[lang]}</div>
+    <button class="btn restart-btn">${T.restartBtn[lang]}</button>
+    <button class="btn secondary help-btn">${T.helpBtn[lang]}</button>
   `;
+
+  // ✅ شنوندهٔ رویداد جداگانه به جای onclick درون‌خطی (امن‌تر برای ترجمه‌ها)
+  end.querySelector('.restart-btn').addEventListener('click', restartGame);
+  end.querySelector('.help-btn').addEventListener('click', () => alert(T.helpAlert[lang]));
+
   document.getElementById('game-content').appendChild(end);
 }
 
 function restartGame() {
-  state.energy = 100;
-  state.blankets = 5;
-  state.food = 3;
-  state.flashlight = 1;
-  state.people = 12;
-  state.step = 0;
-  state.guilt = false;
+  state.energy = 100; state.blankets = 5; state.food = 3;
+  state.flashlight = 1; state.people = 12; state.step = 0; state.guilt = false;
 
-  document.querySelector('.end-screen')?.remove();
+  // ✅ حذف همهٔ صفحه‌های پایان (نه فقط اولی)
+  document.querySelectorAll('.end-screen').forEach(el => el.remove());
+
   document.getElementById('stats').classList.remove('hidden');
   document.querySelector('.progress-bar').classList.remove('hidden');
   document.getElementById('scenario').classList.remove('hidden');
@@ -444,6 +842,37 @@ function restartGame() {
   updateStats();
   renderScenario();
 }
+
+// ===== تغییر زبان =====
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const isRTL = (lang === 'fa' || lang === 'ar');
+  document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+  document.body.dir = isRTL ? 'rtl' : 'ltr';
+  document.title = T.title[lang].replace('❄️ ', '') + ' | Winter of Gaza';
+  document.getElementById('game-title').textContent = T.title[lang];
+  document.getElementById('game-subtitle').textContent = T.subtitle[lang];
+
+  // به‌روزرسانی دکمه فعال
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  // رندر مجدد
+  if (state.step < scenarios.length) {
+    updateStats();
+    renderScenario();
+  } else {
+    // اگر در پایان هستیم، دوباره نمایش بده (showEnding خودش صفحه‌های قبلی را حذف می‌کند)
+    showEnding();
+  }
+}
+
+// ===== رویداد انتخاب زبان =====
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
 
 // ===== شروع =====
 updateStats();
