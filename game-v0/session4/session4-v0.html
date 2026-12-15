@@ -9,6 +9,11 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+    height: auto;
+    min-height: 100%;
+  }
+
   body {
     font-family: 'Vazirmatn', 'Inter', Tahoma, sans-serif;
     background: linear-gradient(160deg, #0a0e1a 0%, #1a2333 50%, #0d1220 100%);
@@ -18,7 +23,7 @@
     justify-content: center;
     align-items: flex-start;
     padding: 20px;
-    overflow-x: hidden;
+    overflow: hidden;
     position: relative;
     transition: direction 0.3s;
   }
@@ -44,7 +49,19 @@
     max-width: 720px;
     width: 100%;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    scroll-behavior: smooth;
   }
+
+  .game::-webkit-scrollbar { width: 8px; }
+  .game::-webkit-scrollbar-track { background: transparent; }
+  .game::-webkit-scrollbar-thumb {
+    background: rgba(120, 160, 210, 0.35);
+    border-radius: 4px;
+  }
+  .game::-webkit-scrollbar-thumb:hover { background: rgba(120, 160, 210, 0.6); }
 
   /* انتخابگر زبان */
   .lang-selector {
@@ -241,7 +258,8 @@
 
   @media (max-width: 480px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .game { padding: 18px; }
+    .game { padding: 18px; max-height: calc(100vh - 20px); }
+    body { padding: 10px; }
     .header h1 { font-size: 22px; }
     .lang-btn { font-size: 0.75rem; padding: 5px 10px; }
   }
@@ -735,6 +753,17 @@ const RESULTS = {
   }
 };
 
+// ===== تابع کمکی: اسکرول به پایین =====
+function scrollToBottom() {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const game = document.querySelector('.game');
+      if (game) game.scrollTop = game.scrollHeight;
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+  });
+}
+
 // ===== توابع =====
 function updateStats() {
   const energyClass = state.energy < 25 ? 'danger' : state.energy < 50 ? 'warn' : 'good';
@@ -749,6 +778,9 @@ function updateStats() {
 
 function renderScenario() {
   if (state.step >= scenarios.length) { showEnding(); return; }
+
+  // ✅ حذف دکمهٔ «ادامه» قبلی (اگر وجود دارد)
+  document.querySelectorAll('#game-content > .btn').forEach(el => el.remove());
 
   const s = scenarios[state.step];
   const lang = currentLang;
@@ -766,9 +798,14 @@ function renderScenario() {
     btn.onclick = () => handleChoice(c, keys[i]);
     choicesEl.appendChild(btn);
   });
+
+  // ✅ همیشه به پایین برو (حتی وقتی فقط گزینه‌ها هستند)
+  scrollToBottom();
 }
 
 function handleChoice(choice, key) {
+  if (document.activeElement) document.activeElement.blur();
+
   const res = choice.apply();
   updateStats();
 
@@ -780,18 +817,22 @@ function handleChoice(choice, key) {
 
   document.querySelectorAll('.choice').forEach(b => { b.disabled = true; b.style.opacity = '0.5'; });
 
+  // ✅ دکمه را بعد از پیام (در انتهای game-content) اضافه کن
   const next = document.createElement('button');
-  next.className = 'btn';
+  next.className = 'btn next-btn';
   next.textContent = state.step === scenarios.length - 1 ? T.dawnBtn[currentLang] : T.continueBtn[currentLang];
   next.onclick = () => { state.step++; renderScenario(); };
-  document.getElementById('choices').appendChild(next);
+  document.getElementById('game-content').appendChild(next);
+
+  // ✅ به پایین برو تا پیام و دکمهٔ ادامه دیده شوند
+  scrollToBottom();
 }
 
 function showEnding() {
   document.getElementById('progress').style.width = '100%';
 
-  // ✅ حذف همهٔ صفحه‌های پایان قبلی (رفع مشکل تغییر زبان در صفحهٔ آخر)
   document.querySelectorAll('.end-screen').forEach(el => el.remove());
+  document.querySelectorAll('#game-content > .btn').forEach(el => el.remove());
 
   let endingKey, icon, color;
   if (state.energy >= 30 && state.blankets >= 1 && !state.guilt) {
@@ -820,19 +861,23 @@ function showEnding() {
     <button class="btn secondary help-btn">${T.helpBtn[lang]}</button>
   `;
 
-  // ✅ شنوندهٔ رویداد جداگانه به جای onclick درون‌خطی (امن‌تر برای ترجمه‌ها)
   end.querySelector('.restart-btn').addEventListener('click', restartGame);
   end.querySelector('.help-btn').addEventListener('click', () => alert(T.helpAlert[lang]));
 
   document.getElementById('game-content').appendChild(end);
+
+  // ✅ صفحهٔ پایان هم به پایین برو تا دکمه‌ها دیده شوند
+  scrollToBottom();
 }
 
 function restartGame() {
+  if (document.activeElement) document.activeElement.blur();
+
   state.energy = 100; state.blankets = 5; state.food = 3;
   state.flashlight = 1; state.people = 12; state.step = 0; state.guilt = false;
 
-  // ✅ حذف همهٔ صفحه‌های پایان (نه فقط اولی)
   document.querySelectorAll('.end-screen').forEach(el => el.remove());
+  document.querySelectorAll('#game-content > .btn').forEach(el => el.remove());
 
   document.getElementById('stats').classList.remove('hidden');
   document.querySelector('.progress-bar').classList.remove('hidden');
@@ -840,7 +885,7 @@ function restartGame() {
   document.getElementById('choices').classList.remove('hidden');
 
   updateStats();
-  renderScenario();
+  renderScenario(); // renderScenario خودش scrollToBottom را صدا می‌زند
 }
 
 // ===== تغییر زبان =====
@@ -854,18 +899,15 @@ function setLang(lang) {
   document.getElementById('game-title').textContent = T.title[lang];
   document.getElementById('game-subtitle').textContent = T.subtitle[lang];
 
-  // به‌روزرسانی دکمه فعال
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
 
-  // رندر مجدد
   if (state.step < scenarios.length) {
     updateStats();
-    renderScenario();
+    renderScenario(); // خودش scrollToBottom را صدا می‌زند
   } else {
-    // اگر در پایان هستیم، دوباره نمایش بده (showEnding خودش صفحه‌های قبلی را حذف می‌کند)
-    showEnding();
+    showEnding(); // خودش scrollToBottom را صدا می‌زند
   }
 }
 
