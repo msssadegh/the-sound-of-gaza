@@ -164,6 +164,35 @@ html, body { height:100%; height:100dvh; background:var(--bg); color:var(--text)
   background: var(--gold);
   opacity: 0.6;
 }
+#langSelector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.lang-btn {
+  background: rgba(10,8,15,0.8);
+  border: 1.5px solid rgba(232,200,106,0.4);
+  color: var(--text);
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.lang-btn:hover {
+  border-color: var(--gold);
+  background: rgba(232,200,106,0.15);
+}
+.lang-btn.active {
+  background: linear-gradient(135deg, #e8c86a, #c8a84a);
+  color: #1a1408;
+  border-color: var(--gold);
+  box-shadow: 0 4px 20px rgba(232,200,106,0.4);
+}	
 #startScreen .chapter-label::before { right: 0; }
 #startScreen .chapter-label::after  { left: 0; }
 </style>
@@ -172,15 +201,23 @@ html, body { height:100%; height:100dvh; background:var(--bg); color:var(--text)
 <div id="app">
   <div id="loading"><div class="spinner"></div><p>در حال بارگذاری صحنه…</p></div>
   <div id="startScreen" class="screen active">
-    <p class="chapter-label">فصل یک</p>
-	<h1>جستجو در آوار</h1>
-    <p class="subtitle">کودکان گمشده را در شهر ویران پیدا کن</p>
-    <button class="btn-start" id="btnStart">شروع بازی</button>
-    <p class="hint-text">
-      WASD حرکت · موس نگاه · E نجات/آب/احیا · Q آوار · Shift دویدن · F چراغ<br>
-      ⚠ آب و دارو مصرف می‌شوند — کودکان تشنه می‌شوند و از حال می‌روند!
-    </p>
+  <p class="chapter-label" data-i18n="chapter">فصل یک</p>
+  <h1 data-i18n="title">جستجو در آوار</h1>
+  <p class="subtitle" data-i18n="subtitle">کودکان گمشده را در شهر ویران پیدا کن</p>
+
+  <div id="langSelector">
+    <button class="lang-btn" data-lang="fa">فارسی</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="ar">العربية</button>
+    <button class="lang-btn" data-lang="he">עברית</button>
   </div>
+
+  <button class="btn-start" id="btnStart" data-i18n="startBtn">شروع بازی</button>
+  <p class="hint-text" data-i18n="hintText">
+    WASD حرکت · موس نگاه · E نجات/آب/احیا · Q آوار · Shift دویدن · F چراغ<br>
+    ⚠ آب و دارو مصرف می‌شوند — کودکان تشنه می‌شوند و از حال می‌روند!
+  </p>
+</div>
   <div id="gameScreen" class="screen">
     <div id="canvas-container"></div>
     <div id="vignette"></div>
@@ -232,6 +269,238 @@ html, body { height:100%; height:100dvh; background:var(--bg); color:var(--text)
 </script>
 <script type="module">
 import * as THREE from 'three';
+/* ================== i18n ================== */
+const I18N = {
+  fa: {
+    dir: 'rtl',
+    chapter: 'فصل یک',
+    title: 'جستجو در آوار',
+    subtitle: 'کودکان گمشده را در شهر ویران پیدا کن',
+    startBtn: 'شروع بازی',
+    hintText: 'WASD حرکت · موس نگاه · E نجات/آب/احیا · Q آوار · Shift دویدن · F چراغ<br>⚠ آب و دارو مصرف می‌شوند — کودکان تشنه می‌شوند و از حال می‌روند!',
+    loading: 'در حال بارگذاری صحنه…',
+    hudChildren: 'کودکان',
+    portraitName: 'سراج',
+    // HUD tooltips
+    hudWater: 'آب', hudMed: 'دارو', hudMemorial: 'یادبود', hudDocs: 'اسناد',
+    hudBattery: 'باتری', hudStamina: 'استقامت',
+    // buttons
+    btnInteract: 'نجات', btnSprint: 'دویدن', btnFlash: '💡', btnBreak: 'آوار',
+    pause: 'مکث', resume: 'ادامه',
+    // win
+    winTitle: 'همه آزاد شدند',
+    winDesc: 'تمام کودکان را به دروازهٔ آزادی رساندی.',
+    winStatChildren: 'کودکان نجات‌یافته',
+    winStatWater: 'آب', winStatMed: 'دارو',
+    winStatMemorial: 'یادبود', winStatDocs: 'اسناد', winStatBattery: 'باتری',
+    restart: 'بازی دوباره',
+    // messages
+    msgThirstyNoWater: '{name} تشنه است — آب نداری!',
+    msgInjuredNoMed: 'این کودک مجروح است — جعبهٔ دارو لازم است.',
+    msgBandaged: 'زخم {name} را بستی.',
+    msgFollow: '{name} با تو آمد.',
+    msgGotWater: '+ آب', msgGotMed: '+ دارو', msgGotBattery: '+ باتری',
+    msgGotMemorial: '🕯 یادبود جمع شد', msgGotDocs: '📄 سند پیدا شد',
+    msgGaveWater: 'به {name} آب دادی.',
+    msgFaintThirst: '{name} از تشنگی از حال رفت — آب لازم است!',
+    msgFaintMed: '{name} نیاز به دارو دارد!',
+    msgRevived: '{name} به هوش آمد.',
+    msgDeposited: '{count} کودک در دروازهٔ آزادی.',
+    msgNoStamina: 'نفس کافی نیست — کمی استراحت کن.',
+    msgNoRubble: 'آواری نزدیک نیست.',
+    msgRubbleFound: '✨ چیزی زیر آوار پیدا شد!',
+    msgRubbleCleared: 'آوار برداشته شد.',
+    msgBatteryDead: 'باتری تمام شد',
+    hintInteract: 'نزدیک یک کودک، آیتم، یا دروازه شو و E بزن.',
+    hintGate: 'کودکان را تا دروازهٔ سبز بیاور.',
+    compassMeter: 'م',
+    faintThirstMsg: '{name} از تشنگی از حال رفت — آب بده! (E)',
+    faintTraumaMsg: '{name} از ترس از حال رفت — دارو بده! (E)'
+  },
+  en: {
+    dir: 'ltr',
+    chapter: 'Chapter One',
+    title: 'Search in the Rubble',
+    subtitle: 'Find the lost children in the ruined city',
+    startBtn: 'Start Game',
+    hintText: 'WASD move · Mouse look · E rescue/water/revive · Q rubble · Shift sprint · F flashlight<br>⚠ Water and medicine are consumed — children get thirsty and faint!',
+    loading: 'Loading scene…',
+    hudChildren: 'Children',
+    portraitName: 'Siraj',
+    hudWater: 'Water', hudMed: 'Medicine', hudMemorial: 'Memorial', hudDocs: 'Docs',
+    hudBattery: 'Battery', hudStamina: 'Stamina',
+    btnInteract: 'Rescue', btnSprint: 'Sprint', btnFlash: '💡', btnBreak: 'Rubble',
+    pause: 'Pause', resume: 'Resume',
+    winTitle: 'All Are Free',
+    winDesc: 'You brought every child to the Gate of Freedom.',
+    winStatChildren: 'Children saved',
+    winStatWater: 'Water', winStatMed: 'Medicine',
+    winStatMemorial: 'Memorial', winStatDocs: 'Documents', winStatBattery: 'Battery',
+    restart: 'Play Again',
+    msgThirstyNoWater: '{name} is thirsty — you have no water!',
+    msgInjuredNoMed: 'This child is injured — a medicine box is needed.',
+    msgBandaged: 'You bandaged {name}\'s wound.',
+    msgFollow: '{name} follows you.',
+    msgGotWater: '+ Water', msgGotMed: '+ Medicine', msgGotBattery: '+ Battery',
+    msgGotMemorial: '🕯 Memorial collected', msgGotDocs: '📄 Document found',
+    msgGaveWater: 'You gave {name} water.',
+    msgFaintThirst: '{name} fainted from thirst — water is needed!',
+    msgFaintMed: '{name} needs medicine!',
+    msgRevived: '{name} has regained consciousness.',
+    msgDeposited: '{count} children at the Gate of Freedom.',
+    msgNoStamina: 'Not enough breath — rest a bit.',
+    msgNoRubble: 'No rubble nearby.',
+    msgRubbleFound: '✨ Something was found under the rubble!',
+    msgRubbleCleared: 'Rubble cleared.',
+    msgBatteryDead: 'Battery dead',
+    hintInteract: 'Get near a child, item, or the gate and press E.',
+    hintGate: 'Bring the children to the green gate.',
+    compassMeter: 'm',
+    faintThirstMsg: '{name} fainted from thirst — give water! (E)',
+    faintTraumaMsg: '{name} fainted from fear — give medicine! (E)'
+  },
+  ar: {
+    dir: 'rtl',
+    chapter: 'الفصل الأول',
+    title: 'البحث في الأنقاض',
+    subtitle: 'ابحث عن الأطفال المفقودين في المدينة المدمّرة',
+    startBtn: 'ابدأ اللعبة',
+    hintText: 'WASD للحركة · الفأرة للنظر · E للإنقاذ/الماء/الإفاقة · Q للأنقاض · Shift للجري · F للمصباح<br>⚠ الماء والدواء يُستهلكان — الأطفال يعطشون ويفقدون الوعي!',
+    loading: 'جارٍ تحميل المشهد…',
+    hudChildren: 'الأطفال',
+    portraitName: 'سراج',
+    hudWater: 'ماء', hudMed: 'دواء', hudMemorial: 'نصب تذكاري', hudDocs: 'وثائق',
+    hudBattery: 'بطارية', hudStamina: 'قدرة التحمل',
+    btnInteract: 'إنقاذ', btnSprint: 'جري', btnFlash: '💡', btnBreak: 'أنقاض',
+    pause: 'إيقاف مؤقت', resume: 'متابعة',
+    winTitle: 'تحرّر الجميع',
+    winDesc: 'أوصلت كل الأطفال إلى بوابة الحرية.',
+    winStatChildren: 'الأطفال المنقذون',
+    winStatWater: 'ماء', winStatMed: 'دواء',
+    winStatMemorial: 'نصب تذكاري', winStatDocs: 'وثائق', winStatBattery: 'بطارية',
+    restart: 'العب مجدداً',
+    msgThirstyNoWater: '{name} عطشان — ليس لديك ماء!',
+    msgInjuredNoMed: 'هذا الطفل مصاب — يلزم صندوق دواء.',
+    msgBandaged: 'ضمّدت جرح {name}.',
+    msgFollow: '{name} يتبعك.',
+    msgGotWater: '+ ماء', msgGotMed: '+ دواء', msgGotBattery: '+ بطارية',
+    msgGotMemorial: '🕯 جُمع النصب التذكاري', msgGotDocs: '📄 عُثر على وثيقة',
+    msgGaveWater: 'أعطيت {name} ماءً.',
+    msgFaintThirst: '{name} فقد الوعي من العطش — يلزم ماء!',
+    msgFaintMed: '{name} يحتاج إلى دواء!',
+    msgRevived: '{name} استعاد وعيه.',
+    msgDeposited: '{count} طفل عند بوابة الحرية.',
+    msgNoStamina: 'لا يوجد نفس كافٍ — استرح قليلاً.',
+    msgNoRubble: 'لا توجد أنقاض قريبة.',
+    msgRubbleFound: '✨ وُجد شيء تحت الأنقاض!',
+    msgRubbleCleared: 'أُزيلت الأنقاض.',
+    msgBatteryDead: 'نفدت البطارية',
+    hintInteract: 'اقترب من طفل أو غرض أو البوابة واضغط E.',
+    hintGate: 'أحضر الأطفال إلى البوابة الخضراء.',
+    compassMeter: 'م',
+    faintThirstMsg: '{name} فقد الوعي من العطش — أعطه ماءً! (E)',
+    faintTraumaMsg: '{name} فقد الوعي من الخوف — أعطه دواءً! (E)'
+  },
+  he: {
+    dir: 'rtl',
+    chapter: 'פרק ראשון',
+    title: 'חיפוש בהריסות',
+    subtitle: 'מצא את הילדים האבודים בעיר ההרוסה',
+    startBtn: 'התחל משחק',
+    hintText: 'WASD תנועה · עכבר מבט · E הצלה/מים/החייאה · Q הריסות · Shift ריצה · F פנס<br>⚠ מים ותרופות נצרכים — הילדים צמאים ומתעלפים!',
+    loading: 'טוען סצנה…',
+    hudChildren: 'ילדים',
+    portraitName: 'סיראג\'',
+    hudWater: 'מים', hudMed: 'תרופה', hudMemorial: 'אנדרטה', hudDocs: 'מסמכים',
+    hudBattery: 'סוללה', hudStamina: 'סיבולת',
+    btnInteract: 'הצלה', btnSprint: 'ריצה', btnFlash: '💡', btnBreak: 'הריסות',
+    pause: 'השהה', resume: 'המשך',
+    winTitle: 'כולם שוחררו',
+    winDesc: 'הבאת את כל הילדים אל שער החופש.',
+    winStatChildren: 'ילדים שניצלו',
+    winStatWater: 'מים', winStatMed: 'תרופה',
+    winStatMemorial: 'אנדרטה', winStatDocs: 'מסמכים', winStatBattery: 'סוללה',
+    restart: 'שחק שוב',
+    msgThirstyNoWater: '{name} צמא — אין לך מים!',
+    msgInjuredNoMed: 'הילד הזה פצוע — נדרשת קופסת תרופות.',
+    msgBandaged: 'חבשת את הפצע של {name}.',
+    msgFollow: '{name} הולך אחריך.',
+    msgGotWater: '+ מים', msgGotMed: '+ תרופה', msgGotBattery: '+ סוללה',
+    msgGotMemorial: '🕯 אנדרטה נאספה', msgGotDocs: '📄 מסמך נמצא',
+    msgGaveWater: 'נתת ל{name} מים.',
+    msgFaintThirst: '{name} התעלף מצמא — נדרשים מים!',
+    msgFaintMed: '{name} זקוק לתרופה!',
+    msgRevived: '{name} חזר להכרה.',
+    msgDeposited: '{count} ילדים בשער החופש.',
+    msgNoStamina: 'אין מספיק נשימה — נוח немного.',
+    msgNoRubble: 'אין הריסות בקרבת מקום.',
+    msgRubbleFound: '✨ משהו נמצא מתחת להריסות!',
+    msgRubbleCleared: 'ההריסות פונו.',
+    msgBatteryDead: 'הסוללה התרוקנה',
+    hintInteract: 'התקרב לילד, פריט או השער ולחץ E.',
+    hintGate: 'הבא את הילדים אל השער הירוק.',
+    compassMeter: 'מ',
+    faintThirstMsg: '{name} התעלף מצמא — תן מים! (E)',
+    faintTraumaMsg: '{name} התעלף מפחד — תן תרופה! (E)'
+  }
+};
+
+let currentLang = 'fa';
+const t = (key, vars) => {
+  let s = (I18N[currentLang] && I18N[currentLang][key]) || I18N.fa[key] || key;
+  if (vars) for (const k in vars) s = s.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+  return s;
+};
+
+function detectLanguage() {
+  const nav = (navigator.language || navigator.userLanguage || 'fa').toLowerCase();
+  if (nav.startsWith('en')) return 'en';
+  if (nav.startsWith('ar')) return 'ar';
+  if (nav.startsWith('he') || nav.startsWith('iw')) return 'he';
+  if (nav.startsWith('fa') || nav.startsWith('pe')) return 'fa';
+  return 'fa';
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const meta = I18N[lang] || I18N.fa;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = meta.dir;
+  // translate all [data-i18n]
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (key === 'hintText') el.innerHTML = val;
+    else el.textContent = val;
+  });
+  // buttons / labels not using data-i18n
+  $('loading').querySelector('p').textContent = t('loading');
+  $('portrait-name').textContent = t('portraitName');
+  $('btn-interact').textContent = t('btnInteract');
+  $('btn-sprint').textContent = t('btnSprint');
+  $('btn-flash').textContent = t('btnFlash');
+  $('btn-break').textContent = t('btnBreak');
+  $('pause').querySelector('h2').textContent = t('pause');
+  $('btnResume').textContent = t('resume');
+  $('winScreen').querySelector('h1').textContent = t('winTitle');
+  $('winScreen').querySelector('p').textContent = t('winDesc');
+  $('btnRestart').textContent = t('restart');
+  // HUD labels (find by structure)
+  const hudItems = document.querySelectorAll('#hud .hud-item');
+  // order: children, water, med, memorial, docs, battery, stamina
+  const labels = ['hudChildren','hudWater','hudMed','hudMemorial','hudDocs','hudBattery','hudStamina'];
+  hudItems.forEach((item, i) => {
+    const spans = item.querySelectorAll('span');
+    // the text span is usually the second one (after emoji)
+    if (spans.length >= 2 && labels[i]) {
+      spans[1].textContent = t(labels[i]);
+    }
+  });
+  // active button state
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+}
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1775,28 +2044,28 @@ function tryInteract() {
   const thirsty = findNearbyThirsty(2.5);
   if (thirsty && stats.water > 0) { giveWater(thirsty); return; }
   if (thirsty && stats.water <= 0) {
-    showMessage(thirsty.name + ' تشنه است — آب نداری!', 'red');
-    return;
+  showMessage(t('msgThirstyNoWater', { name: thirsty.name }), 'red');
+  return;
   }
   const child = findNearestChild(3);
   if (child) {
     if (child.injured && stats.med <= 0) {
-      showMessage('این کودک مجروح است — جعبهٔ دارو لازم است.', 'red');
-      return;
-    }
+  showMessage(t('msgInjuredNoMed'), 'red');
+  return;
+}
     if (child.injured) {
       stats.med--;
       child.injured = false;
       child.ring.material.color.setHex(0xffd54a);
       child.icon.material.color.setHex(0xffd54a);
       child.glow.material.color.setHex(0xffd54a);
-      showMessage('زخم ' + child.name + ' را بستی.', 'green');
+      showMessage(t('msgBandaged', { name: child.name }), 'green');
     }
     child.state = 'follow';
     child.ring.material.color.setHex(0x5acf8a);
     child.icon.material.color.setHex(0x5acf8a);
     child.glow.material.color.setHex(0x5acf8a);
-    showMessage(child.name + ' با تو آمد.');
+    showMessage(t('msgFollow', { name: child.name }));
     beep(520, 0.09, 'triangle', 0.05);
     updateHUD();
     return;
@@ -1805,16 +2074,16 @@ function tryInteract() {
     const dGate = Math.hypot(gateData.pos.x - world.playerPos.x, gateData.pos.z - world.playerPos.z);
     if (dGate < 5) { depositChildren(); return; }
   }
-  showHint('نزدیک یک کودک، آیتم، یا دروازه شو و E بزن.', 2.5);
+  showHint(t('hintInteract'), 2.5);
 }
 
 function collectPickup(item) {
   item.collected = true;
-  if (item.type === 'water') { stats.water++; showMessage('+ آب'); }
-  else if (item.type === 'med') { stats.med++; showMessage('+ دارو'); }
-  else if (item.type === 'battery') { stats.battery = Math.min(100, stats.battery + 40); showMessage('+ باتری'); }
-  else if (item.type === 'memorial') { stats.memorial++; showMessage('🕯 یادبود جمع شد'); }
-  else if (item.type === 'documents') { stats.documents++; showMessage('📄 سند پیدا شد'); }
+if (item.type === 'water') { stats.water++; showMessage(t('msgGotWater')); }
+else if (item.type === 'med') { stats.med++; showMessage(t('msgGotMed')); }
+else if (item.type === 'battery') { stats.battery = Math.min(100, stats.battery + 40); showMessage(t('msgGotBattery')); }
+else if (item.type === 'memorial') { stats.memorial++; showMessage(t('msgGotMemorial')); }
+else if (item.type === 'documents') { stats.documents++; showMessage(t('msgGotDocs')); }
   item.group.visible = false;
   beep(440, 0.08, 'sine', 0.05);
   updateHUD();
@@ -1824,7 +2093,7 @@ function giveWater(child) {
   stats.water--;
   child.thirst = 0;
   child.trauma = Math.max(10, child.trauma - 15);
-  showMessage('به ' + child.name + ' آب دادی.', 'green');
+  showMessage(t('msgGaveWater', { name: child.name }), 'green');
   ring(child.model.group.position.x, child.model.group.position.z, 0x5b9bd5, 1.5);
   beep(700, 0.1, 'sine', 0.05);
   beep(900, 0.08, 'sine', 0.03);
@@ -1833,18 +2102,18 @@ function giveWater(child) {
 
 function tryReviveFainted(child) {
   if (child.faintCause === 'thirst') {
-    if (stats.water <= 0) {
-      showMessage(child.name + ' از تشنگی از حال رفت — آب لازم است!', 'red');
-      return;
-    }
+  if (stats.water <= 0) {
+    showMessage(t('msgFaintThirst', { name: child.name }), 'red');
+    return;
+  }
     stats.water--;
     child.thirst = 0;
     child.trauma = Math.max(20, child.trauma - 30);
-  } else {
-    if (stats.med <= 0) {
-      showMessage(child.name + ' نیاز به دارو دارد!', 'red');
-      return;
-    }
+  }  else {
+  if (stats.med <= 0) {
+    showMessage(t('msgFaintMed', { name: child.name }), 'red');
+    return;
+  }
     stats.med--;
     child.trauma = 25;
   }
@@ -1857,7 +2126,7 @@ function tryReviveFainted(child) {
   child.icon.material.color.setHex(0x5acf8a);
   child.glow.material.color.setHex(0x5acf8a);
   child.icon.rotation.set(0, 0, 0);
-  showMessage(child.name + ' به هوش آمد.', 'green');
+  showMessage(t('msgRevived', { name: child.name }), 'green');
   ring(child.model.group.position.x, child.model.group.position.z, 0xffd700, 2.5);
   beep(880, 0.15, 'triangle', 0.06);
   beep(1200, 0.1, 'sine', 0.04);
@@ -1878,13 +2147,13 @@ function depositChildren() {
     }
   }
   if (deposited > 0) {
-    showMessage(deposited + ' کودک در دروازهٔ آزادی.', 'green');
+    showMessage(t('msgDeposited', { count: deposited }), 'green');
     beep(620, 0.12, 'triangle', 0.05);
     beep(880, 0.1, 'sine', 0.03);
     updateHUD();
     if (stats.children >= stats.totalChildren) winGame();
   } else {
-    showHint('کودکان را تا دروازهٔ سبز بیاور.', 3);
+    showHint(t('hintGate'), 3);
   }
 }
 
@@ -1892,9 +2161,9 @@ function tryBreakRubble() {
   if (gameState !== 'playing') return;
   if (breakCooldown > 0) return;
   if (stats.stamina < 12) {
-    showMessage('نفس کافی نیست — کمی استراحت کن.', 'red');
-    return;
-  }
+  showMessage(t('msgNoStamina'), 'red');
+  return;
+}
   let best = null, bd = 3.8;
   for (let i = worldRubble.length - 1; i >= 0; i--) {
     const r = worldRubble[i];
@@ -1902,9 +2171,9 @@ function tryBreakRubble() {
     if (d < bd) { bd = d; best = { group: r, idx: i }; }
   }
   if (!best) {
-    showMessage('آواری نزدیک نیست.');
-    return;
-  }
+  showMessage(t('msgNoRubble'));
+  return;
+}
   breakCooldown = 0.5;
   stats.stamina = Math.max(0, stats.stamina - 14);
   const pos = best.group.position.clone();
@@ -1923,12 +2192,12 @@ function tryBreakRubble() {
       pickups.push(newItem);
       ring(pos.x, pos.z, 0xffd700, 3.0);
       setTimeout(() => ring(pos.x, pos.z, 0x5acf8a, 2.0), 150);
-      showMessage('✨ چیزی زیر آوار پیدا شد!', 'green');
+      showMessage(t('msgRubbleFound'), 'green');
       beep(880, 0.15, 'triangle', 0.05);
       beep(1320, 0.12, 'sine', 0.04);
     }
   } else {
-    showMessage('آوار برداشته شد.');
+    showMessage(t('msgRubbleCleared'));
     beep(80, 0.18, 'sawtooth', 0.05);
     beep(160, 0.12, 'sine', 0.03);
   }
@@ -2083,8 +2352,8 @@ function faintChild(c, cause) {
   c.icon.material.color.setHex(0xff3333);
   c.glow.material.color.setHex(0xff3333);
   const msg = cause === 'thirst'
-    ? c.name + ' از تشنگی از حال رفت — آب بده! (E)'
-    : c.name + ' از ترس از حال رفت — دارو بده! (E)';
+  ? t('faintThirstMsg', { name: c.name })
+  : t('faintTraumaMsg', { name: c.name });
   showMessage(msg, 'red');
   beep(150, 0.35, 'sawtooth', 0.06);
   beep(100, 0.25, 'sine', 0.04);
@@ -2186,7 +2455,7 @@ function updateCompass() {
   const screenForward = -dx * sinY - dz * cosY;
   const angleDeg = Math.atan2(screenRight, screenForward) * 180 / Math.PI;
   arrowEl.style.transform = `rotate(${angleDeg}deg)`;
-  distEl.textContent = Math.round(nd) + ' م';
+  distEl.textContent = Math.round(nd) + ' ' + t('compassMeter');
   if (nearest.state === 'fainted') {
     arrowEl.style.filter = 'drop-shadow(0 0 10px rgba(255,60,60,1))';
   } else {
@@ -2326,12 +2595,12 @@ function showHint(text, time) {
 function winGame() {
   gameState = 'win';
   $('winStats').innerHTML = `
-    <div class="win-stat"><b>${stats.totalChildren}</b><span>کودکان نجات‌یافته</span></div>
-    <div class="win-stat"><b>${stats.water}</b><span>آب</span></div>
-    <div class="win-stat"><b>${stats.med}</b><span>دارو</span></div>
-    <div class="win-stat"><b>${stats.memorial}</b><span>یادبود</span></div>
-    <div class="win-stat"><b>${stats.documents}</b><span>اسناد</span></div>
-    <div class="win-stat"><b>${Math.round(stats.battery)}%</b><span>باتری</span></div>
+    <div class="win-stat"><b>${stats.totalChildren}</b><span>${t('winStatChildren')}</span></div>
+    <div class="win-stat"><b>${stats.water}</b><span>${t('winStatWater')}</span></div>
+    <div class="win-stat"><b>${stats.med}</b><span>${t('winStatMed')}</span></div>
+    <div class="win-stat"><b>${stats.memorial}</b><span>${t('winStatMemorial')}</span></div>
+    <div class="win-stat"><b>${stats.documents}</b><span>${t('winStatDocs')}</span></div>
+    <div class="win-stat"><b>${Math.round(stats.battery)}%</b><span>${t('winStatBattery')}</span></div>
   `;
   setTimeout(() => {
     showScreen('winScreen');
@@ -2355,10 +2624,10 @@ function gameLoop() {
     if (flashlightOn && stats.battery > 0) {
       stats.battery = Math.max(0, stats.battery - 1.5 * dt);
       if (stats.battery <= 0) {
-        stats.battery = 0;
-        flashlightOn = false;
-        showMessage('باتری تمام شد', 'red');
-      }
+	  	stats.battery = 0;
+	  	flashlightOn = false;
+	 	showMessage(t('msgBatteryDead'), 'red');
+		}
     }
     if (player) player.flashlight.intensity = flashlightOn ? 4.0 : 0;
     if (!sprinting) stats.stamina = Math.min(100, stats.stamina + 8 * dt);
@@ -2538,6 +2807,17 @@ document.addEventListener('contextmenu', e => {
   if (e.target.closest('#canvas-container')) e.preventDefault();
 });
 
+/* ===== i18n setup ===== */
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyLanguage(btn.dataset.lang);
+  });
+});
+
+const initialLang = detectLanguage();
+applyLanguage(initialLang);
+
+/* ===== game init ===== */
 initThree();
 buildLevel();
 updateHUD();
