@@ -904,7 +904,7 @@ function restartGame() {
 function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
-  const isRTL = (lang === 'fa' || lang === 'ar');
+  const isRTL = (lang === 'fa' || lang === 'ar'|| lang === 'he');
   document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
   document.body.dir = isRTL ? 'rtl' : 'ltr';
   document.title = T.title[lang].replace('❄️ ', '') + ' | Winter of Gaza';
