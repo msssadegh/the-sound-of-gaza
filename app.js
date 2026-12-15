@@ -105,7 +105,7 @@ async function loadNews() {
     console.log("خطا در لود اخبار", e);
   }
 }
-
+langEl.value = 'en';  // زبان پیش‌فرض انگلیسی
 langEl.addEventListener('change', () => render(langEl.value));
 load();
 loadNews();
