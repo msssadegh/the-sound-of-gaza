@@ -6,6 +6,20 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
+    articleTitles: {
+    fa: "مقالات و اسناد",
+    en: "Articles & Documents",
+    ar: "مقالات ووثائق",
+    he: "מאמרים ומסמכים"
+  },
+  articleNames: {
+    nakba: {
+      fa: "نکبت ۱۹۴۸",
+      en: "Nakba 1948",
+      ar: "النكبة 1948",
+      he: "הנכבה 1948"
+    }
+  }
   newsTitles: {
     fa: "آخرین اخبار غزه",
     en: "Latest News from Gaza",
@@ -144,6 +158,18 @@ function render(lang) {
     }
   });
 
+    // ترجمه عنوان بخش مقالات
+  const articlesTitle = document.getElementById('articles-title');
+  if (articlesTitle) articlesTitle.textContent = translations.articleTitles[lang] || translations.articleTitles.en;
+
+  // ترجمه نام مقالات
+  document.querySelectorAll('[data-article-name]').forEach(el => {
+    const key = el.dataset.articleName;
+    if (translations.articleNames && translations.articleNames[key]) {
+      el.textContent = translations.articleNames[key][lang] || translations.articleNames[key].en;
+    }
+  });
+  
   // انتقال زبان به لینک بازی‌ها
   updateGameLinks();
 
