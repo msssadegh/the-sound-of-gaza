@@ -1624,21 +1624,34 @@ function loop(){
 /* ============================================================
    INIT
 ============================================================ */
-let savedLang = null;
-try{ savedLang = localStorage.getItem('sapideh-lang'); }catch(e){}
-if(!savedLang){
-  const bl = (navigator.language || 'fa').toLowerCase();
-  if(bl.startsWith('en')) savedLang='en';
-  else if(bl.startsWith('ar')) savedLang='ar';
-  else if(bl.startsWith('he') || bl.startsWith('iw')) savedLang='he';
-  else savedLang='fa';
+let initialLang = null;
+
+// ۱. خواندن از URL (از داشبورد)
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+if (urlLang && ['fa', 'en', 'ar', 'he'].includes(urlLang)) {
+  initialLang = urlLang;
 }
-applyLang(savedLang);
+
+// ۲. اگر URL نبود، از localStorage
+if (!initialLang) {
+  try { initialLang = localStorage.getItem('sapideh-lang'); } catch(e) {}
+}
+
+// ۳. اگر هیچ‌کدام نبود، از زبان مرورگر
+if (!initialLang) {
+  const bl = (navigator.language || 'fa').toLowerCase();
+  if (bl.startsWith('en')) initialLang = 'en';
+  else if (bl.startsWith('ar')) initialLang = 'ar';
+  else if (bl.startsWith('he') || bl.startsWith('iw')) initialLang = 'he';
+  else initialLang = 'fa';
+}
+
+applyLang(initialLang);
 refreshContinue();
 drawShelter();
 requestAnimationFrame(loop);
 initDrawCanvas();
-
 })();
 </script>
 </body>
