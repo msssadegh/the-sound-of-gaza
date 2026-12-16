@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title></title>
+<title>نکبت ۱۹۴۸ — چهارزبانه</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -141,7 +141,7 @@
 <body>
 <div class="container">
 
-<h1 class="main-title">نکبت ۱۹۴۸ — چهارزبانه</h1>
+<h1 class="main-title" id="mainTitle">نکبت ۱۹۴۸ — چهارزبانه</h1>
 
 <div class="lang-nav">
   <button onclick="showLang('fa', this)" class="active">فارسی</button>
@@ -517,6 +517,13 @@
 </div>
 
 <script>
+var TITLES = {
+  fa: 'نکبت ۱۹۴۸ — چهارزبانه',
+  ar: 'النكبة ١٩٤٨ — رباعية اللغات',
+  en: 'The 1948 Nakba — Quadrilingual',
+  he: 'הנכבה של 1948 — ארבע־לשונית'
+};
+
 function showLang(lang, btn) {
   // پنهان کردن همه بخش‌ها
   var sections = document.querySelectorAll('.lang-section');
@@ -538,8 +545,16 @@ function showLang(lang, btn) {
     document.documentElement.setAttribute('dir', 'rtl');
   }
   document.documentElement.setAttribute('lang', lang);
+
+  // به‌روزرسانی عنوان تب مرورگر و عنوان اصلی صفحه بر اساس زبان
+  if (TITLES[lang]) {
+    document.title = TITLES[lang];
+    var mainTitle = document.getElementById('mainTitle');
+    if (mainTitle) mainTitle.textContent = TITLES[lang];
+  }
 }
-  // ===== راه‌اندازی اولیه: خواندن زبان از URL =====
+
+// ===== راه‌اندازی اولیه: خواندن زبان از URL =====
 (function() {
   const urlParams = new URLSearchParams(window.location.search);
   const urlLang = urlParams.get('lang');
