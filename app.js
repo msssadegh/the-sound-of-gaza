@@ -6,20 +6,6 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
-    articleTitles: {
-    fa: "مقالات و اسناد",
-    en: "Articles & Documents",
-    ar: "مقالات ووثائق",
-    he: "מאמרים ומסמכים"
-  },
-  articleNames: {
-    nakba: {
-      fa: "نکبت ۱۹۴۸",
-      en: "Nakba 1948",
-      ar: "النكبة 1948",
-      he: "הנכבה 1948"
-    }
-  }
   newsTitles: {
     fa: "آخرین اخبار غزه",
     en: "Latest News from Gaza",
@@ -31,6 +17,12 @@ const translations = {
     en: "Field Missions",
     ar: "مهام میدانیة",
     he: "משימות שטח"
+  },
+  articleTitles: {
+    fa: "مقالات و اسناد",
+    en: "Articles & Documents",
+    ar: "مقالات ووثائق",
+    he: "מאמרים ומסמכים"
   },
   counterLabels: {
     fa: { days: "روزهای جنگ", time: "مدت زمان جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟", d: "روز", h: "ساعت" },
@@ -81,6 +73,14 @@ const translations = {
       ar: "الفجر — أم ياسين وياسين",
       he: "שחר — אם יאסין ויאסין"
     }
+  },
+  articleNames: {
+    nakba: {
+      fa: "نکبت ۱۹۴۸",
+      en: "Nakba 1948",
+      ar: "النكبة 1948",
+      he: "הנכבה 1948"
+    }
   }
 };
 
@@ -94,7 +94,6 @@ function formatNumber(num, lang) {
   return num.toLocaleString(lang);
 }
 
-// محاسبه روزهای جنگ و زمان گذشته
 function updateLiveCounter(lang) {
   const now = new Date();
   const diffMs = now - WAR_START;
@@ -115,7 +114,6 @@ function updateLiveCounter(lang) {
   document.getElementById('help-title').textContent = labels.help;
 }
 
-// انتقال زبان داشبورد به بازی‌ها از طریق URL
 function updateGameLinks() {
   const lang = langEl.value;
   document.querySelectorAll('.game-card, .article-card').forEach(card => {
@@ -146,11 +144,14 @@ function render(lang) {
   document.getElementById('source').textContent = t.source;
   document.getElementById('updated').textContent = t.updated + ': ' + data.updated;
 
-  // عناوین بخش‌ها
   document.getElementById('news-title').textContent = translations.newsTitles[lang] || translations.newsTitles.en;
   document.getElementById('games-title').textContent = translations.gameTitles[lang] || translations.gameTitles.en;
 
-  // ترجمه نام بازی‌ها
+  const articlesTitle = document.getElementById('articles-title');
+  if (articlesTitle) {
+    articlesTitle.textContent = translations.articleTitles[lang] || translations.articleTitles.en;
+  }
+
   document.querySelectorAll('[data-game-name]').forEach(el => {
     const key = el.dataset.gameName;
     if (translations.gameNames && translations.gameNames[key]) {
@@ -158,22 +159,14 @@ function render(lang) {
     }
   });
 
-    // ترجمه عنوان بخش مقالات
-  const articlesTitle = document.getElementById('articles-title');
-  if (articlesTitle) articlesTitle.textContent = translations.articleTitles[lang] || translations.articleTitles.en;
-
-  // ترجمه نام مقالات
   document.querySelectorAll('[data-article-name]').forEach(el => {
     const key = el.dataset.articleName;
     if (translations.articleNames && translations.articleNames[key]) {
       el.textContent = translations.articleNames[key][lang] || translations.articleNames[key].en;
     }
   });
-  
-  // انتقال زبان به لینک بازی‌ها
-  updateGameLinks();
 
-  // شمارنده زنده
+  updateGameLinks();
   updateLiveCounter(lang);
 }
 
@@ -205,7 +198,6 @@ langEl.addEventListener('change', () => render(langEl.value));
 load();
 loadNews();
 
-// به‌روزرسانی شمارنده هر ۶۰ ثانیه
 setInterval(() => {
   if (data) updateLiveCounter(langEl.value);
 }, 60000);
