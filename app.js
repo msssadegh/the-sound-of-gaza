@@ -104,7 +104,7 @@ function updateLiveCounter(lang) {
 // انتقال زبان داشبورد به بازی‌ها از طریق URL
 function updateGameLinks() {
   const lang = langEl.value;
-  document.querySelectorAll('.game-card').forEach(card => {
+  document.querySelectorAll('.game-card, .article-card').forEach(card => {
     const href = card.getAttribute('href');
     if (!href) return;
     const cleanHref = href.split('?')[0];
