@@ -92,6 +92,12 @@ const translations = {
       en: "Oslo Accords",
       ar: "اتفاق أوسلو",
       he: "הסכמי אוסלו"
+    },
+    sabra: {
+      fa: "کشتار صبرا و شتیلا",
+      en: "Sabra & Shatila",
+      ar: "مجزرة صبرا وشاتيلا",
+      he: "הטבח בסברה ושתילה"
     }
   }
 };
