@@ -80,6 +80,12 @@ const translations = {
       en: "Nakba 1948",
       ar: "النكبة 1948",
       he: "הנכבה 1948"
+    },
+    intifada: {
+      fa: "انتفاضه اول",
+      en: "First Intifada",
+      ar: "الانتفاضة الأولى",
+      he: "האינתיפאדה הראשונה"
     }
   }
 };
