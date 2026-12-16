@@ -101,6 +101,17 @@ function updateLiveCounter(lang) {
   document.getElementById('help-title').textContent = labels.help;
 }
 
+// انتقال زبان داشبورد به بازی‌ها از طریق URL
+function updateGameLinks() {
+  const lang = langEl.value;
+  document.querySelectorAll('.game-card').forEach(card => {
+    const href = card.getAttribute('href');
+    if (!href) return;
+    const cleanHref = href.split('?')[0];
+    card.setAttribute('href', `${cleanHref}?lang=${lang}`);
+  });
+}
+
 function render(lang) {
   const t = data.i18n[lang];
   document.documentElement.lang = lang;
@@ -132,6 +143,9 @@ function render(lang) {
       el.textContent = translations.gameNames[key][lang] || translations.gameNames[key].en;
     }
   });
+
+  // انتقال زبان به لینک بازی‌ها
+  updateGameLinks();
 
   // شمارنده زنده
   updateLiveCounter(lang);
