@@ -86,6 +86,12 @@ const translations = {
       en: "First Intifada",
       ar: "الانتفاضة الأولى",
       he: "האינתיפאדה הראשונה"
+    },
+    oslo: {
+      fa: "توافقنامه اسلو",
+      en: "Oslo Accords",
+      ar: "اتفاق أوسلو",
+      he: "הסכמי אוסלו"
     }
   }
 };
