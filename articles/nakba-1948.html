@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نکبت ۱۹۴۸ — چهارزبانه</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    line-height: 1.9;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 40px 45px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-radius: 6px;
+  }
+  h1.main-title {
+    color: #8b0000;
+    font-size: 1.8em;
+    border-bottom: 3px solid #8b0000;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .lang-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  .lang-nav button {
+    cursor: pointer;
+    background: #8b0000;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: inherit;
+    transition: background 0.2s;
+  }
+  .lang-nav button:hover { background: #a52a2a; }
+  .lang-nav button.active {
+    background: #c9a227;
+    color: #1a1a1a;
+    font-weight: bold;
+  }
+  .lang-section {
+    display: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 30px 35px;
+  }
+  .lang-section.active { display: block; }
+  .lang-section h2.lang-heading {
+    color: #8b0000;
+    font-size: 1.5em;
+    border-bottom: 2px solid #8b0000;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  .lang-section h3 {
+    color: #1a1a1a;
+    font-size: 1.15em;
+    margin-top: 28px;
+    border-right: 4px solid #8b0000;
+    padding-right: 10px;
+  }
+  .lang-section[dir="ltr"] h3 {
+    border-right: none;
+    border-left: 4px solid #8b0000;
+    padding-right: 0;
+    padding-left: 10px;
+  }
+  p { text-align: justify; margin: 12px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.93em;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 9px 11px;
+    text-align: right;
+  }
+  .lang-section[dir="ltr"] th,
+  .lang-section[dir="ltr"] td { text-align: left; }
+  th { background: #8b0000; color: #fff; }
+  tr:nth-child(even) { background: #f9f9f9; }
+  .highlight {
+    background: #fff3cd;
+    border-right: 4px solid #c9a227;
+    padding: 13px 17px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .lang-section[dir="ltr"] .highlight {
+    border-right: none;
+    border-left: 4px solid #c9a227;
+  }
+  .warning {
+    background: #fdecea;
+    border-right: 4px solid #8b0000;
+    padding: 13px 17px;
+    margin: 18px 0;
+    border-radius: 4px;
+  }
+  .lang-section[dir="ltr"] .warning {
+    border-right: none;
+    border-left: 4px solid #8b0000;
+  }
+  ul, ol { margin: 10px 0; padding-right: 22px; }
+  .lang-section[dir="ltr"] ul,
+  .lang-section[dir="ltr"] ol { padding-right: 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .source {
+    font-size: 0.85em;
+    color: #555;
+    margin-top: 25px;
+    border-top: 1px solid #ddd;
+    padding-top: 12px;
+  }
+  .footer {
+    text-align: center;
+    color: #888;
+    font-size: 0.85em;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1 class="main-title">نکبت ۱۹۴۸ — چهارزبانه</h1>
+
+<div class="lang-nav">
+  <button onclick="showLang('fa', this)" class="active">فارسی</button>
+  <button onclick="showLang('ar', this)">العربية</button>
+  <button onclick="showLang('en', this)">English</button>
+  <button onclick="showLang('he', this)">עברית</button>
+</div>
+
+<!-- ==================== فارسی ==================== -->
+<div class="lang-section active" id="fa" dir="rtl" lang="fa">
+<h2 class="lang-heading">نکبت ۱۹۴۸ و روستاهای ویران‌شده فلسطین</h2>
+<p>مروری مستند بر آوارگی، کشتارها، آمار کشته‌شدگان و نقشه روستاهای محوشده فلسطین</p>
+
+<h3>۱. نکبت چیست؟</h3>
+<p>«نکبت» (به معنای فاجعه) به رویدادهای سال ۱۹۴۸ اشاره دارد که در جریان آن بیش از ۷۵۰ هزار فلسطینی از خانه و سرزمین خود آواره شدند و صدها روستا و شهر فلسطینی ویران یا خالی از سکنه شد. این فاجعه همزمان با تأسیس رژیم اسرائیل در ۱۴ مه ۱۹۴۸ رخ داد.</p>
+<div class="highlight"><strong>نکته کلیدی:</strong> نکبت صرفاً یک رویداد لحظه‌ای نبود، بلکه فرایندی برنامه‌ریزی‌شده شامل تخریب روستاها، کشتار غیرنظامیان، مصادره زمین‌ها و ایجاد ساختار حقوقی برای جلوگیری از بازگشت آوارگان بود.</div>
+
+<h3>۲. آمار کلی نکبت</h3>
+<table>
+  <tr><th>شاخص</th><th>آمار</th></tr>
+  <tr><td>آوارگان فلسطینی</td><td>بیش از ۷۵۰ هزار نفر (برآورد برخی منابع تا ۹۰۰ هزار)</td></tr>
+  <tr><td>کشته‌شدگان فلسطینی (برآورد رایج)</td><td>حدود ۱۳٬۰۰۰ تا ۱۵٬۰۰۰ نفر (شامل ۵٬۰۰۰–۶٬۰۰۰ غیرنظامی)</td></tr>
+  <tr><td>روستاهای ویران‌شده</td><td>بیش از ۵۳۰ روستا</td></tr>
+  <tr><td>شهرهای خالی از سکنه</td><td>یافا، حیفا، صفد، بئرشبع و طبریه</td></tr>
+  <tr><td>مساحت زمین‌های مصادره‌شده</td><td>حدود ۸۰٪ از سرزمین فلسطین</td></tr>
+  <tr><td>کشتارهای ثبت‌شده</td><td>بیش از ۳۰ کشتار بزرگ و ده‌ها مورد کوچک‌تر</td></tr>
+</table>
+
+<h3>۳. آمار کشته‌شدگان نکبت</h3>
+<div class="warning"><strong>توجه:</strong> آمار دقیق و مورد اجماعی برای کل کشته‌شدگان نکبت وجود ندارد. بسیاری از کشتارها مستند نشده‌اند و برآوردها متفاوت است.</div>
+<table>
+  <tr><th>منبع / برآورد</th><th>تعداد کشته‌شدگان فلسطینی</th></tr>
+  <tr><td>برآوردهای رایج تاریخی (۱۹۴۸)</td><td>حدود ۱۳٬۰۰۰ تا ۱۵٬۰۰۰ نفر (شامل ۵٬۰۰۰–۶٬۰۰۰ غیرنظامی)</td></tr>
+  <tr><td>برخی منابع فلسطینی</td><td>تا حدود ۲۰٬۰۰۰ نفر</td></tr>
+  <tr><td>کشتار دیر یاسین (۹ آوریل ۱۹۴۸)</td><td>بیش از ۱۰۰ نفر (تا ۱۱۰–۱۲۰)</td></tr>
+  <tr><td>کشتار اللد و الرمله (ژوئیه ۱۹۴۸)</td><td>صدها نفر (حدود ۲۵۰–۴۰۰)</td></tr>
+  <tr><td>کشتار صفصاف (۲۹ اکتبر ۱۹۴۸)</td><td>حدود ۵۰–۷۰ نفر</td></tr>
+  <tr><td>کشتار الطنطورة (مه ۱۹۴۸)</td><td>حدود ۴۰–۷۰ نفر</td></tr>
+  <tr><td>کشتار عین الزیتون (مه ۱۹۴۸)</td><td>ده‌ها نفر</td></tr>
+  <tr><td>سایر کشتارها</td><td>مجموعاً صدها نفر دیگر</td></tr>
+</table>
+<p>عدد «۱۳٬۰۰۰ تا ۱۵٬۰۰۰» رایج‌ترین برآورد در منابع تاریخی است، اما چون آمار رسمی دقیقی ثبت نشده، این عدد حداقلی محسوب می‌شود.</p>
+
+<h3>۴. کشتارهای مهم نکبت</h3>
+<p><strong>دیر یاسین (۹ آوریل ۱۹۴۸):</strong> نیروهای ایرگون و لیحی به روستا حمله کردند؛ بیش از ۱۰۰ فلسطینی از جمله زنان و کودکان کشته شدند.</p>
+<p><strong>اللد و الرمله (ژوئیه ۱۹۴۸):</strong> در جریان عملیات داني، صدها غیرنظامی کشته و ده‌ها هزار نفر آواره شدند.</p>
+<p><strong>صفصاف (۲۹ اکتبر ۱۹۴۸):</strong> ده‌ها نفر از ساکنان روستا در جلیل علیا کشته شدند.</p>
+<p><strong>الطنطورة (۲۲–۲۳ مه ۱۹۴۸):</strong> ده‌ها نفر کشته و بقیه آواره شدند؛ روستا کاملاً ویران شد.</p>
+<p><strong>عین الزیتون (مه ۱۹۴۸):</strong> ده‌ها نفر از ساکنان روستا در نزدیکی صفد کشته شدند.</p>
+
+<h3>۵. روستاهای محوشده: نمونه‌ها</h3>
+<table>
+  <tr><th>روستا</th><th>منطقه</th><th>سرنوشت</th></tr>
+  <tr><td>دیر یاسین</td><td>قدس</td><td>ویران شد؛ امروز شهرک یهودی</td></tr>
+  <tr><td>الطنطورة</td><td>حیفا</td><td>ویران شد؛ ساکنان آواره</td></tr>
+  <tr><td>صفصاف</td><td>جلیل علیا</td><td>ویران شد؛ بخشی کشته شدند</td></tr>
+  <tr><td>عین کارم</td><td>قدس</td><td>خالی از سکنه؛ محله یهودی‌نشین</td></tr>
+  <tr><td>مجیدل</td><td>عسقلان</td><td>ویران شد؛ امروز اشکلون</td></tr>
+  <tr><td>بئر السبع</td><td>نقب</td><td>شهر فلسطینی خالی شد</td></tr>
+  <tr><td>یافا</td><td>ساحل</td><td>بخش عمده ساکنان آواره شدند</td></tr>
+  <tr><td>حیفا</td><td>ساحل</td><td>بیش از ۶۰ هزار نفر آواره شدند</td></tr>
+</table>
+
+<h3>۶. سازوکارهای حقوقی و نظامی</h3>
+<ul>
+  <li><strong>طرح دالت (مارس ۱۹۴۸):</strong> طرح نظامی برای تصرف روستاها و تخلیه ساکنان.</li>
+  <li><strong>قانون اموال غایبان (۱۹۵۰):</strong> مصادره اموال آوارگان به نفع دولت اسرائیل.</li>
+  <li><strong>قانون بازگشت (۱۹۵۰):</strong> حق بازگشت برای یهودیان، ممنوعیت برای فلسطینیان.</li>
+  <li><strong>تخریب سیستماتیک روستاها</strong> برای جلوگیری از بازگشت و ایجاد فضای شهرک‌سازی.</li>
+  <li><strong>عملیات‌های نظامی:</strong> ناحشون، داني، براق و یوآو.</li>
+</ul>
+
+<h3>۷. پیامدهای انسانی</h3>
+<ul>
+  <li>آوارگی بیش از ۷۵۰ هزار نفر در اردوگاه‌های لبنان، سوریه، اردن، غزه و کرانه باختری.</li>
+  <li>فقر و بی‌خانمانی و از دست رفتن دارایی‌ها.</li>
+  <li>تغییر ترکیب جمعیتی یافا، حیفا و قدس غربی.</li>
+  <li>محرومیت از حق بازگشت با وجود قطعنامه ۱۹۴ سازمان ملل (دسامبر ۱۹۴۸).</li>
+  <li>تداوم آوارگی نسل‌های بعدی.</li>
+</ul>
+
+<h3>۸. موضع سازمان ملل</h3>
+<ul>
+  <li><strong>قطعنامه ۱۹۴ (۱۹۴۸):</strong> حق بازگشت آوارگان و جبران خسارت.</li>
+  <li><strong>تأسیس آنروا (۱۹۴۹):</strong> آژانس امداد و کار برای پناهندگان فلسطینی.</li>
+  <li><strong>قطعنامه ۳۲۳۶ (۱۹۷۴):</strong> حق تعیین سرنوشت فلسطینیان.</li>
+  <li>گزارش مورخان اسرائیلی مانند بنی موریس و ایلان پاپه درباره آوارگی اجباری.</li>
+</ul>
+
+<h3>۹. نکبت در حافظه فلسطینی</h3>
+<p>نکبت هسته اصلی هویت و حافظه جمعی فلسطینیان است. هر ساله در ۱۵ مه (روز نکبت) گرامی داشته می‌شود. نام روستاهای ویران‌شده در فرهنگ شفاهی، ادبیات و هنر زنده مانده و «کلید خانه‌های قدیمی» نماد حق بازگشت است.</p>
+
+<h3>۱۰. جمع‌بندی</h3>
+<div class="highlight">نکبت ۱۹۴۸ با تخریب بیش از ۵۳۰ روستا، آوارگی بیش از ۷۵۰ هزار نفر و کشته شدن حدود ۱۳٬۰۰۰ تا ۱۵٬۰۰۰ فلسطینی (برآورد رایج) همراه بود. حق بازگشت آوارگان، که در قطعنامه ۱۹۴ تصریح شده، همچنان از مطالبات اصلی فلسطینیان است.</div>
+
+<div class="source"><strong>منابع:</strong> بنی موریس (۱۹۸۷)، ایلان پاپه (۲۰۰۶)، والید خالدی (۱۹۹۲)، قطعنامه‌های سازمان ملل، گزارش‌های آنروا و سازمان‌های حقوق بشری، آرشیوهای تاریخ شفاهی فلسطین.</div>
+</div>
+
+<!-- ==================== العربية ==================== -->
+<div class="lang-section" id="ar" dir="rtl" lang="ar">
+<h2 class="lang-heading">النكبة ١٩٤٨ والقرى الفلسطينية المدمّرة</h2>
+<p>مراجعة موثّقة للتهجير والمجازر وأعداد الشهداء وخريطة القرى الفلسطينية الممحوّة</p>
+
+<h3>١. ما هي النكبة؟</h3>
+<p>«النكبة» هي الأحداث التي جرت عام ١٩٤٨، حيث هُجّر أكثر من ٧٥٠ ألف فلسطيني من بيوتهم وأرضهم، ودُمّرت مئات القرى والمدن الفلسطينية أو أُخليت من سكانها. تزامنت هذه الكارثة مع إعلان قيام الكيان الإسرائيلي في ١٤ مايو ١٩٤٨.</p>
+<div class="highlight"><strong>ملاحظة أساسية:</strong> لم تكن النكبة حدثاً لحظياً، بل عملية مخطّطة شملت تدمير القرى، ومجازر بحق المدنيين، ومصادرة الأراضي، ووضع أطر قانونية لمنع عودة اللاجئين.</div>
+
+<h3>٢. إحصاءات عامة</h3>
+<table>
+  <tr><th>المؤشر</th><th>الرقم</th></tr>
+  <tr><td>اللاجئون الفلسطينيون</td><td>أكثر من ٧٥٠ ألفاً (وتقدّر بعض المصادر حتى ٩٠٠ ألف)</td></tr>
+  <tr><td>الشهداء الفلسطينيون (التقدير الشائع)</td><td>نحو ١٣٬٠٠٠ إلى ١٥٬٠٠٠ (منهم ٥٬٠٠٠–٦٬٠٠٠ مدني)</td></tr>
+  <tr><td>القرى المدمّرة</td><td>أكثر من ٥٣٠ قرية</td></tr>
+  <tr><td>المدن التي أُخليت</td><td>يافا، حيفا، صفد، بئر السبع، طبرية</td></tr>
+  <tr><td>مساحة الأراضي المصادرة</td><td>نحو ٨٠٪ من أرض فلسطين</td></tr>
+  <tr><td>المجازر الموثّقة</td><td>أكثر من ٣٠ مجزرة كبرى وعشرات أصغر</td></tr>
+</table>
+
+<h3>٣. أعداد الشهداء في النكبة</h3>
+<div class="warning"><strong>تنبيه:</strong> لا يوجد إحصاء دقيق ومُجمع عليه لإجمالي شهداء النكبة؛ فكثير من المجازر لم تُوثّق، والتقديرات متباينة.</div>
+<table>
+  <tr><th>المصدر / التقدير</th><th>عدد الشهداء الفلسطينيين</th></tr>
+  <tr><td>التقديرات التاريخية الشائعة (١٩٤٨)</td><td>نحو ١٣٬٠٠٠ إلى ١٥٬٠٠٠ (منهم ٥٬٠٠٠–٦٬٠٠٠ مدني)</td></tr>
+  <tr><td>بعض المصادر الفلسطينية</td><td>حتى نحو ٢٠٬٠٠٠</td></tr>
+  <tr><td>مجزرة دير ياسين (٩ أبريل ١٩٤٨)</td><td>أكثر من ١٠٠ (وحتى ١١٠–١٢٠)</td></tr>
+  <tr><td>مجزرة اللد والرملة (يوليو ١٩٤٨)</td><td>مئات (نحو ٢٥٠–٤٠٠)</td></tr>
+  <tr><td>مجزرة صفصاف (٢٩ أكتوبر ١٩٤٨)</td><td>نحو ٥٠–٧٠</td></tr>
+  <tr><td>مجزرة الطنطورة (مايو ١٩٤٨)</td><td>نحو ٤٠–٧٠</td></tr>
+  <tr><td>مجزرة عين الزيتون (مايو ١٩٤٨)</td><td>عشرات</td></tr>
+  <tr><td>مجازر أخرى</td><td>مجموعها مئات أخرى</td></tr>
+</table>
+<p>يُعدّ رقم «١٣٬٠٠٠ إلى ١٥٬٠٠٠» الأكثر شيوعاً في المصادر التاريخية، لكنه يُعتبر حدّاً أدنى لعدم وجود إحصاء رسمي دقيق.</p>
+
+<h3>٤. المجازر الكبرى</h3>
+<p><strong>دير ياسين (٩ أبريل ١٩٤٨):</strong> هاجمت قوات الإرغون وليحي القرية، فقتلت أكثر من ١٠٠ فلسطيني بينهم نساء وأطفال.</p>
+<p><strong>اللد والرملة (يوليو ١٩٤٨):</strong> خلال عملية «داني» قُتل مئات المدنيين وهُجّر عشرات الآلاف.</p>
+<p><strong>صفصاف (٢٩ أكتوبر ١٩٤٨):</strong> قُتل عشرات من سكان القرية في الجليل الأعلى.</p>
+<p><strong>الطنطورة (٢٢–٢٣ مايو ١٩٤٨):</strong> قُتل عشرات وهُجّر الباقون، ودُمّرت القرية بالكامل.</p>
+<p><strong>عين الزيتون (مايو ١٩٤٨):</strong> قُتل عشرات من سكان القرية قرب صفد.</p>
+
+<h3>٥. قرى ممحّاة: نماذج</h3>
+<table>
+  <tr><th>القرية</th><th>المنطقة</th><th>المصير</th></tr>
+  <tr><td>دير ياسين</td><td>القدس</td><td>دُمّرت؛ مستوطنة يهودية اليوم</td></tr>
+  <tr><td>الطنطورة</td><td>حيفا</td><td>دُمّرت؛ السكنة مهجّرة</td></tr>
+  <tr><td>صفصاف</td><td>الجليل الأعلى</td><td>دُمّرت؛ بعض السكان قُتلوا</td></tr>
+  <tr><td>عين كارم</td><td>القدس</td><td>أُخليت؛ حيّ يهودي اليوم</td></tr>
+  <tr><td>المجدل</td><td>عسقلان</td><td>دُمّرت؛ أشكلون اليوم</td></tr>
+  <tr><td>بئر السبع</td><td>النقب</td><td>مدينة فلسطينية أُخليت</td></tr>
+  <tr><td>يافا</td><td>الساحل</td><td>تهجّر معظم السكان</td></tr>
+  <tr><td>حيفا</td><td>الساحل</td><td>تهجّر أكثر من ٦٠ ألفاً</td></tr>
+</table>
+
+<h3>٦. الآليات القانونية والعسكرية</h3>
+<ul>
+  <li><strong>خطة دالت (مارس ١٩٤٨):</strong> خطة عسكرية لاحتلال القرى وإخلاء سكانها.</li>
+  <li><strong>قانون أموال الغائبين (١٩٥٠):</strong> مصادرة أموال اللاجئين لصالح دولة إسرائيل.</li>
+  <li><strong>قانون العودة (١٩٥٠):</strong> حق العودة لليهود ومنعه على الفلسطينيين.</li>
+  <li><strong>تدمير القرى بشكل منهجي</strong> لمنع العودة وإفساح المجال للاستيطان.</li>
+  <li><strong>العمليات العسكرية:</strong> نحشون، داني، براق، يوآف.</li>
+</ul>
+
+<h3>٧. الآثار الإنسانية</h3>
+<ul>
+  <li>تهجير أكثر من ٧٥٠ ألفاً إلى مخيمات لبنان وسوريا والأردن وغزة والضفة.</li>
+  <li>الفقر والتشرّد وفقدان الممتلكات.</li>
+  <li>تغيّر التركيبة السكانية ليافا وحيفا والقدس الغربية.</li>
+  <li>الحرمان من حق العودة رغم القرار ١٩٤ (ديسمبر ١٩٤٨).</li>
+  <li>استمرار التهجير لأجيال لاحقة.</li>
+</ul>
+
+<h3>٨. موقف الأمم المتحدة</h3>
+<ul>
+  <li><strong>القرار ١٩٤ (١٩٤٨):</strong> حق العودة والتعويض للاجئين.</li>
+  <li><strong>تأسيس الأونروا (١٩٤٩):</strong> وكالة الإغاثة والتشغيل للاجئين الفلسطينيين.</li>
+  <li><strong>القرار ٣٢٣٦ (١٩٧٤):</strong> حق الفلسطينيين في تقرير المصير.</li>
+  <li>اعتراف مؤرخين إسرائيليين كبني موريس وإيلان بابيه بالتهجير القسري.</li>
+</ul>
+
+<h3>٩. النكبة في الذاكرة الفلسطينية</h3>
+<p>النكبة جوهر الهوية والذاكرة الجماعية الفلسطينية، وتُحيى في ١٥ مايو من كل عام (يوم النكبة). أسماء القرى المدمّرة باقية في الثقافة الشفوية والأدب والفن، و«مفتاح البيت القديم» رمز حق العودة.</p>
+
+<h3>١٠. الخلاصة</h3>
+<div class="highlight">شهدت النكبة تدمير أكثر من ٥٣٠ قرية، وتهجير أكثر من ٧٥٠ ألفاً، واستشهاد نحو ١٣٬٠٠٠ إلى ١٥٬٠٠٠ فلسطيني (التقدير الشائع). ويبقى حق العودة، المنصوص عليه في القرار ١٩٤، من المطالب الأساسية للفلسطينيين.</div>
+
+<div class="source"><strong>المصادر:</strong> بني موريس (١٩٨٧)، إيلان بابيه (٢٠٠٦)، وليد الخالدي (١٩٩٢)، قرارات الأمم المتحدة، تقارير الأونروا ومنظمات حقوق الإنسان، أرشيف التاريخ الشفوي الفلسطيني.</div>
+</div>
+
+<!-- ==================== English ==================== -->
+<div class="lang-section" id="en" dir="ltr" lang="en">
+<h2 class="lang-heading">The 1948 Nakba and the Destroyed Palestinian Villages</h2>
+<p>A documented overview of displacement, massacres, casualty figures, and the map of erased Palestinian villages</p>
+
+<h3>1. What is the Nakba?</h3>
+<p>“Nakba” (catastrophe) refers to the events of 1948, during which more than 750,000 Palestinians were displaced from their homes and land, and hundreds of Palestinian villages and towns were destroyed or emptied. The catastrophe coincided with the establishment of the Israeli regime on 14 May 1948.</p>
+<div class="highlight"><strong>Key point:</strong> The Nakba was not a single moment but a planned process that included village destruction, massacres of civilians, land confiscation, and legal structures designed to prevent the return of refugees.</div>
+
+<h3>2. Overall Statistics</h3>
+<table>
+  <tr><th>Indicator</th><th>Figure</th></tr>
+  <tr><td>Palestinian refugees</td><td>More than 750,000 (some sources estimate up to 900,000)</td></tr>
+  <tr><td>Palestinian dead (common estimate)</td><td>About 13,000–15,000 (including 5,000–6,000 civilians)</td></tr>
+  <tr><td>Villages destroyed</td><td>More than 530 villages</td></tr>
+  <tr><td>Towns emptied</td><td>Jaffa, Haifa, Safed, Beersheba, Tiberias</td></tr>
+  <tr><td>Land confiscated</td><td>About 80% of Palestine</td></tr>
+  <tr><td>Documented massacres</td><td>More than 30 major and dozens of smaller ones</td></tr>
+</table>
+
+<h3>3. Casualty Figures of the Nakba</h3>
+<div class="warning"><strong>Note:</strong> There is no precise, consensus figure for total Nakba deaths. Many massacres were undocumented and estimates vary widely.</div>
+<table>
+  <tr><th>Source / Estimate</th><th>Palestinian Deaths</th></tr>
+  <tr><td>Common historical estimates (1948)</td><td>About 13,000–15,000 (including 5,000–6,000 civilians)</td></tr>
+  <tr><td>Some Palestinian sources</td><td>Up to about 20,000</td></tr>
+  <tr><td>Deir Yassin massacre (9 April 1948)</td><td>More than 100 (up to 110–120)</td></tr>
+  <tr><td>Lydda and Ramle massacre (July 1948)</td><td>Hundreds (about 250–400)</td></tr>
+  <tr><td>Safsaf massacre (29 October 1948)</td><td>About 50–70</td></tr>
+  <tr><td>Al-Tantura massacre (May 1948)</td><td>About 40–70</td></tr>
+  <tr><td>Ain al-Zaytun massacre (May 1948)</td><td>Dozens</td></tr>
+  <tr><td>Other massacres</td><td>Hundreds more in total</td></tr>
+</table>
+<p>The “13,000–15,000” figure is the most common historical estimate, but because no precise official record exists, it is considered a minimum.</p>
+
+<h3>4. Major Massacres</h3>
+<p><strong>Deir Yassin (9 April 1948):</strong> Irgun and Lehi forces attacked the village, killing more than 100 Palestinians, including women and children.</p>
+<p><strong>Lydda and Ramle (July 1948):</strong> During Operation Dani, hundreds of civilians were killed and tens of thousands displaced.</p>
+<p><strong>Safsaf (29 October 1948):</strong> Dozens of villagers were killed in Upper Galilee.</p>
+<p><strong>Al-Tantura (22–23 May 1948):</strong> Dozens were killed and the rest displaced; the village was completely destroyed.</p>
+<p><strong>Ain al-Zaytun (May 1948):</strong> Dozens of villagers were killed near Safed.</p>
+
+<h3>5. Erased Villages: Examples</h3>
+<table>
+  <tr><th>Village</th><th>Region</th><th>Fate</th></tr>
+  <tr><td>Deir Yassin</td><td>Jerusalem</td><td>Destroyed; now a Jewish settlement</td></tr>
+  <tr><td>Al-Tantura</td><td>Haifa</td><td>Destroyed; residents displaced</td></tr>
+  <tr><td>Safsaf</td><td>Upper Galilee</td><td>Destroyed; some residents killed</td></tr>
+  <tr><td>Ain Karem</td><td>Jerusalem</td><td>Emptied; now a Jewish neighborhood</td></tr>
+  <tr><td>Al-Majdal</td><td>Ashkelon</td><td>Destroyed; now Ashkelon</td></tr>
+  <tr><td>Beersheba</td><td>Naqab</td><td>Palestinian town emptied</td></tr>
+  <tr><td>Jaffa</td><td>Coast</td><td>Most residents displaced</td></tr>
+  <tr><td>Haifa</td><td>Coast</td><td>More than 60,000 displaced</td></tr>
+</table>
+
+<h3>6. Legal and Military Mechanisms</h3>
+<ul>
+  <li><strong>Plan Dalet (March 1948):</strong> A military plan to capture villages and evacuate their residents.</li>
+  <li><strong>Absentees’ Property Law (1950):</strong> Confiscation of refugee property for the Israeli state.</li>
+  <li><strong>Law of Return (1950):</strong> Right of return for Jews, denied to Palestinians.</li>
+  <li><strong>Systematic village destruction</strong> to prevent return and open land for settlement.</li>
+  <li><strong>Military operations:</strong> Nahshon, Dani, Barak, and Yoav.</li>
+</ul>
+
+<h3>7. Humanitarian Consequences</h3>
+<ul>
+  <li>Displacement of more than 750,000 into camps in Lebanon, Syria, Jordan, Gaza, and the West Bank.</li>
+  <li>Poverty, homelessness, and loss of property.</li>
+  <li>Demographic change in Jaffa, Haifa, and West Jerusalem.</li>
+  <li>Denial of the right of return despite UN Resolution 194 (December 1948).</li>
+  <li>Continued displacement across generations.</li>
+</ul>
+
+<h3>8. UN Position</h3>
+<ul>
+  <li><strong>Resolution 194 (1948):</strong> Right of return and compensation for refugees.</li>
+  <li><strong>Establishment of UNRWA (1949):</strong> Relief and Works Agency for Palestine Refugees.</li>
+  <li><strong>Resolution 3236 (1974):</strong> Palestinian right to self-determination.</li>
+  <li>Israeli historians such as Benny Morris and Ilan Pappé acknowledge forced displacement.</li>
+</ul>
+
+<h3>9. The Nakba in Palestinian Memory</h3>
+<p>The Nakba is the core of Palestinian identity and collective memory, commemorated every 15 May (Nakba Day). The names of destroyed villages survive in oral culture, literature, and art, and the “key of the old house” symbolizes the right of return.</p>
+
+<h3>10. Conclusion</h3>
+<div class="highlight">The 1948 Nakba involved the destruction of more than 530 villages, the displacement of more than 750,000 people, and the killing of about 13,000–15,000 Palestinians (common estimate). The right of return, enshrined in Resolution 194, remains a central Palestinian demand.</div>
+
+<div class="source"><strong>Sources:</strong> Benny Morris (1987), Ilan Pappé (2006), Walid Khalidi (1992), UN resolutions, UNRWA and human rights reports, Palestinian oral history archives.</div>
+</div>
+
+<!-- ==================== עברית ==================== -->
+<div class="lang-section" id="he" dir="rtl" lang="he">
+<h2 class="lang-heading">הנכבה של 1948 והכפרים הפלסטיניים שנהרסו</h2>
+<p>סקירה מתועדת של העקירה, הטבחים, מספר ההרוגים ומפת הכפרים הפלסטיניים שנמחקו</p>
+
+<h3>1. מהי הנכבה?</h3>
+<p>«הנכבה» (האסון) מתייחסת לאירועי 1948, שבמהלכם גורשו יותר מ-750 אלף פלסטינים מבתיהם ומאדמתם, ומאות כפרים וערים פלסטיניים נהרסו או התרוקנו מתושביהם. האסון התרחש במקביל להקמת המשטר הישראלי ב-14 במאי 1948.</p>
+<div class="highlight"><strong>נקודה מרכזית:</strong> הנכבה לא הייתה אירוע רגעי אלא תהליך מתוכנן שכלל הרס כפרים, טבחים באזרחים, הפקעת אדמות ומבנים משפטיים שמנעו את שיבת הפליטים.</div>
+
+<h3>2. נתונים כלליים</h3>
+<table>
+  <tr><th>מדד</th><th>נתון</th></tr>
+  <tr><td>פליטים פלסטינים</td><td>יותר מ-750 אלף (יש המעריכים עד 900 אלף)</td></tr>
+  <tr><td>הרוגים פלסטינים (הערכה נפוצה)</td><td>כ-13,000 עד 15,000 (מתוכם 5,000–6,000 אזרחים)</td></tr>
+  <tr><td>כפרים שנהרסו</td><td>יותר מ-530 כפרים</td></tr>
+  <tr><td>ערים שהתרוקנו</td><td>יפו, חיפה, צפת, באר שבע, טבריה</td></tr>
+  <tr><td>אדמות שהופקעו</td><td>כ-80% משטח פלסטין</td></tr>
+  <tr><td>טבחים מתועדים</td><td>יותר מ-30 טבחים גדולים ועשרות קטנים</td></tr>
+</table>
+
+<h3>3. מספר ההרוגים בנכבה</h3>
+<div class="warning"><strong>הערה:</strong> אין נתון מדויק ומוסכם למספר ההרוגים הכולל בנכבה; טבחים רבים לא תועדו וההערכות שונות.</div>
+<table>
+  <tr><th>מקור / הערכה</th><th>מספר ההרוגים הפלסטינים</th></tr>
+  <tr><td>הערכות היסטוריות נפוצות (1948)</td><td>כ-13,000 עד 15,000 (מתוכם 5,000–6,000 אזרחים)</td></tr>
+  <tr><td>חלק מהמקורות הפלסטיניים</td><td>עד כ-20,000</td></tr>
+  <tr><td>טבח דיר יאסין (9 באפריל 1948)</td><td>יותר מ-100 (עד 110–120)</td></tr>
+  <tr><td>טבח לוד ורמלה (יולי 1948)</td><td>מאות (כ-250–400)</td></tr>
+  <tr><td>טבח צפצאף (29 באוקטובר 1948)</td><td>כ-50–70</td></tr>
+  <tr><td>טבח אל-טנטורה (מאי 1948)</td><td>כ-40–70</td></tr>
+  <tr><td>טבח עין א-זיתון (מאי 1948)</td><td>עשרות</td></tr>
+  <tr><td>טבחים אחרים</td><td>מאות נוספים בסך הכל</td></tr>
+</table>
+<p>המספר «13,000 עד 15,000» הוא ההערכה הנפוצה ביותר במקורות ההיסטוריים, אך מכיוון שלא קיים תיעוד רשמי מדויק, הוא נחשב למינימום.</p>
+
+<h3>4. הטבחים המרכזיים</h3>
+<p><strong>דיר יאסין (9 באפריל 1948):</strong> כוחות האצ"ל והלח"י תקפו את הכפר והרגו יותר מ-100 פלסטינים, בהם נשים וילדים.</p>
+<p><strong>לוד ורמלה (יולי 1948):</strong> במהלך מבצע דני נהרגו מאות אזרחים ועשרות אלפים גורשו.</p>
+<p><strong>צפצאף (29 באוקטובר 1948):</strong> עשרות מתושבי הכפר נהרגו בגליל העליון.</p>
+<p><strong>אל-טנטורה (22–23 במאי 1948):</strong> עשרות נהרגו והשאר גורשו; הכפר נהרס כליל.</p>
+<p><strong>עין א-זיתון (מאי 1948):</strong> עשרות מתושבי הכפר נהרגו ליד צפת.</p>
+
+<h3>5. כפרים שנמחקו: דוגמאות</h3>
+<table>
+  <tr><th>כפר</th><th>אזור</th><th>גורל</th></tr>
+  <tr><td>דיר יאסין</td><td>ירושלים</td><td>נהרס; כיום התנחלות יהודית</td></tr>
+  <tr><td>אל-טנטורה</td><td>חיפה</td><td>נהרס; התושבים גורשו</td></tr>
+  <tr><td>צפצאף</td><td>גליל עליון</td><td>נהרס; חלק מהתושבים נהרגו</td></tr>
+  <tr><td>עין כרם</td><td>ירושלים</td><td>התרוקן; שכונה יהודית כיום</td></tr>
+  <tr><td>אל-מג'דל</td><td>עסקלון</td><td>נהרס; כיום אשקלון</td></tr>
+  <tr><td>באר שבע</td><td>נגב</td><td>עיר פלסטינית שהתרוקנה</td></tr>
+  <tr><td>יפו</td><td>חוף</td><td>רוב התושבים גורשו</td></tr>
+  <tr><td>חיפה</td><td>חוף</td><td>יותר מ-60 אלף גורשו</td></tr>
+</table>
+
+<h3>6. מנגנונים משפטיים וצבאיים</h3>
+<ul>
+  <li><strong>תוכנית ד' (מרץ 1948):</strong> תוכנית צבאית לכיבוש כפרים ופינוי תושביהם.</li>
+  <li><strong>חוק נכסי נפקדים (1950):</strong> הפקעת רכוש הפליטים לטובת מדינת ישראל.</li>
+  <li><strong>חוק השבות (1950):</strong> זכות שיבה ליהודים ומניעתה מפלסטינים.</li>
+  <li><strong>הרס שיטתי של כפרים</strong> כדי למנוע שיבה ולפנות קרקע להתנחלות.</li>
+  <li><strong>מבצעים צבאיים:</strong> נחשון, דני, ברק ויואב.</li>
+</ul>
+
+<h3>7. השלכות הומניטריות</h3>
+<ul>
+  <li>גירוש יותר מ-750 אלף למחנות בלבנון, סוריה, ירדן, עזה והגדה.</li>
+  <li>עוני, חסרות בית ואובדן רכוש.</li>
+  <li>שינוי הרכב האוכלוסייה ביפו, חיפה וירושלים המערבית.</li>
+  <li>שלילת זכות השיבה חרף החלטה 194 של האו"ם (דצמבר 1948).</li>
+  <li>המשך העקירה לדורות הבאים.</li>
+</ul>
+
+<h3>8. עמדת האו"ם</h3>
+<ul>
+  <li><strong>החלטה 194 (1948):</strong> זכות שיבה ופיצוי לפליטים.</li>
+  <li><strong>הקמת אונר"א (1949):</strong> סוכנות הסעד והתעסוקה לפליטי פלסטין.</li>
+  <li><strong>החלטה 3236 (1974):</strong> זכות הפלסטינים להגדרה עצמית.</li>
+  <li>היסטוריונים ישראלים כבני מוריס ואילן פפה מודים בעקירה בכפייה.</li>
+</ul>
+
+<h3>9. הנכבה בזיכרון הפלסטיני</h3>
+<p>הנכבה היא לב הזהות והזיכרון הקולקטיבי הפלסטיני, ומצוינת מדי 15 במאי (יום הנכבה). שמות הכפרים שנהרסו נשמרים בתרבות שבעל-פה, בספרות ובאמנות, ו«מפתח הבית הישן» מסמל את זכות השיבה.</p>
+
+<h3>10. סיכום</h3>
+<div class="highlight">הנכבה של 1948 כללה הרס יותר מ-530 כפרים, גירוש יותר מ-750 אלף איש והריגת כ-13,000 עד 15,000 פלסטינים (הערכה נפוצה). זכות השיבה, המעוגנת בהחלטה 194, נותרת דרישה פלסטינית מרכזית.</div>
+
+<div class="source"><strong>מקורות:</strong> בני מוריס (1987), אילן פפה (2006), וליד אל-ח'אלדי (1992), החלטות האו"ם, דוחות אונר"א וארגוני זכויות אדם, ארכיוני היסטוריה שבעל-פה פלסטיניים.</div>
+</div>
+
+<div class="footer">
+چهارزبانه: فارسی / العربية / English / עברית — بر اساس منابع تاریخی مستند
+</div>
+
+</div>
+
+<script>
+function showLang(lang, btn) {
+  // پنهان کردن همه بخش‌ها
+  var sections = document.querySelectorAll('.lang-section');
+  sections.forEach(function(s) { s.classList.remove('active'); });
+
+  // نمایش بخش انتخاب‌شده
+  var target = document.getElementById(lang);
+  if (target) target.classList.add('active');
+
+  // به‌روزرسانی دکمه فعال
+  var buttons = document.querySelectorAll('.lang-nav button');
+  buttons.forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+
+  // تغییر جهت و زبان صفحه
+  if (lang === 'en') {
+    document.documentElement.setAttribute('dir', 'ltr');
+  } else {
+    document.documentElement.setAttribute('dir', 'rtl');
+  }
+  document.documentElement.setAttribute('lang', lang);
+}
+  // ===== راه‌اندازی اولیه: خواندن زبان از URL =====
+(function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get('lang');
+  const validLangs = ['fa', 'ar', 'en', 'he'];
+  const initialLang = (urlLang && validLangs.includes(urlLang)) ? urlLang : 'fa';
+  const btn = document.querySelector('.lang-nav button[onclick*="' + initialLang + '"]');
+  showLang(initialLang, btn);
+})();
+</script>
+
+</body>
+</html>
