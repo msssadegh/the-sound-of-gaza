@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>انتفاضه اول ۱۹۸۷–۱۹۹۳ — چهارزبانه</title>
+<title>First Intifada 1987–1993</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -141,7 +141,7 @@
 <body>
 <div class="container">
 
-<h1 class="main-title" id="mainTitle">انتفاضه اول ۱۹۸۷–۱۹۹۳ — چهارزبانه</h1>
+<h1 class="main-title" id="mainTitle">انتفاضه اول ۱۹۸۷–۱۹۹۳</h1>
 
 <div class="lang-nav">
   <button onclick="showLang('fa', this)" class="active">فارسی</button>
@@ -519,34 +519,30 @@
 </div>
 
 <div class="footer">
-چهارزبانه: فارسی / العربية / English / עברית — بر اساس منابع تاریخی مستند
+The First Intifada 1987–1993 — فارسی / العربية / English / עברית
 </div>
 
 </div>
 
 <script>
 var TITLES = {
-  fa: 'انتفاضه اول ۱۹۸۷–۱۹۹۳ — چهارزبانه',
-  ar: 'الانتفاضة الأولى ١٩٨٧–١٩٩٣ — رباعية اللغات',
-  en: 'The First Intifada 1987–1993 — Quadrilingual',
-  he: 'האינתיפאדה הראשונה 1987–1993 — ארבע־לשונית'
+  fa: { doc: 'انتفاضه اول ۱۹۸۷–۱۹۹۳', h1: 'انتفاضه اول ۱۹۸۷–۱۹۹۳' },
+  ar: { doc: 'الانتفاضة الأولى ١٩٨٧–١٩٩٣', h1: 'الانتفاضة الأولى ١٩٨٧–١٩٩٣' },
+  en: { doc: 'The First Intifada 1987–1993', h1: 'The First Intifada 1987–1993' },
+  he: { doc: 'האינתיפאדה הראשונה 1987–1993', h1: 'האינתיפאדה הראשונה 1987–1993' }
 };
 
 function showLang(lang, btn) {
-  // پنهان کردن همه بخش‌ها
   var sections = document.querySelectorAll('.lang-section');
   sections.forEach(function(s) { s.classList.remove('active'); });
 
-  // نمایش بخش انتخاب‌شده
   var target = document.getElementById(lang);
   if (target) target.classList.add('active');
 
-  // به‌روزرسانی دکمه فعال
   var buttons = document.querySelectorAll('.lang-nav button');
   buttons.forEach(function(b) { b.classList.remove('active'); });
   if (btn) btn.classList.add('active');
 
-  // تغییر جهت و زبان صفحه
   if (lang === 'en') {
     document.documentElement.setAttribute('dir', 'ltr');
   } else {
@@ -554,15 +550,13 @@ function showLang(lang, btn) {
   }
   document.documentElement.setAttribute('lang', lang);
 
-  // به‌روزرسانی عنوان تب مرورگر و عنوان اصلی صفحه بر اساس زبان
   if (TITLES[lang]) {
-    document.title = TITLES[lang];
+    document.title = TITLES[lang].doc;
     var mainTitle = document.getElementById('mainTitle');
-    if (mainTitle) mainTitle.textContent = TITLES[lang];
+    if (mainTitle) mainTitle.textContent = TITLES[lang].h1;
   }
 }
 
-// ===== راه‌اندازی اولیه: خواندن زبان از URL =====
 (function() {
   const urlParams = new URLSearchParams(window.location.search);
   const urlLang = urlParams.get('lang');
