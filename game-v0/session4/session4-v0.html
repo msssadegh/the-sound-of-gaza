@@ -307,7 +307,12 @@ for (let i = 0; i < 60; i++) {
 
 // ===== حالت فعلی زبان (پیش‌فرض انگلیسی) =====
 let currentLang = 'en';
-
+// خواندن زبان از URL
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+if (urlLang && ['fa', 'en', 'ar', 'he'].includes(urlLang)) {
+  currentLang = urlLang;
+}
 // ===== وضعیت بازی =====
 const state = {
   energy: 100,
@@ -896,8 +901,7 @@ function restartGame() {
   document.getElementById('scenario').classList.remove('hidden');
   document.getElementById('choices').classList.remove('hidden');
 
-  updateStats();
-  renderScenario();
+  setLang(currentLang);
 }
 
 // ===== تغییر زبان =====
