@@ -6,6 +6,12 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
+  sourcesTitles: {
+    fa: "منابع خبری",
+    en: "News Sources",
+    ar: "مصادر إخبارية",
+    he: "מקורות חדשותיים"
+  },
   newsTitles: {
     fa: "آخرین اخبار غزه",
     en: "Latest News from Gaza",
@@ -144,6 +150,7 @@ function updateGameLinks() {
 
 function render(lang) {
   const t = data.i18n[lang];
+  document.getElementById('sources-title').textContent = translations.sourcesTitles[lang] || translations.sourcesTitles.en;
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'fa' || lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
   document.title = t.title + ' | Gaza Monitor';
