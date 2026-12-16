@@ -451,10 +451,18 @@ const t = (key, vars) => {
 };
 
 function detectLanguage() {
+  // ۱. اولویت اول: URL (از داشبورد)
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get('lang');
+  if (urlLang && I18N[urlLang]) return urlLang;
+
+  // ۲. اولویت دوم: localStorage
   try {
     const saved = localStorage.getItem('rubble_lang');
     if (saved && I18N[saved]) return saved;
   } catch (e) {}
+
+  // ۳. اولویت سوم: زبان مرورگر
   const nav = (navigator.language || navigator.userLanguage || 'fa').toLowerCase();
   if (nav.startsWith('en')) return 'en';
   if (nav.startsWith('ar')) return 'ar';
