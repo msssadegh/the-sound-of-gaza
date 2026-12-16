@@ -177,6 +177,12 @@ function updateGameLinks() {
 function render(lang) {
   const t = data.i18n[lang];
   document.getElementById('sources-title').textContent = translations.sourcesTitles[lang] || translations.sourcesTitles.en;
+  document.querySelectorAll('[data-source-name]').forEach(el => {
+    const key = el.dataset.sourceName;
+    if (translations.sourceNames && translations.sourceNames[key]) {
+      el.textContent = translations.sourceNames[key][lang] || translations.sourceNames[key].en;
+    }
+  });
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'fa' || lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
   document.title = t.title + ' | Gaza Monitor';
