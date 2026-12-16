@@ -6,6 +6,32 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
+    sourceNames: {
+    mehr: {
+      fa: "مهر",
+      en: "Mehr",
+      ar: "مهر",
+      he: "מהר"
+    },
+    defapress: {
+      fa: "دفاع مقدس",
+      en: "Defa Press",
+      ar: "دفاع مقدس",
+      he: "דפא פרס"
+    },
+    fars: {
+      fa: "فارس",
+      en: "Fars",
+      ar: "فارس",
+      he: "פארס"
+    },
+    javan: {
+      fa: "جوان",
+      en: "Javan",
+      ar: "جوان",
+      he: "ג'וואן"
+    }
+  },
   sourcesTitles: {
     fa: "منابع خبری",
     en: "News Sources",
