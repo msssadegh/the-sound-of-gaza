@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Winter of Gaza</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Inter:wght@400;600;800&display=swap');
 
@@ -298,7 +299,6 @@ async function submitScoreToSupabase(score) {
   const SUPABASE_URL = 'https://bdbuabytpeitkuxxnrvd.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_VzfdhGSblIzsHANlRKFvFQ_1qXnUeNo';
 
-  // چک Rate Limit
   const LB_RATE_KEY = 'lb_last_submit';
   const LB_RATE_MS = 15000;
   try {
@@ -313,31 +313,24 @@ async function submitScoreToSupabase(score) {
   const cleanName = playerName.replace(/[<>]/g, '').trim().slice(0, 30) || 'Anonymous';
 
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/game_scores`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-      },
-      body: JSON.stringify({
-        player_name: cleanName,
-        game_name: 'game4',
-        score: score,
-        lang: 'fa'
-      })
-    });
+    // استفاده از Supabase JS Client
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { error } = await client.from('game_scores').insert([{
+      player_name: cleanName,
+      game_name: 'game4',
+      score: score,
+      lang: 'fa'
+    }]);
 
-    if (res.ok) {
-      try { localStorage.setItem(LB_RATE_KEY, String(Date.now())); } catch (e) {}
-      alert('امتیاز شما ثبت شد!');
-    } else {
-      const err = await res.json();
-      if (err.message && err.message.includes('Spam')) {
+    if (error) {
+      if (error.message && error.message.includes('Spam')) {
         alert('اسپم تشخیص داده شد. لطفاً صبر کنید.');
       } else {
-        alert('خطا در ثبت امتیاز');
+        alert('خطا در ثبت امتیاز: ' + error.message);
       }
+    } else {
+      try { localStorage.setItem(LB_RATE_KEY, String(Date.now())); } catch (e) {}
+      alert('امتیاز شما ثبت شد!');
     }
   } catch (e) {
     console.error(e);
