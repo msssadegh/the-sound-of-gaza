@@ -11,6 +11,36 @@ const WAR_START = new Date('2023-10-07T00:00:00Z');
 
 // دیکشنری ترجمه‌ها
 const translations = {
+   leaderboardTitles: {
+    fa: "جدول امتیازات",
+    en: "Leaderboard",
+    ar: "لوحة المتصدرين",
+    he: "טבלת המובילים"
+  },
+  leaderboardHeaders: {
+    fa: { rank: "رتبه", player: "بازیکن", game: "بازی", score: "امتیاز", date: "تاریخ" },
+    en: { rank: "Rank", player: "Player", game: "Game", score: "Score", date: "Date" },
+    ar: { rank: "الرتبة", player: "اللاعب", game: "اللعبة", score: "النقاط", date: "التاريخ" },
+    he: { rank: "דירוג", player: "שחקן", game: "משחק", score: "ניקוד", date: "תאריך" }
+  },
+  leaderboardEmpty: {
+    fa: "هنوز امتیازی ثبت نشده است.",
+    en: "No scores recorded yet.",
+    ar: "لم يتم تسجيل أي نقاط بعد.",
+    he: "עדיין לא נרשמו ניקודים."
+  },
+  leaderboardAll: {
+    fa: "همه بازی‌ها",
+    en: "All Games",
+    ar: "جميع الألعاب",
+    he: "כל המשחקים"
+  },
+  leaderboardSpam: {
+    fa: "لطفاً کمی صبر کنید و دوباره تلاش کنید.",
+    en: "Please wait a moment and try again.",
+    ar: "يرجى الانتظار قليلاً والمحاولة مرة أخرى.",
+    he: "אנא המתן רגע ונסה שוב."
+  },
     sourceNames: {
     mehr: {
       fa: "مهر",
@@ -180,6 +210,22 @@ function updateGameLinks() {
 }
 
 function render(lang) {
+    // ترجمه لیدربورد
+  const lbTitle = document.getElementById('leaderboard-title');
+  if (lbTitle) lbTitle.textContent = translations.leaderboardTitles[lang] || translations.leaderboardTitles.en;
+  const lbHeaders = translations.leaderboardHeaders[lang] || translations.leaderboardHeaders.en;
+  const lbName = document.getElementById('lb-th-name');
+  const lbGame = document.getElementById('lb-th-game');
+  const lbScore = document.getElementById('lb-th-score');
+  const lbDate = document.getElementById('lb-th-date');
+  if (lbName) lbName.textContent = lbHeaders.player;
+  if (lbGame) lbGame.textContent = lbHeaders.game;
+  if (lbScore) lbScore.textContent = lbHeaders.score;
+  if (lbDate) lbDate.textContent = lbHeaders.date;
+  const lbFilter = document.getElementById('lb-game-filter');
+  if (lbFilter) {
+    lbFilter.options[0].textContent = translations.leaderboardAll[lang] || translations.leaderboardAll.en;
+  }
   const t = data.i18n[lang];
   document.getElementById('sources-title').textContent = translations.sourcesTitles[lang] || translations.sourcesTitles.en;
   document.querySelectorAll('[data-source-name]').forEach(el => {
@@ -263,3 +309,118 @@ loadNews();
 setInterval(() => {
   if (data) updateLiveCounter(langEl.value);
 }, 60000);
+// ===== لیدربورد =====
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function sanitizePlayerName(name) {
+  return String(name).replace(/[<>]/g, '').trim().slice(0, 30) || 'Anonymous';
+}
+
+// جلوگیری از اسپم در Frontend
+const LB_RATE_KEY = 'lb_last_submit';
+const LB_RATE_MS = 15000; // ۱۵ ثانیه
+
+function canSubmitScore() {
+  try {
+    const last = localStorage.getItem(LB_RATE_KEY);
+    if (!last) return true;
+    return Date.now() - parseInt(last, 10) > LB_RATE_MS;
+  } catch (e) { return true; }
+}
+
+function markSubmitted() {
+  try { localStorage.setItem(LB_RATE_KEY, String(Date.now())); } catch (e) {}
+}
+
+async function loadLeaderboard() {
+  if (!supabase) return;
+  const filterEl = document.getElementById('lb-game-filter');
+  const filter = filterEl ? filterEl.value : 'all';
+  const tbody = document.getElementById('leaderboard-body');
+  if (!tbody) return;
+
+  tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Loading...</td></tr>';
+
+  try {
+    let query = supabase
+      .from('game_scores')
+      .select('*')
+      .order('score', { ascending: false })
+      .limit(20);
+
+    if (filter !== 'all') query = query.eq('game_name', filter);
+
+    const { data, error } = await query;
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      const lang = langEl.value;
+      tbody.innerHTML = `<tr><td colspan="5" class="lb-empty">${translations.leaderboardEmpty[lang] || translations.leaderboardEmpty.en}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map((row, i) => `
+      <tr>
+        <td class="lb-rank">${i + 1}</td>
+        <td>${escapeHtml(row.player_name)}</td>
+        <td>${escapeHtml(row.game_name)}</td>
+        <td><strong>${row.score}</strong></td>
+        <td>${new Date(row.created_at).toLocaleDateString()}</td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    console.log('Leaderboard error:', e);
+    tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Error loading leaderboard</td></tr>';
+  }
+}
+
+// ثبت امتیاز (از داشبورد یا بازی‌ها)
+window.submitGameScore = async function(gameName, playerName, score) {
+  if (!supabase) return false;
+
+  // چک Rate Limit در Frontend
+  if (!canSubmitScore()) {
+    const lang = langEl.value;
+    alert(translations.leaderboardSpam[lang] || translations.leaderboardSpam.en);
+    return false;
+  }
+
+  try {
+    const cleanName = sanitizePlayerName(playerName);
+    const cleanScore = Math.max(0, Math.min(1000000, Math.floor(Number(score) || 0)));
+
+    const { error } = await supabase.from('game_scores').insert([{
+      player_name: cleanName,
+      game_name: gameName,
+      score: cleanScore,
+      lang: langEl.value
+    }]);
+
+    if (error) {
+      // اگر تریگر دیتابیس اسپم را رد کرد
+      if (error.message && error.message.includes('Spam detected')) {
+        const lang = langEl.value;
+        alert(translations.leaderboardSpam[lang] || translations.leaderboardSpam.en);
+      }
+      throw error;
+    }
+
+    markSubmitted();
+    loadLeaderboard();
+    return true;
+  } catch (e) {
+    console.error('Error submitting score:', e);
+    return false;
+  }
+};
+
+// فیلتر
+const lbFilterEl = document.getElementById('lb-game-filter');
+if (lbFilterEl) lbFilterEl.addEventListener('change', loadLeaderboard);
+
+// بارگذاری اولیه
+loadLeaderboard();
