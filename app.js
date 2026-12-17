@@ -3,8 +3,8 @@
 // ============================================================
 const SUPABASE_URL = 'https://bdbuabytpeitkuxxnrvd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_VzfdhGSblIzsHANlRKFvFQ_1qXnUeNo';
-const supabase = (window.supabase && window.supabase.createClient)
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+const supabaseClient = (window.supabaseClient && window.supabaseClient.createClient)
+  ? window.supabaseClient.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
 let data;
@@ -253,7 +253,7 @@ function markSubmitted() {
 }
 
 async function loadLeaderboard() {
-  if (!supabase) return;
+  if (!supabaseClient) return;
   const filterEl = document.getElementById('lb-game-filter');
   const filter = filterEl ? filterEl.value : 'all';
   const tbody = document.getElementById('leaderboard-body');
@@ -262,7 +262,7 @@ async function loadLeaderboard() {
   tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Loading...</td></tr>';
 
   try {
-    let query = supabase
+    let query = supabaseClient
       .from('game_scores')
       .select('*')
       .order('score', { ascending: false })
@@ -295,7 +295,7 @@ async function loadLeaderboard() {
 }
 
 window.submitGameScore = async function(gameName, playerName, score) {
-  if (!supabase) return false;
+  if (!supabaseClient) return false;
 
   if (!canSubmitScore()) {
     const lang = langEl.value;
@@ -307,7 +307,7 @@ window.submitGameScore = async function(gameName, playerName, score) {
     const cleanName = sanitizePlayerName(playerName);
     const cleanScore = Math.max(0, Math.min(1000000, Math.floor(Number(score) || 0)));
 
-    const { error } = await supabase.from('game_scores').insert([{
+    const { error } = await supabaseClient.from('game_scores').insert([{
       player_name: cleanName,
       game_name: gameName,
       score: cleanScore,
