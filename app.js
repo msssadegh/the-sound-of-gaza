@@ -1,7 +1,11 @@
-// Supabase setup
+// ============================================================
+// Supabase setup (فقط یک بار تعریف می‌شود)
+// ============================================================
 const SUPABASE_URL = 'https://bdbuabytpeitkuxxnrvd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_VzfdhGSblIzsHANlRKFvFQ_1qXnUeNo';
-const supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const supabase = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 let data;
 const langEl = document.getElementById('lang');
@@ -9,9 +13,11 @@ const langEl = document.getElementById('lang');
 // تاریخ شروع جنگ (۷ اکتبر ۲۰۲۳)
 const WAR_START = new Date('2023-10-07T00:00:00Z');
 
+// ============================================================
 // دیکشنری ترجمه‌ها
+// ============================================================
 const translations = {
-   leaderboardTitles: {
+  leaderboardTitles: {
     fa: "جدول امتیازات",
     en: "Leaderboard",
     ar: "لوحة المتصدرين",
@@ -41,55 +47,23 @@ const translations = {
     ar: "يرجى الانتظار قليلاً والمحاولة مرة أخرى.",
     he: "אנא המתן רגע ונסה שוב."
   },
-    sourceNames: {
-    mehr: {
-      fa: "مهر",
-      en: "Mehr",
-      ar: "مهر",
-      he: "מהר"
-    },
-    defapress: {
-      fa: "دفاع مقدس",
-      en: "Defa Press",
-      ar: "دفاع مقدس",
-      he: "דפא פרס"
-    },
-    fars: {
-      fa: "فارس",
-      en: "Fars",
-      ar: "فارس",
-      he: "פארס"
-    },
-    javan: {
-      fa: "جوان",
-      en: "Javan",
-      ar: "جوان",
-      he: "ג'וואן"
-    }
+  sourceNames: {
+    mehr: { fa: "مهر", en: "Mehr", ar: "مهر", he: "מהר" },
+    defapress: { fa: "دفاع مقدس", en: "Defa Press", ar: "دفاع مقدس", he: "דפא פרס" },
+    fars: { fa: "فارس", en: "Fars", ar: "فارس", he: "פארס" },
+    javan: { fa: "جوان", en: "Javan", ar: "جوان", he: "ג'וואן" }
   },
   sourcesTitles: {
-    fa: "منابع خبری",
-    en: "News Sources",
-    ar: "مصادر إخبارية",
-    he: "מקורות חדשותיים"
+    fa: "منابع خبری", en: "News Sources", ar: "مصادر إخبارية", he: "מקורות חדשותיים"
   },
   newsTitles: {
-    fa: "آخرین اخبار غزه",
-    en: "Latest News from Gaza",
-    ar: "آخر الأخبار من غزة",
-    he: "חדשות אחרונות מעזה"
+    fa: "آخرین اخبار غزه", en: "Latest News from Gaza", ar: "آخر الأخبار من غزة", he: "חדשות אחרונות מעזה"
   },
   gameTitles: {
-    fa: "مأموریت‌های میدانی",
-    en: "Field Missions",
-    ar: "مهام میدانیة",
-    he: "משימות שטח"
+    fa: "مأموریت‌های میدانی", en: "Field Missions", ar: "مهام میدانیة", he: "משימות שטח"
   },
   articleTitles: {
-    fa: "مقالات و اسناد",
-    en: "Articles & Documents",
-    ar: "مقالات ووثائق",
-    he: "מאמרים ומסמכים"
+    fa: "مقالات و اسناد", en: "Articles & Documents", ar: "مقالات ووثائق", he: "מאמרים ומסמכים"
   },
   counterLabels: {
     fa: { days: "روزهای جنگ", time: "مدت زمان جنگ", update: "آخرین به‌روزرسانی", help: "چطور کمک کنیم؟", d: "روز", h: "ساعت" },
@@ -98,77 +72,25 @@ const translations = {
     he: { days: "ימי המלחמה", time: "משך המלחמה", update: "עדכון אחרון", help: "איך לעזור?", d: "ימים", h: "שעות" }
   },
   gameNames: {
-    game1: {
-      fa: "جستجو در آوار",
-      en: "Searching the Rubble",
-      ar: "البحث في الأنقاض",
-      he: "חיפוש בהריסות"
-    },
-    "game2-1": {
-      fa: "کمپ‌دیوید (بخش ۱)",
-      en: "Camp David (Part 1)",
-      ar: "كامب ديفيد (الجزء 1)",
-      he: "קמפ דייוויד (חלק 1)"
-    },
-    "game2-2": {
-      fa: "کمپ‌دیوید (بخش ۲)",
-      en: "Camp David (Part 2)",
-      ar: "كامب ديفيد (الجزء 2)",
-      he: "קמפ דייוויד (חלק 2)"
-    },
-    game3: {
-      fa: "شب‌های بی‌خوابی",
-      en: "Sleepless Nights",
-      ar: "ليالٍ بلا نوم",
-      he: "לילות בלי שינה"
-    },
-    game4: {
-      fa: "زمستان غزه",
-      en: "Winter of Gaza",
-      ar: "شتاء غزة",
-      he: "חורף בעזה"
-    },
-    game5: {
-      fa: "نجات کودکان غزه — مقاومت",
-      en: "Rescuing Gaza's Children — Resistance",
-      ar: "إنقاذ أطفال غزة — المقاومة",
-      he: "הצלת ילדי עזה — התנגדות"
-    },
-    game6: {
-      fa: "سپیده — ام یاسین و یاسین",
-      en: "Dawn — Umm Yaseen and Yaseen",
-      ar: "الفجر — أم ياسين وياسين",
-      he: "שחר — אם יאסין ויאסין"
-    }
+    game1: { fa: "جستجو در آوار", en: "Searching the Rubble", ar: "البحث في الأنقاض", he: "חיפוש בהריסות" },
+    "game2-1": { fa: "کمپ‌دیوید (بخش ۱)", en: "Camp David (Part 1)", ar: "كامب ديفيد (الجزء 1)", he: "קמפ דייוויד (חלק 1)" },
+    "game2-2": { fa: "کمپ‌دیوید (بخش ۲)", en: "Camp David (Part 2)", ar: "كامب ديفيد (الجزء 2)", he: "קמפ דייוויד (חלק 2)" },
+    game3: { fa: "شب‌های بی‌خوابی", en: "Sleepless Nights", ar: "ليالٍ بلا نوم", he: "לילות בלי שינה" },
+    game4: { fa: "زمستان غزه", en: "Winter of Gaza", ar: "شتاء غزة", he: "חורף בעזה" },
+    game5: { fa: "نجات کودکان غزه — مقاومت", en: "Rescuing Gaza's Children — Resistance", ar: "إنقاذ أطفال غزة — المقاومة", he: "הצלת ילדי עזה — התנגדות" },
+    game6: { fa: "سپیده — ام یاسین و یاسین", en: "Dawn — Umm Yaseen and Yaseen", ar: "الفجر — أم ياسين وياسين", he: "שחר — אם יאסין ויאסין" }
   },
   articleNames: {
-    nakba: {
-      fa: "نکبت ۱۹۴۸",
-      en: "Nakba 1948",
-      ar: "النكبة 1948",
-      he: "הנכבה 1948"
-    },
-    intifada: {
-      fa: "انتفاضه اول",
-      en: "First Intifada",
-      ar: "الانتفاضة الأولى",
-      he: "האינתיפאדה הראשונה"
-    },
-    oslo: {
-      fa: "توافقنامه اسلو",
-      en: "Oslo Accords",
-      ar: "اتفاق أوسلو",
-      he: "הסכמי אוסלו"
-    },
-    sabra: {
-      fa: "کشتار صبرا و شتیلا",
-      en: "Sabra & Shatila",
-      ar: "مجزرة صبرا وشاتيلا",
-      he: "הטבח בסברה ושתילה"
-    }
+    nakba: { fa: "نکبت ۱۹۴۸", en: "Nakba 1948", ar: "النكبة 1948", he: "הנכבה 1948" },
+    intifada: { fa: "انتفاضه اول", en: "First Intifada", ar: "الانتفاضة الأولى", he: "האינתיפאדה הראשונה" },
+    oslo: { fa: "توافقنامه اسلو", en: "Oslo Accords", ar: "اتفاق أوسلو", he: "הסכמי אוסלו" },
+    sabra: { fa: "کشتار صبرا و شتیلا", en: "Sabra & Shatila", ar: "مجزرة صبرا وشاتيلا", he: "הטבח בסברה ושתילה" }
   }
 };
 
+// ============================================================
+// توابع اصلی
+// ============================================================
 async function load() {
   data = await fetch('gaza-stats.json').then(r => r.json());
   render(langEl.value);
@@ -210,30 +132,7 @@ function updateGameLinks() {
 }
 
 function render(lang) {
-    // ترجمه لیدربورد
-  const lbTitle = document.getElementById('leaderboard-title');
-  if (lbTitle) lbTitle.textContent = translations.leaderboardTitles[lang] || translations.leaderboardTitles.en;
-  const lbHeaders = translations.leaderboardHeaders[lang] || translations.leaderboardHeaders.en;
-  const lbName = document.getElementById('lb-th-name');
-  const lbGame = document.getElementById('lb-th-game');
-  const lbScore = document.getElementById('lb-th-score');
-  const lbDate = document.getElementById('lb-th-date');
-  if (lbName) lbName.textContent = lbHeaders.player;
-  if (lbGame) lbGame.textContent = lbHeaders.game;
-  if (lbScore) lbScore.textContent = lbHeaders.score;
-  if (lbDate) lbDate.textContent = lbHeaders.date;
-  const lbFilter = document.getElementById('lb-game-filter');
-  if (lbFilter) {
-    lbFilter.options[0].textContent = translations.leaderboardAll[lang] || translations.leaderboardAll.en;
-  }
   const t = data.i18n[lang];
-  document.getElementById('sources-title').textContent = translations.sourcesTitles[lang] || translations.sourcesTitles.en;
-  document.querySelectorAll('[data-source-name]').forEach(el => {
-    const key = el.dataset.sourceName;
-    if (translations.sourceNames && translations.sourceNames[key]) {
-      el.textContent = translations.sourceNames[key][lang] || translations.sourceNames[key].en;
-    }
-  });
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'fa' || lang === 'ar' || lang === 'he') ? 'rtl' : 'ltr';
   document.title = t.title + ' | Gaza Monitor';
@@ -260,6 +159,18 @@ function render(lang) {
     articlesTitle.textContent = translations.articleTitles[lang] || translations.articleTitles.en;
   }
 
+  const sourcesTitle = document.getElementById('sources-title');
+  if (sourcesTitle) {
+    sourcesTitle.textContent = translations.sourcesTitles[lang] || translations.sourcesTitles.en;
+  }
+
+  document.querySelectorAll('[data-source-name]').forEach(el => {
+    const key = el.dataset.sourceName;
+    if (translations.sourceNames && translations.sourceNames[key]) {
+      el.textContent = translations.sourceNames[key][lang] || translations.sourceNames[key].en;
+    }
+  });
+
   document.querySelectorAll('[data-game-name]').forEach(el => {
     const key = el.dataset.gameName;
     if (translations.gameNames && translations.gameNames[key]) {
@@ -274,6 +185,21 @@ function render(lang) {
     }
   });
 
+  // لیدربورد
+  const lbTitle = document.getElementById('leaderboard-title');
+  if (lbTitle) lbTitle.textContent = translations.leaderboardTitles[lang] || translations.leaderboardTitles.en;
+  const lbHeaders = translations.leaderboardHeaders[lang] || translations.leaderboardHeaders.en;
+  const lbName = document.getElementById('lb-th-name');
+  const lbGame = document.getElementById('lb-th-game');
+  const lbScore = document.getElementById('lb-th-score');
+  const lbDate = document.getElementById('lb-th-date');
+  if (lbName) lbName.textContent = lbHeaders.player;
+  if (lbGame) lbGame.textContent = lbHeaders.game;
+  if (lbScore) lbScore.textContent = lbHeaders.score;
+  if (lbDate) lbDate.textContent = lbHeaders.date;
+  const lbFilter = document.getElementById('lb-game-filter');
+  if (lbFilter) lbFilter.options[0].textContent = translations.leaderboardAll[lang] || translations.leaderboardAll.en;
+
   updateGameLinks();
   updateLiveCounter(lang);
 }
@@ -284,7 +210,6 @@ async function loadNews() {
     const news = await res.json();
     const list = document.getElementById('news-list');
     list.innerHTML = '';
-
     news.forEach(item => {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -299,17 +224,9 @@ async function loadNews() {
   }
 }
 
-// زبان پیش‌فرض انگلیسی
-langEl.value = 'en';
-
-langEl.addEventListener('change', () => render(langEl.value));
-load();
-loadNews();
-
-setInterval(() => {
-  if (data) updateLiveCounter(langEl.value);
-}, 60000);
-// ===== لیدربورد =====
+// ============================================================
+// لیدربورد
+// ============================================================
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -320,9 +237,8 @@ function sanitizePlayerName(name) {
   return String(name).replace(/[<>]/g, '').trim().slice(0, 30) || 'Anonymous';
 }
 
-// جلوگیری از اسپم در Frontend
 const LB_RATE_KEY = 'lb_last_submit';
-const LB_RATE_MS = 15000; // ۱۵ ثانیه
+const LB_RATE_MS = 15000;
 
 function canSubmitScore() {
   try {
@@ -354,16 +270,16 @@ async function loadLeaderboard() {
 
     if (filter !== 'all') query = query.eq('game_name', filter);
 
-    const { data, error } = await query;
+    const { data: rows, error } = await query;
     if (error) throw error;
 
-    if (!data || data.length === 0) {
+    if (!rows || rows.length === 0) {
       const lang = langEl.value;
       tbody.innerHTML = `<tr><td colspan="5" class="lb-empty">${translations.leaderboardEmpty[lang] || translations.leaderboardEmpty.en}</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = data.map((row, i) => `
+    tbody.innerHTML = rows.map((row, i) => `
       <tr>
         <td class="lb-rank">${i + 1}</td>
         <td>${escapeHtml(row.player_name)}</td>
@@ -378,11 +294,9 @@ async function loadLeaderboard() {
   }
 }
 
-// ثبت امتیاز (از داشبورد یا بازی‌ها)
 window.submitGameScore = async function(gameName, playerName, score) {
   if (!supabase) return false;
 
-  // چک Rate Limit در Frontend
   if (!canSubmitScore()) {
     const lang = langEl.value;
     alert(translations.leaderboardSpam[lang] || translations.leaderboardSpam.en);
@@ -401,7 +315,6 @@ window.submitGameScore = async function(gameName, playerName, score) {
     }]);
 
     if (error) {
-      // اگر تریگر دیتابیس اسپم را رد کرد
       if (error.message && error.message.includes('Spam detected')) {
         const lang = langEl.value;
         alert(translations.leaderboardSpam[lang] || translations.leaderboardSpam.en);
@@ -418,9 +331,19 @@ window.submitGameScore = async function(gameName, playerName, score) {
   }
 };
 
-// فیلتر
+// ============================================================
+// راه‌اندازی اولیه
+// ============================================================
+langEl.value = 'en';
+
+langEl.addEventListener('change', () => render(langEl.value));
+load();
+loadNews();
+
+setInterval(() => {
+  if (data) updateLiveCounter(langEl.value);
+}, 60000);
+
 const lbFilterEl = document.getElementById('lb-game-filter');
 if (lbFilterEl) lbFilterEl.addEventListener('change', loadLeaderboard);
-
-// بارگذاری اولیه
 loadLeaderboard();
