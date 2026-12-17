@@ -111,6 +111,38 @@
 
     </div>
   </section>
+    <!-- بخش لیدربورد -->
+  <section class="leaderboard-section">
+    <h2 id="leaderboard-title">Leaderboard</h2>
+    <div class="leaderboard-filters">
+      <select id="lb-game-filter">
+        <option value="all">All Games</option>
+        <option value="game1">Searching the Rubble</option>
+        <option value="game2-1">Camp David (Part 1)</option>
+        <option value="game2-2">Camp David (Part 2)</option>
+        <option value="game3">Sleepless Nights</option>
+        <option value="game4">Winter of Gaza</option>
+        <option value="game5">Rescuing Gaza's Children</option>
+        <option value="game6">Dawn — Umm Yaseen</option>
+      </select>
+    </div>
+    <div class="leaderboard-table-wrap">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th id="lb-th-name">Player</th>
+            <th id="lb-th-game">Game</th>
+            <th id="lb-th-score">Score</th>
+            <th id="lb-th-date">Date</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="5" class="lb-empty">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
     <!-- بخش مقالات -->
   <section class="articles-section">
     <h2 id="articles-title">Articles & Documents</h2>
