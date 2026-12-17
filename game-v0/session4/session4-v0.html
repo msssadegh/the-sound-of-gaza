@@ -293,6 +293,57 @@
 </div>
 
 <script>
+// ثبت امتیاز در Supabase
+async function submitScoreToSupabase(score) {
+  const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
+  const SUPABASE_ANON_KEY = 'YOUR-ANON-KEY-HERE';
+
+  // چک Rate Limit
+  const LB_RATE_KEY = 'lb_last_submit';
+  const LB_RATE_MS = 15000;
+  try {
+    const last = localStorage.getItem(LB_RATE_KEY);
+    if (last && Date.now() - parseInt(last, 10) < LB_RATE_MS) {
+      alert('لطفاً کمی صبر کنید و دوباره تلاش کنید.');
+      return;
+    }
+  } catch (e) {}
+
+  const playerName = prompt('نام خود را وارد کنید (حداکثر ۳۰ کاراکتر):') || 'Anonymous';
+  const cleanName = playerName.replace(/[<>]/g, '').trim().slice(0, 30) || 'Anonymous';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/game_scores`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      },
+      body: JSON.stringify({
+        player_name: cleanName,
+        game_name: 'game4',
+        score: score,
+        lang: 'fa'
+      })
+    });
+
+    if (res.ok) {
+      try { localStorage.setItem(LB_RATE_KEY, String(Date.now())); } catch (e) {}
+      alert('امتیاز شما ثبت شد!');
+    } else {
+      const err = await res.json();
+      if (err.message && err.message.includes('Spam')) {
+        alert('اسپم تشخیص داده شد. لطفاً صبر کنید.');
+      } else {
+        alert('خطا در ثبت امتیاز');
+      }
+    }
+  } catch (e) {
+    console.error(e);
+    alert('خطا در اتصال به سرور');
+  }
+}
 // ===== ساخت باران =====
 const rainEl = document.getElementById('rain');
 for (let i = 0; i < 60; i++) {
@@ -885,6 +936,12 @@ function showEnding() {
   document.getElementById('game-content').appendChild(end);
 
   scrollToBottom();
+  // ثبت امتیاز در لیدربورد
+  setTimeout(() => {
+    if (typeof submitScoreToSupabase === 'function') {
+      submitScoreToSupabase(state.energy);
+    }
+  }, 800);
 }
 
 function restartGame() {
