@@ -253,11 +253,16 @@ function markSubmitted() {
 }
 
 async function loadLeaderboard() {
-  if (!supabaseClient) return;
-  const filterEl = document.getElementById('lb-game-filter');
-  const filter = filterEl ? filterEl.value : 'all';
   const tbody = document.getElementById('leaderboard-body');
   if (!tbody) return;
+
+  if (!supabaseClient) {
+    tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Supabase not initialized</td></tr>';
+    return;
+  }
+
+  const filterEl = document.getElementById('lb-game-filter');
+  const filter = filterEl ? filterEl.value : 'all';
 
   tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Loading...</td></tr>';
 
@@ -289,8 +294,8 @@ async function loadLeaderboard() {
       </tr>
     `).join('');
   } catch (e) {
-    console.log('Leaderboard error:', e);
-    tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Error loading leaderboard</td></tr>';
+    console.error('Leaderboard error:', e);
+    tbody.innerHTML = `<tr><td colspan="5" class="lb-empty">Error: ${escapeHtml(e.message || 'unknown')}</td></tr>`;
   }
 }
 
