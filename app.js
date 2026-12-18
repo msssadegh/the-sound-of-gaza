@@ -1,5 +1,5 @@
 // ============================================================
-// Supabase setup (فقط یک بار تعریف می‌شود)
+// Supabase setup
 // ============================================================
 const SUPABASE_URL = 'https://bdbuabytpeitkuxxnrvd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_VzfdhGSblIzsHANlRKFvFQ_1qXnUeNo';
@@ -263,6 +263,7 @@ async function loadLeaderboard() {
 
   const filterEl = document.getElementById('lb-game-filter');
   const filter = filterEl ? filterEl.value : 'all';
+  const lang = langEl.value;
 
   tbody.innerHTML = '<tr><td colspan="5" class="lb-empty">Loading...</td></tr>';
 
@@ -279,20 +280,25 @@ async function loadLeaderboard() {
     if (error) throw error;
 
     if (!rows || rows.length === 0) {
-      const lang = langEl.value;
       tbody.innerHTML = `<tr><td colspan="5" class="lb-empty">${translations.leaderboardEmpty[lang] || translations.leaderboardEmpty.en}</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = rows.map((row, i) => `
-      <tr>
-        <td class="lb-rank">${i + 1}</td>
-        <td>${escapeHtml(row.player_name)}</td>
-        <td>${escapeHtml(row.game_name)}</td>
-        <td><strong>${row.score}</strong></td>
-        <td>${new Date(row.created_at).toLocaleDateString()}</td>
-      </tr>
-    `).join('');
+    tbody.innerHTML = rows.map((row, i) => {
+      const gameKey = row.game_name;
+      const gameName = translations.gameNames[gameKey]
+        ? (translations.gameNames[gameKey][lang] || translations.gameNames[gameKey].en)
+        : gameKey;
+      return `
+        <tr>
+          <td class="lb-rank">${i + 1}</td>
+          <td>${escapeHtml(row.player_name)}</td>
+          <td>${escapeHtml(gameName)}</td>
+          <td><strong>${row.score}</strong></td>
+          <td>${new Date(row.created_at).toLocaleDateString(lang)}</td>
+        </tr>
+      `;
+    }).join('');
   } catch (e) {
     console.error('Leaderboard error:', e);
     tbody.innerHTML = `<tr><td colspan="5" class="lb-empty">Error: ${escapeHtml(e.message || 'unknown')}</td></tr>`;
@@ -351,4 +357,13 @@ setInterval(() => {
 
 const lbFilterEl = document.getElementById('lb-game-filter');
 if (lbFilterEl) lbFilterEl.addEventListener('change', loadLeaderboard);
-loadLeaderboard();
+
+// صبر کن تا کتابخانه Supabase لود شود
+function initLeaderboard() {
+  if (window.supabase && window.supabase.createClient) {
+    loadLeaderboard();
+  } else {
+    setTimeout(initLeaderboard, 300);
+  }
+}
+initLeaderboard();
