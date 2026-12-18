@@ -3,8 +3,8 @@
 // ============================================================
 const SUPABASE_URL = 'https://bdbuabytpeitkuxxnrvd.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_VzfdhGSblIzsHANlRKFvFQ_1qXnUeNo';
-const supabaseClient = (window.supabaseClient && window.supabaseClient.createClient)
-  ? window.supabaseClient.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+const supabaseClient = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 
 let data;
